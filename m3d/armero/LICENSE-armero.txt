@@ -86,3 +86,10 @@ Añadido por M.A.T el 9 nov 2026 (tanda de 15 armas; modelos de GoldbergR, CC BY
 - aw.glb: "Accuracy International Arctic Warfare (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/accuracy-international-arctic-warfare-low-poly-e375b08500bb4f8786753c200b323b7c, CC BY 4.0
 - qbz95.glb: "QBZ-95 (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/qbz-95-low-poly-64897225cfcd4d58955abae594b2919c, CC BY 4.0
 - arx160.glb: "Beretta ARX160 (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/beretta-arx160-low-poly-dd39083d28af4e0cb28acb097fc483d1, CC BY 4.0
+- hbadger.glb: "Q Honey Badger SD (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/q-honey-badger-sd-low-poly-3d7eff47656542b4911c09a5ff4dc90b, CC BY 4.0
+- negev.glb: "IWI Negev NG-5 (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/iwi-negev-ng-5-low-poly-3d4b81d541ce44c4b44fc5f7739361ea, CC BY 4.0
+- sg550.glb: "SIG SG 550 (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/sig-sg-550-low-poly-810c1d7bc04249778b1b5d0a9596fb7c, CC BY 4.0
+- bizon.glb: "PP-19 Bizon (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/pp-19-bizon-low-poly-6c71a3b280664605868e676d4d6cbb8c, CC BY 4.0
+- m200.glb: "M200 Intervention (Low-poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/m200-intervention-low-poly-eba3a174a5c4485f8e98d3af32f76952, CC BY 4.0
+- b93r.glb: "Beretta 93R (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/beretta-93r-low-poly-ea9e764860bd448381eed24d42c93a1f, CC BY 4.0
+- mac10.glb: "Ingram MAC-10 (Low-Poly)" by GoldbergR (https://sketchfab.com/GoldbergR), https://sketchfab.com/3d-models/ingram-mac-10-low-poly-288f2bae843342069fd523515aed41b0, CC BY 4.0
