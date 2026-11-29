@@ -101,11 +101,21 @@ function page(app,ctx){
    '<div class="sd-card"><h2>'+L('4 · Equipo','4 · Gear')+'</h2><p class="sd-warn">'+L('Cada peso lleva su fuente. Toca + / − para añadir o quitar.','Every weight carries its source. Tap + / − to add or remove.')+' '+L('Toca una categoría para abrirla.','Tap a category to open it.')+'</p><div id="sdgear"></div></div>'+
    '<div class="sdx-bar" id="sdxbar"></div></div><div class="sd-side"><div class="sd-card" id="sdres"></div><div class="sd-card" id="sdmov"></div>'+
    '<div class="sd-card"><button type="button" class="sd-btn" id="sdeq">'+L('Equipar (ver en 3D)','Equip (view in 3D)')+'</button><button type="button" class="sd-btn" id="sdsh">'+L('Compartir','Share')+'</button><button type="button" class="sd-btn sec" id="sdclr">'+L('Vaciar','Clear')+'</button><div id="sdshare"></div><div id="sd3d"></div></div>'+
+   '<div class="sd-card" id="sdperro"></div>'+
    '</div></div><div class="sd-card" id="sdsrc"></div>';
   ctx.set(h,L('Crea tu soldado','Build your soldier'));
   /* precarga del 3D en segundo plano (no con «ahorro de datos») */
   { const cn=navigator.connection; if(!(cn&&(cn.saveData||/(^|-)2g$/.test(cn.effectiveType||'')))){ const go=()=>{ if(!document.getElementById('sdeq')) return; Promise.all([arm(),import('./soldado3d.js?v='+VER)]).then(([,S3])=>{ S3.prefetch&&S3.prefetch(); }).catch(()=>{}); }; (window.requestIdleCallback||((f)=>setTimeout(f,1200)))(go,{timeout:2500}); } }
   const $=id=>document.getElementById(id);
+  /* compañero canino (opcional, sin perro por defecto): el módulo solo se carga si se añade un perro o ya hay uno; no entra en ningún juego */
+  let PM=null; const PCTX={get:()=>st.perro||null, set:p=>{ if(p) st.perro=p; else delete st.perro; saveSt(st); perro3d(); if(SHOPEN) shareOpen(); }, bad:n=>nickBad(nickClean(n)), open3d:()=>{ equip(); setTimeout(()=>{ const b=$('sd3d'); if(b) b.scrollIntoView({behavior:'smooth',block:'center'}); },60); }, terr:()=>st.gh||'bosque'};
+  const perroMod=()=>import('./soldado_perro.js?v='+VER).then(m=>{ if(!PM){ PM=m; const sty=document.createElement('style'); sty.textContent=m.CSS; document.head.appendChild(sty); } return PM; });
+  function perroBox(){ const b=$('sdperro'); if(!b) return; if(PM){ PM.ui(b,PCTX); return; }
+    b.innerHTML='<h2>'+L('Compañero canino (opcional)','K9 partner (optional)')+'</h2><p class="sd-warn">'+L('Añade un perro de trabajo militar junto a tu soldado: razas con uso militar o policial documentado, pelajes reales de su estándar y datos con fuente. Solo sale aquí, en el visor 3D y en las cartas; no entra en ningún juego.','Add a military working dog next to your soldier: breeds with documented military or police use, real coat colours from their standard and sourced data. It only appears here, in the 3D viewer and on the cards; it is not part of any game.')+'</p><button type="button" class="sd-btn" data-pa0="add">'+(st.perro?L('Ver mi perro','Show my dog'):L('Añadir perro','Add a dog'))+'</button>';
+    b.onclick=e=>{ const k=e.target.closest('[data-pa0]'); if(!k) return; b.onclick=null; k.disabled=true; perroMod().then(m=>{ if(!st.perro){ b.dataset.ed='1'; st.perro=m.norm({r:'mal',c:'leo',v:0,g:0}); saveSt(st); perro3d(); if(SHOPEN) shareOpen(); } m.ui(b,PCTX); }).catch(e=>{ console.warn('perro',e); k.disabled=false; perroBox(); }); };
+    if(st.perro) perroMod().then(m=>m.ui(b,PCTX)).catch(()=>{}); }
+  function perro3d(){ const v=ACTIVE3D; if(!v) return; const k=st.perro?JSON.stringify(st.perro):''; if(v._perroK===k) return; v._perroK=k;
+    if(!st.perro){ if(PM) PM.detach(v); return; } perroMod().then(m=>{ if(ACTIVE3D!==v||v._perroK!==k) return; if(!v._perroD){ const d0=v.destroy; v._perroD=1; v.destroy=function(){ try{ m.detach(v); }catch(e){} return d0.apply(this,arguments); }; } return m.attach(v,st.perro); }).catch(e=>console.warn('perro 3D',e)); }
   let SHOPEN=false, SHHW=false, SHF=null, SHU=null, SHTOK=0, SHT=null; let NKBAD=false;
   /* nombre o apodo para la tarjeta: texto plano, 20 caracteres, sin insultos evidentes; se guarda en este dispositivo */
   const NKEY='mat_sd_nick';
@@ -118,6 +128,7 @@ function page(app,ctx){
   /* foto 3D para la tarjeta: lo que muestra el visor; si el visor no está abierto, se monta oculto, se hace una foto y se cierra */
   let SNAPC=null;
   function snap3d(){ const W3=720, H3=1026;
+    if(st.perro) return snapDog(W3,H3);
     if(ACTIVE3D&&ACTIVE3D.snapshot){ try{ const c=ACTIVE3D.snapshot(W3,H3); if(c) return Promise.resolve(c); }catch(e){ console.warn('foto 3D',e); } }
     const key=JSON.stringify(st); if(SNAPC&&SNAPC.k===key) return Promise.resolve(SNAPC.c);
     const hb=document.createElement('div'); hb.setAttribute('aria-hidden','true'); hb.style.cssText='position:fixed;left:-4000px;top:0;width:360px;height:513px;overflow:hidden;pointer-events:none';
@@ -126,6 +137,15 @@ function page(app,ctx){
       .then(x=>{ v=x; return v&&v.snapshot?new Promise(r=>requestAnimationFrame(()=>r(v.snapshot(W3,H3)))):null; })
       .then(c=>{ if(c) SNAPC={k:key,c}; return c||null; }).catch(e=>{ console.warn('foto 3D',e); return null; })
       .finally(()=>{ try{ v&&v.destroy(); }catch(e){} hb.remove(); }); }
+  /* con perro: la misma foto, con el perro a la izquierda del soldado (solo para la carta conjunta) */
+  function snapDog(W3,H3){ const key=JSON.stringify(st); if(SNAPC&&SNAPC.k===key) return Promise.resolve(SNAPC.c);
+    return perroMod().then(P=>{ if(ACTIVE3D&&ACTIVE3D.snapshot){ const v=ACTIVE3D; return (v._perro?Promise.resolve():P.attach(v,st.perro)).then(()=>P.shot(v,W3,H3)); }
+      const hb=document.createElement('div'); hb.setAttribute('aria-hidden','true'); hb.style.cssText='position:fixed;left:-4000px;top:0;width:360px;height:513px;overflow:hidden;pointer-events:none';
+      hb.innerHTML='<div class="sd-stage" style="width:360px;height:513px;aspect-ratio:auto"></div><div></div><div></div>'; document.body.appendChild(hb); let v=null;
+      return Promise.all([arm(),import('./soldado3d.js?v='+VER)]).then(([M,S])=>S.mount(hb.children[0],JSON.parse(key),D,M,{cam:hb.children[1],cred:hb.children[2],save:()=>{}}))
+        .then(x=>{ v=x; return v?P.attach(v,st.perro):null; }).then(()=>v&&v.snapshot?new Promise(r=>requestAnimationFrame(()=>r(P.shot(v,W3,H3)))):null)
+        .finally(()=>{ try{ if(v){ P.detach(v); v.destroy(); } }catch(e){} hb.remove(); }); })
+      .then(c=>{ if(c) SNAPC={k:key,c}; return c||null; }).catch(e=>{ console.warn('foto 3D perro',e); return null; }); }
   function shareURL(){ const a=st.arma?{id:st.arma.id,v:st.arma.v||0,on:st.arma.on||{},camo:st.arma.camo||'orig',ca:!!st.arma.ca}:null; return location.origin+location.pathname+'#/soldado?s='+b64e({r:st.role||'',l:st.lvl||0,q:st.q,a,g:st.role==='tirador'?(st.gh||''):''}); }
   function shareData(){ const r=RL(st.role), T=totals(st), bw=+st.kg||0, pct=bw?T.tot/bw*100:null, b=pct!=null?band(pct):null, wi=T.wi;
     const lvn=[L('Carga de combate','Fighting load'),L('Marcha de aproximación','Approach march'),L('Marcha de emergencia','Emergency march')];
@@ -144,7 +164,7 @@ function page(app,ctx){
     mySnap:()=>snap3d(), shareURL:()=>shareURL()};
   function shareText(d){ const g=d.gh&&CARD?CARD.ghById(d.gh):null; return L('Mi soldado en M.A.T: ','My soldier on M.A.T: ')+d.role+(g?' ('+(EN()?String(LL(g[1])).toLowerCase()+' ghillie':'ghillie de '+String(LL(g[1])).toLowerCase())+')':'')+' · '+kg(d.tot)+(d.pct!=null?' ('+nf(d.pct,0)+' % '+L('de su peso','of body weight')+')':'')+(d.wName?' · '+d.wName:'')+'. '+L('Crea el tuyo: ','Build yours: ')+shareURL(); }
   function shareOpen(first){ clearTimeout(SHT); const box=$('sdshare'); if(!box) return; if(first) box.innerHTML='<div class="sd-shp"><p class="sd-warn">'+L('Creando la tarjeta…','Creating the card…')+'</p></div>';
-    SHT=setTimeout(()=>{ const tok=++SHTOK; const d=shareData(); try{ d.code=window.MAT_SDP?MAT_SDP.encode(SDX,d):''; }catch(e){ d.code=''; } Promise.all([card(),arm().catch(()=>null),snap3d()]).then(([M,,sn])=>{ d.snap=sn; return M.renderCard(d); }).then(cv=>new Promise(res=>cv.toBlob(b=>res(b),'image/png'))).then(blob=>{ if(tok!==SHTOK||!SHOPEN||!document.getElementById('sdshare')) return; if(!blob) throw new Error('blob'); try{ window.MAT_SDP&&MAT_SDP.card(blob,d,SDX); }catch(e){}
+    SHT=setTimeout(()=>{ const tok=++SHTOK; const d=shareData(); try{ d.code=window.MAT_SDP?MAT_SDP.encode(SDX,d):''; }catch(e){ d.code=''; } Promise.all([card(),arm().catch(()=>null),snap3d()]).then(([M,,sn])=>{ d.snap=sn; return M.renderCard(d); }).then(cv=>st.perro&&PM&&d.snap?PM.stamp(cv,st.perro):cv).then(cv=>new Promise(res=>cv.toBlob(b=>res(b),'image/png'))).then(blob=>{ if(tok!==SHTOK||!SHOPEN||!document.getElementById('sdshare')) return; if(!blob) throw new Error('blob'); try{ window.MAT_SDP&&MAT_SDP.card(blob,d,SDX); }catch(e){}
       if(SHU) try{ URL.revokeObjectURL(SHU); }catch(e){} SHU=URL.createObjectURL(blob); try{ SHF=new File([blob],'mat-soldado.png',{type:'image/png'}); }catch(e){ SHF=null; }
       let can=false; try{ can=!!(SHF&&navigator.canShare&&navigator.share&&navigator.canShare({files:[SHF]})); }catch(e){}
       const txt=shareText(d);
@@ -231,7 +251,7 @@ function page(app,ctx){
   { const sc=sv.get('s'); if(sc){ try{ const o=b64d(sc); if(o&&typeof o==='object'){ const q={}; Object.entries(o.q||{}).forEach(([k,v])=>{ const it=D.items[k]; v=Math.round(+v||0); if(it&&v>0) q[k]=Math.min(it.max||9,v); });
       st.role=RL(o.r)?o.r:null; st.lvl=[0,1,2].includes(+o.l)?+o.l:0; st.q=q; st.arma=(o.a&&typeof o.a.id==='string')?{id:o.a.id,v:Math.max(0,+o.a.v||0),on:(o.a.on&&typeof o.a.on==='object')?o.a.on:{},camo:typeof o.a.camo==='string'?o.a.camo:'orig',ca:!!o.a.ca}:null; st.gh=(st.role==='tirador'&&typeof o.g==='string'&&/^(bosque|montana|nieve|desierto)$/.test(o.g))?o.g:(st.role==='tirador'?null:st.gh); saveSt(st); } }catch(e){} try{ history.replaceState(null,'',location.pathname+location.search+'#/soldado'); }catch(e){} } }
   card().catch(()=>{});
-  renderAll();
+  renderAll(); perroBox();
   arm().then(M=>{ if(!document.getElementById('sdarma')) return;
      if(pre){ const lb=M.lastBuild&&M.lastBuild(); st.arma=(lb&&lb.id===pre)?lb:{id:pre,v:0,on:{},camo:'orig',ca:false}; if(!M.W.find(w=>w.id===pre)) st.arma=null; }
      $('sdarma').innerHTML=armaHTML(); calc(); }).catch(()=>{ $('sdarma').innerHTML='<p class="sd-warn">'+L('No se pudieron cargar las armas.','Could not load the weapons.')+'</p>'; });
@@ -260,7 +280,7 @@ function page(app,ctx){
   function equip(){ const box=$('sd3d'); if(ACTIVE3D||EQBUSY){ box.scrollIntoView({behavior:'smooth',block:'center'}); return; } EQBUSY=true; const my=++EQN; /* un solo visor 3D aunque se pulse dos veces mientras carga */
     box.innerHTML='<div class="sd-stage" id="sdst"><div class="sd-load">'+L('Cargando soldado 3D…','Loading 3D soldier…')+'</div></div><div id="sdcam"></div><div class="sd-src" id="sdcred"></div>';
     box.scrollIntoView({behavior:'smooth',block:'start'});
-    Promise.all([arm(),import('./soldado3d.js?v='+VER)]).then(([M,S])=>S.mount($('sdst'),st,D,M,{cam:$('sdcam'),cred:$('sdcred'),save:()=>saveSt(st)})).then(v=>{ if(my===EQN) EQBUSY=false; if(my!==EQN||!document.getElementById('sdst')){ v&&v.destroy(); return; } ACTIVE3D=v; })
+    Promise.all([arm(),import('./soldado3d.js?v='+VER)]).then(([M,S])=>S.mount($('sdst'),st,D,M,{cam:$('sdcam'),cred:$('sdcred'),save:()=>saveSt(st)})).then(v=>{ if(my===EQN) EQBUSY=false; if(my!==EQN||!document.getElementById('sdst')){ v&&v.destroy(); return; } ACTIVE3D=v; perro3d(); })
       .catch(e=>{ if(my===EQN) EQBUSY=false; console.warn(e); const s=$('sdst'); if(s) s.innerHTML='<div class="sd-load">'+L('No se pudo cargar el visor 3D en este dispositivo.','The 3D viewer could not load on this device.')+'</div>'; }); }
   if(sv.get('ver')==='3d') setTimeout(equip,50);
   if(sv.get('carta')==='1') setTimeout(()=>{ const b=$('sdsh'); if(b&&!SHOPEN){ b.click(); b.scrollIntoView({block:'center'}); } },80);

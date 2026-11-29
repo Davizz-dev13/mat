@@ -227,7 +227,7 @@ export function simulate(PA,PB,mk,seed,opt){ opt=opt||{}; const M=prep(MAPS[mk])
   return {w:end.w,how:end.how,t:end.t,fr,ev,log:LOG,S:S.map(s=>({hp:s.hp,stats:s.stats,P:s.P,med:s.med})),dt:DT*2,map:mk};
 }
 /* duelo canónico: el orden de los lados sale de los códigos, así los dos amigos ven el mismo resultado */
-export function duel(a,b,mk,round){ const sw=String(a.code||'')>String(b.code||''); const L0=sw?b:a, R0=sw?a:b; const seed=hash([L0.code||L0.P.nick,R0.code||R0.P.nick,mk,round||1].join('|'));
+export function duel(a,b,mk,round){ const sc=c=>(c&&window.MAT_SDP&&MAT_SDP.stripDog)?MAT_SDP.stripDog(c):c; const ac=sc(a.code||''), bc=sc(b.code||''); const sw=String(ac)>String(bc); const L0=sw?b:a, R0=sw?a:b, lc=sw?bc:ac, rc=sw?ac:bc; const seed=hash([lc||L0.P.nick,rc||R0.P.nick,mk,round||1].join('|'));
   /* se juega dos veces, cambiando de lado, para que empezar a la izquierda o a la derecha no cuente; gana quien gane las dos, o si se reparten, quien gane con más margen */
   const r1=simulate(L0.P,R0.P,mk,seed), r2=simulate(R0.P,L0.P,mk,(seed^0x9e3779b9)>>>0); const w1=r1.w, w2=r2.w<0?-1:1-r2.w;
   const m1=w1>=0?r1.S[w1].hp+(r1.how==='ko'?100:0):0, m2=w2>=0?r2.S[r2.w].hp+(r2.how==='ko'?100:0):0;

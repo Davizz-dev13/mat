@@ -57,7 +57,8 @@ function encode(X,d){ var st=X.st(), RS=roleList(X), ri=Math.max(0,RS.indexOf(st
   if(ex){ o.push(Math.round((+st.v||0)*10)&255, (+st.terr|0)&255, ((Math.round(+st.g||0))+128)&255); }
   if(look) pstr(o,look);
   pstr(o,(d&&d.nick)||'');
-  var ic=d&&d.ico!=null?d.ico:(X&&X.nickGet?icoGet():''), ii=ic?icoIdx(ic):0; if(ii>0) o.push(0xA7,ii); /* icono (opcional, al final): sin él, el código es el de siempre */
+  var pz=st.perro; if(pz&&typeof pz==='object'&&pz.r){ o.push(0xD9); pstr(o,[pz.r,pz.c,(pz.v?1:0)+(pz.g?2:0),pz.vc||'',pz.s||'',pz.b||''].join('.')); pstr(o,String(pz.n||'').slice(0,16)); }
+    var ic=d&&d.ico!=null?d.ico:(X&&X.nickGet?icoGet():''), ii=ic?icoIdx(ic):0; if(ii>0) o.push(0xA7,ii); /* icono (opcional, al final): sin él, el código es el de siempre */
   var c=sum(o); return group(b32e(o.concat(c))); }
 function decode(X,code){ var b=b32d(norm(code)); if(!b||b.length<9) return {err:'bad'}; var c=sum(b.slice(0,-2)); if(c[0]!==b[b.length-2]||c[1]!==b[b.length-1]) return {err:'sum'}; b=b.slice(0,-2); var p=0;
   function rd(){ if(p>=b.length) throw 0; return b[p++]; } function rs(){ var n=rd(), a=[]; for(var i=0;i<n;i++) a.push(rd()); return new TextDecoder().decode(new Uint8Array(a)); }
@@ -69,7 +70,7 @@ function decode(X,code){ var b=b32d(norm(code)); if(!b||b.length<9) return {err:
     var st={role:role,lvl:lvl,q:q,arma:arma,kg:kg||80,h:175,v:4,terr:0,g:0,camo:'od'}; if((f&7)&&role==='tirador') st.gh=GH[(f&7)-1]; else if(role==='tirador') st.gh='';
     if(f&16){ st.v=rd()/10; st.terr=rd(); st.g=rd()-128; }
     if(f&32){ rs().split(',').forEach(function(kv){ var i=kv.indexOf(':'); if(i>0) st[kv.slice(0,i)]=kv.slice(i+1); }); }
-    var nick=rs().slice(0,20), ico=icoTail(b,p); LASTP=p; return {st:st,nick:nick,rank:rank,count:count,top:top,ico:ico}; }catch(e){ return {err:'short'}; } }
+    var nick=rs().slice(0,20), ico=icoTail(b,p); LASTP=p; while(p<b.length){ var tg=b[p]; if(tg===0xD9){ try{ p++; var pa=rs().split('.'), pn=rs(); if(/^[a-z]{3}$/.test(pa[0]||'')) st.perro={r:pa[0],c:pa[1]||'',v:(+pa[2]&1)?1:0,g:(+pa[2]&2)?1:0,vc:pa[3]||'',s:pa[4]==='f'||pa[4]==='m'?pa[4]:'',b:pa[5]==='s'||pa[5]==='f'?pa[5]:'',n:pn.slice(0,16)}; }catch(e2){} break; } else if(tg===0xA7) p+=2; else break; } return {st:st,nick:nick,rank:rank,count:count,top:top,ico:ico}; }catch(e){ return {err:'short'}; } }
 
 /* ---------- la carta guardada (al pulsar «Compartir» en #/soldado) ---------- */
 function toJpeg(blob,w,h,crop){ return new Promise(function(res,rej){ var u=URL.createObjectURL(blob), im=new Image(); im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=w; c.height=h; var x=c.getContext('2d');
@@ -130,6 +131,7 @@ var LASTP=-1;
 function icoRecode(code,id){ try{ var b=b32d(norm(code)); if(!b||b.length<9) return code; LASTP=-1; var r=decode({D:{roles:[],order:[]},RL:function(){ return null; }},code); if(r.err||LASTP<0) return code; b=b.slice(0,-2);
   var o=b.slice(0,LASTP), p=LASTP; while(p<b.length){ if(b[p]===0xA7) p+=2; else if(b[p]===0xD9){ var s0=p; p++; for(var k=0;k<2&&p<b.length;k++) p+=1+b[p]; o=o.concat(b.slice(s0,p)); } else { o=o.concat(b.slice(p)); break; } }
   var ii=icoIdx(id); if(ii>0) o.push(0xA7,ii); return group(b32e(o.concat(sum(o)))); }catch(e){ return code; } }
+function stripDog(code){ try{ var b=b32d(norm(code)); if(!b||b.length<9) return code; var cs=sum(b.slice(0,-2)); if(cs[0]!==b[b.length-2]||cs[1]!==b[b.length-1]) return code; b=b.slice(0,-2); var p=0; function rd(){ if(p>=b.length) throw 0; return b[p++]; } function sks(){ var n=rd(); if(p+n>b.length) throw 0; p+=n; } if(rd()!==1) return code; rd(); var f=rd(); rd(); rd(); rd(); var nt=rd(); p+=nt*2; if(f&64){ var n=rd(); p+=n*2; } if(f&8){ var wl=rd(); if(p+wl>b.length) throw 0; p+=wl; if(wl){ rd(); sks(); var no=rd(); for(var k=0;k<no;k++){ sks(); sks(); } } } if(f&16) p+=3; if(f&32) sks(); sks(); var o=b.slice(0,p), had=false; while(p<b.length){ if(b[p]===0xD9){ had=true; p++; for(var j=0;j<2&&p<b.length;j++) p+=1+b[p]; } else if(b[p]===0xA7){ o=o.concat(b.slice(p,p+2)); p+=2; } else { o=o.concat(b.slice(p)); break; } } return had?group(b32e(o.concat(sum(o)))):code; }catch(e){ return code; } }
 function icoTail(b,p){ var ic=ICO[0][0]; try{ while(p<b.length){ var t=b[p]; if(t===0xA7){ if(p+1<b.length&&ICO[b[p+1]]) ic=ICO[b[p+1]][0]; p+=2; } else if(t===0xD9){ p++; for(var k=0;k<2&&p<b.length;k++) p+=1+b[p]; } else break; } }catch(e){} return ic; } /* bloques opcionales tras el apodo: 0xA7 icono, 0xD9 perro (se salta) */
 function icoPick(id){ id=icoSet(id); var S=slots(), ch=false; S.forEach(function(s){ if(s.code){ var n=icoRecode(s.code,id); if(n!==s.code){ s.code=n; ch=true; } } }); if(ch) jset(SK,S);
   if(OV){ OV.querySelectorAll('.sdc [data-sdc-copy]').forEach(function(b){ var n=icoRecode(b.getAttribute('data-sdc-copy'),id); b.setAttribute('data-sdc-copy',n); var w=b.parentNode.querySelector('a[href^="https://wa.me/"]'); if(w) w.href=waURL(n); }); }
@@ -217,7 +219,7 @@ function onClick(e){ var t=e.target; if(t===OV||t.closest('.sdpx')){ close(); re
 /* un enlace compartido (#/soldado?s=…) no pisa tu soldado con carta: entra como soldado nuevo */
 function guard(){ try{ if(/^#\/soldado\?(?:.*&)?s=/.test(location.hash)){ var a=active(); if(a&&a.ct&&slots().length<MAX&&JSON.stringify(jget(KEY,null))===JSON.stringify(a.st||null)) fresh(); } }catch(e){} }
 guard();
-window.MAT_SDP={encode:encode,decode:decode,card:card,codeRow:codeRow,slots:slots,sync:sync,active:active,open:open,norm:norm,paint:paint,ico:{list:function(){ return ICO.map(function(c){ return c[0]; }); },get:icoGet,set:icoPick,name:icoName,svg:icoSvg,html:icoHTML,rank:myRank}};
+window.MAT_SDP={encode:encode,decode:decode,stripDog:stripDog,card:card,codeRow:codeRow,slots:slots,sync:sync,active:active,open:open,norm:norm,paint:paint,ico:{list:function(){ return ICO.map(function(c){ return c[0]; }); },get:icoGet,set:icoPick,name:icoName,svg:icoSvg,html:icoHTML,rank:myRank}};
 function tick(){ try{ paint(); }catch(e){} }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',tick); else tick();
 addEventListener('hashchange',function(){ try{ if(OV) close(); sync(); guard(); }catch(e){} setTimeout(tick,0); });
