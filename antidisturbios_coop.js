@@ -1,12 +1,11 @@
 /* M.A.T · Antidisturbios · 👥 Cooperativo para 2 jugadores (11-11-2026)
-   Los dos móviles se conectan directamente (WebRTC). Un servicio público y gratuito (PeerJS) solo los pone en contacto;
-   no hay servidor de M.A.T ni cuentas. Los dos ejecutan la misma simulación con la misma semilla: el anfitrión marca el
+   Servidor propio de salas de M.A.T (mat-coop.sites.tab.bot) por HTTPS: funciona en cualquier red móvil (4G/5G) o WiFi,
+   sin cuentas ni WebRTC. Los dos ejecutan la misma simulación con la misma semilla: el anfitrión marca el
    reloj (pasos fijos de 0,5 s) y reparte las órdenes de los dos con el número de paso en que se aplican. Cada 10 s de
    juego se compara una huella del estado; si no coincide, el invitado copia el estado del anfitrión. */
 let A=null, S=null, VER='1';
-const PJ=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
-const PFX='mat-uip-', ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789', HK=20, TMO=15000, DROP=12000;
-const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun2.l.google.com:19302'}]};
+const API='https://mat-coop.sites.tab.bot/api';
+const HK=20, TMO=18000, DROP=16000;
 const COL={h:'#1f4fa3',g:'#1d8a4e'};
 const CSS='.coop{max-width:560px;margin:0 auto}.coop h2{margin:4px 0 8px;font-size:21px}.coop .cc{font:800 40px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:6px;text-align:center;padding:12px 6px;margin:8px 0;border-radius:12px;background:rgba(127,214,194,.12);border:1px solid rgba(127,214,194,.45)}.coop .st{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:15px}.coop .st.ok{background:rgba(70,180,110,.18);border:1px solid rgba(70,180,110,.55)}.coop .st.bad{background:rgba(255,90,70,.15);border:1px solid rgba(255,90,70,.5)}.coop .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.coop .row>*{flex:1 1 140px}.coop label{display:block;font-size:13px;opacity:.85;margin:6px 0 3px}.coop select,.coop input{width:100%;box-sizing:border-box;font-size:16px;padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit}.coop input.code{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:5px;text-transform:uppercase;text-align:center}.coop a.uip-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}.coop .lnk{word-break:break-all;font-size:13px;opacity:.85}.coop .tm{display:flex;gap:8px;margin:8px 0}.coop .tm div{flex:1;padding:8px;border-radius:10px;font-size:14px;border:2px solid}.uip-coop{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;margin:0 0 6px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)}.uip-coop .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}.uip-coop.bad{background:rgba(255,90,70,.15);border-color:rgba(255,90,70,.5)}.uip-coop .uip-btn{padding:4px 10px}';
 const L=(a,b)=>A.L(a,b);
@@ -14,11 +13,29 @@ function css(){ if(!document.getElementById('coopcss')){ const s=document.create
 function code(){ let c=''; const r=crypto.getRandomValues(new Uint32Array(5)); for(let i=0;i<5;i++) c+=ABC[r[i]%ABC.length]; return c; }
 function clean(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); }
 function link(c){ return location.origin+location.pathname+'#/antidisturbios?coop='+c; }
-function loadPJ(){ if(window.Peer) return Promise.resolve(window.Peer); if(loadPJ.p) return loadPJ.p;
-  loadPJ.p=new Promise((ok,ko)=>{ let i=0; const tryOne=()=>{ if(i>=PJ.length){ loadPJ.p=null; ko(new Error('peerjs')); return; } const s=document.createElement('script'); s.src=PJ[i++]; s.async=true; s.onload=()=>window.Peer?ok(window.Peer):tryOne(); s.onerror=()=>{ s.remove(); tryOne(); }; document.head.appendChild(s); }; tryOne(); });
-  return loadPJ.p; }
 function now(){ return Date.now(); }
-function send(m){ if(S&&S.conn&&S.conn.open){ try{ S.conn.send(m); }catch(e){} } }
+function api(path,body){ return fetch(API+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body||{}),mode:'cors'}).then(r=>r.json().catch(()=>({ok:false,error:'bad_resp'})).then(d=>Object.assign({_s:r.status},d))); }
+function send(m){ if(!S||!S.tok||S.dropped) return; S.out.push(m); flushSoon(S); }
+function flushSoon(s){ if(!s||s!==S||s.dropped||s.flushing||s.ft) return; s.ft=setTimeout(()=>{ s.ft=null; syncNow(s); }, 35); }
+function syncNow(s){ if(!s||s!==S||s.dropped||!s.tok||s.flushing) return;
+  if(!/^#\/antidisturbios/.test(location.hash)){ leave(); return; }
+  s.flushing=true; const batch=s.out.splice(0,35);
+  api('/sync',{code:s.code,tok:s.tok,out:batch,after:s.rxId}).then(d=>{
+    s.flushing=false; if(S!==s||s.dropped) return;
+    if(!d||!d.ok){
+      s.out=batch.concat(s.out);
+      if(d&&d.error==='no_room'){ drop(L('La sala ya no existe.','The room no longer exists.')); return; }
+      s.errs=(s.errs||0)+1; if(s.errs>=6&&s.st!=='wait') drop();
+      return;
+    }
+    s.errs=0;
+    if(s.role==='h'&&d.partnerJoined&&!s.hiSent){ s.hiSent=true; s.seen=now(); status(L('Tu compañero está entrando…','Your partner is joining…')); send({y:'hi',v:VER}); }
+    if(d.partnerOnline) s.seen=now();
+    if(d.lastId>s.rxId) s.rxId=d.lastId;
+    if(Array.isArray(d.msgs)) d.msgs.forEach(x=>{ if(S===s&&!s.dropped&&x&&x.m) onMsg(x.m); });
+    if(s.st!=='wait'&&!s.dropped&&now()-s.seen>DROP){ drop(); return; }
+    if(s.out.length) flushSoon(s);
+  }).catch(()=>{ s.flushing=false; if(S!==s||s.dropped) return; s.out=batch.concat(s.out); s.errs=(s.errs||0)+1; if(s.errs>=8&&s.st!=='wait') drop(); }); }
 function K(){ const G=A.G; return G?Math.round(G.t*2):0; }
 
 /* ---------- huella del estado (números exactos) ---------- */
@@ -117,10 +134,9 @@ function onMsg(m){ if(!S||!m||typeof m!=='object') return; S.seen=now();
   if(m.y==='a'){ S.adv=m.k; const ch=S.hp!==m.p||S.hs!==m.s; S.hp=m.p; S.hs=m.s; if(ch&&A.G){ A.G.pause=!!m.p; A.G.spd=m.s||1; A.render(); } return; }
   if(m.y==='h'){ S.hh[m.k]=m.h; return; }
   if(m.y==='sp'){ if(!S.sp||S.sp.id!==m.id) S.sp={id:m.id,n:m.n,cs:m.cs,p:[]}; S.sp.p[m.i]=m.s; if(S.sp.p.filter(x=>x!=null).length===m.n){ const txt=S.sp.p.join(''), cs=S.sp.cs; S.sp=null; load(txt); S.q=S.q.filter(x=>x.n>cs); Object.keys(S.hh).forEach(k=>{ if(+k<=K()) delete S.hh[k]; }); S.wait=false; S.rsN++; } return; } }
-function wire(conn){ S.conn=conn; conn.on('data',onMsg); conn.on('close',()=>drop()); conn.on('error',()=>{ if(S) S.cerr=(S.cerr||0)+1; }); }
 function drop(why){ if(!S||S.dropped) return; S.dropped=true; const wasGame=S.inGame&&A.G&&A.G.phase==='live';
-  try{ S.conn&&S.conn.close(); }catch(e){} try{ S.peer&&S.peer.destroy(); }catch(e){}
-  S.conn=null; S.solo=true; S.why=why||L('Se ha perdido la conexión con tu compañero.','The connection with your partner was lost.');
+  clearInterval(S.iv); clearTimeout(S.to); clearTimeout(S.ft); S.iv=null; S.to=null; S.ft=null;
+  S.solo=true; S.why=why||L('Se ha perdido la conexión con tu compañero.','The connection with your partner was lost.');
   if(wasGame){ S.st='solo'; S.q=S.role==='g'?[]:S.q; const G=A.G; G.pause=false; G.acc=0; if(S.role==='g'){ G.spd=S.hs||1; } A.toast(S.why,S.why); A.render(); A.kick(); }
   else if(S.inGame){ S.st='solo'; }
   else { S.st='err'; status(S.why+' '+L('Puedes volver al menú y crear otra sala.','You can go back to the menu and create another room.'),'bad'); } }
@@ -142,7 +158,7 @@ function bar(){ const el=document.getElementById('uip-coop'); if(!el) return; co
   if(h!==S.barH){ S.barH=h; el.className='uip-coop'+(S.solo?' bad':''); el.innerHTML=h; } }
 function coAct(a){ if(a==='again'&&S&&S.role==='h'&&!S.solo){ send({y:'lobby'}); A.kill(); S.inGame=false; S.st='conn'; lobby(); }
   else if(a==='leave'){ leave(); A.setupPage(); window.scrollTo&&window.scrollTo(0,0); } }
-function leave(silent){ if(!S) return; if(S.conn&&S.conn.open){ try{ S.conn.send({y:'bye'}); }catch(e){} } const s=S; S=null; A.setCO(null); clearInterval(s.iv); clearTimeout(s.to); setTimeout(()=>{ try{ s.conn&&s.conn.close(); }catch(e){} try{ s.peer&&s.peer.destroy(); }catch(e){} },300); }
+function leave(silent){ if(!S) return; const s=S; S=null; A.setCO(null); clearInterval(s.iv); clearTimeout(s.to); clearTimeout(s.ft); if(s.tok&&s.code&&!silent){ try{ api('/leave',{code:s.code,tok:s.tok}).catch(()=>{}); }catch(e){} } }
 const CTRL={ frame, cmd, mine, isHost:()=>!S||S.role==='h'||S.solo,
   mv:(o,x,y)=>{ const G=A.G; return o.van?['mv','v',G.vans.indexOf(o),x,y]:['mv','u',G.units.indexOf(o),x,y]; },
   order:(o,k)=>{ const G=A.G; if(o.van){ cmd(['vo',G.vans.indexOf(o),k]); return true; } if(k==='adv'||(k==='charge'&&A.MD&&G.cfg.d==='r')) return false; if(k==='charge'||k==='smoke'){ cmd(['or',G.units.indexOf(o),k,1]); return true; } cmd(['or',G.units.indexOf(o),k,0]); return true; },
@@ -161,7 +177,7 @@ const CTRL={ frame, cmd, mine, isHost:()=>!S||S.role==='h'||S.solo,
 function status(t,c){ const e=document.getElementById('coop-st'); if(e){ e.className='st'+(c?' '+c:''); e.innerHTML=t; } }
 function shell(inner){ css(); A.page('<div class="coop" id="coop">'+inner+'</div>'); const el=document.getElementById('coop'); el.addEventListener('click',e=>{ const b=e.target.closest('[data-co]'); if(b) uiAct(b.dataset.co,b); }); }
 function home(msg){ const en=A.EN();
-  shell('<h2>👥 '+L('Cooperativo (2 jugadores)','Co-op (2 players)')+'</h2><p class="uip-note">'+L('Jugáis los dos la misma operación, cada uno en su móvil, y os repartís los 4 grupos UIP: el anfitrión lleva G1–G2 y el invitado G3–G4. Los móviles se conectan directamente con un código de sala: no hace falta cuenta.','You both play the same operation, each on your own phone, and split the 4 UIP groups: the host has G1–G2 and the guest G3–G4. The phones connect directly with a room code: no account needed.')+'</p>'+
+  shell('<h2>👥 '+L('Cooperativo (2 jugadores)','Co-op (2 players)')+'</h2><p class="uip-note">'+L('Jugáis los dos la misma operación, cada uno en su móvil, y os repartís los 4 grupos UIP: el anfitrión lleva G1–G2 y el invitado G3–G4. Os conectáis con un código de sala desde cualquier red (WiFi o datos móviles): no hace falta cuenta.','You both play the same operation, each on your own phone, and split the 4 UIP groups: the host has G1–G2 and the guest G3–G4. Connect with a room code from any network (WiFi or mobile data): no account needed.')+'</p>'+
   '<div class="row"><button type="button" class="uip-btn pri" data-co="host">'+L('Crear sala','Create a room')+'</button></div>'+
   '<label for="coop-in">'+L('¿Te han pasado un código? Escríbelo aquí:','Got a code? Type it here:')+'</label><div class="row"><input id="coop-in" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC12"><button type="button" class="uip-btn" data-co="join">'+L('Unirme','Join')+'</button></div>'+
   '<div id="coop-st" class="st'+(msg?' bad':'')+'"'+(msg?'':' style="display:none"')+'>'+(msg||'')+'</div>'+
@@ -186,22 +202,20 @@ function uiAct(a){ if(a==='back'){ leave(); A.setupPage(); return; }
   if(a==='host') return host(); if(a==='join'){ const v=clean((document.getElementById('coop-in')||{}).value); if(v.length<4){ status(L('El código tiene 5 letras o números.','The code has 5 letters or numbers.'),'bad'); document.getElementById('coop-st').style.display=''; return; } return join(v); }
   if(a==='copy'){ const url=link(S.code); if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>status(L('Enlace copiado. Pégalo en WhatsApp.','Link copied. Paste it into WhatsApp.'))).catch(()=>prompt('',url)); else prompt('',url); return; }
   if(a==='go'&&S&&S.role==='h'&&S.st==='conn'){ const g=id=>(document.getElementById(id)||{}).value; const c={m:g('coop-m')||'sol',e:g('coop-e')||'tensa',h:g('coop-h')||'dia',sf:g('coop-mo')==='sf'?1:0,s:crypto.getRandomValues(new Uint32Array(1))[0]>>>0}; S.mo=c.sf?'sf':'n'; send({y:'go',c}); startGame(c); } }
-function newS(role){ if(S) leave(true); S={role,code:'',peer:null,conn:null,st:'wait',q:[],hh:{},adv:0,nc:0,ok:0,bad:0,late:0,rsN:0,snaps:0,sid:0,rc:0,sent:0,seen:now(),vo:[],last:'',cs:0};
-  S.iv=setInterval(()=>{ if(!S) return; if(!/^#\/antidisturbios/.test(location.hash)){ leave(); return; } if(S.conn&&S.conn.open){ send({y:'k'}); if(now()-S.seen>DROP&&!S.dropped) drop(); } },2000); return S; }
-function pjErr(e){ const t=e&&e.type; return t==='peer-unavailable'?L('No hay ninguna sala abierta con ese código. Revisa el código o pide que creen otra sala.','There is no open room with that code. Check the code or ask for a new room.'):t==='browser-incompatible'?L('Este navegador no permite la conexión directa. Prueba con Chrome o Safari actualizados.','This browser does not support direct connections. Try an up-to-date Chrome or Safari.'):L('No se pudo conectar. Probad los dos con WiFi o con otra red.','Could not connect. Both of you try WiFi or another network.'); }
-function host(tries){ tries=tries||0; const s=newS('h'); s.code=code(); lobby(); status(L('Abriendo la sala…','Opening the room…'));
-  loadPJ().then(Peer=>{ if(S!==s) return; const p=new Peer(PFX+s.code,{config:ICE,debug:0}); s.peer=p;
-    p.on('open',()=>{ if(S!==s) return; lobby(); });
-    p.on('connection',c=>{ if(S!==s) return; if(s.conn&&!s.dropped){ c.on('open',()=>{ try{ c.send({y:'full'}); }catch(e){} setTimeout(()=>c.close(),500); }); return; }
-      wire(c); status(L('Tu compañero está entrando…','Your partner is joining…')); s.to=setTimeout(()=>{ if(S===s&&s.st==='wait'){ try{ c.close(); }catch(e){} s.conn=null; status(L('Tu compañero no ha podido conectar. Probad los dos con WiFi o con otra red, y que vuelva a meter el código.','Your partner could not connect. Both of you try WiFi or another network, then have them enter the code again.'),'bad'); } },TMO);
-      c.on('open',()=>{ if(S!==s) return; s.seen=now(); c.send({y:'hi',v:VER}); }); });
-    p.on('error',e=>{ if(S!==s) return; if(e&&e.type==='unavailable-id'&&tries<4){ leave(true); host(tries+1); return; } if(s.inGame) return; status(pjErr(e),'bad'); }); })
-  .catch(()=>{ if(S===s) status(L('No se pudo cargar la conexión. Revisa tu internet y vuelve a intentarlo.','The connection could not be loaded. Check your internet and try again.'),'bad'); }); }
+function newS(role){ if(S) leave(true); S={role,code:'',tok:'',out:[],rxId:0,flushing:false,ft:null,hiSent:false,errs:0,st:'wait',q:[],hh:{},adv:0,nc:0,ok:0,bad:0,late:0,rsN:0,snaps:0,sid:0,rc:0,sent:0,seen:now(),vo:[],last:'',cs:0};
+  S.iv=setInterval(()=>{ if(!S||S.dropped) return; if(!/^#\/antidisturbios/.test(location.hash)){ leave(); return; } if(S.tok) syncNow(S); }, 320); return S; }
+function srvErr(d){ const e=d&&d.error;
+  if(e==='no_room') return L('No hay ninguna sala abierta con ese código. Revisa el código o pide que creen otra sala.','There is no open room with that code. Check the code or ask for a new one.');
+  if(e==='full') return L('Esa sala ya tiene dos jugadores.','That room already has two players.');
+  return L('No se pudo conectar con el servidor de salas. Comprueba tu conexión e inténtalo de nuevo.','Could not reach the room server. Check your internet and try again.'); }
+function host(){ const s=newS('h'); lobby(); status(L('Abriendo la sala…','Opening the room…'));
+  api('/host',{}).then(d=>{ if(S!==s) return; if(!d||!d.ok){ status(srvErr(d),'bad'); return; }
+    s.code=d.code; s.tok=d.tok; s.seen=now(); lobby(); syncNow(s); })
+  .catch(()=>{ if(S===s) status(srvErr(),'bad'); }); }
 function join(cc){ const s=newS('g'); s.code=cc; lobby(); status(L('Conectando con la sala ','Connecting to room ')+cc+'…');
-  const fail=t=>{ if(S!==s||s.st!=='wait') return; const m=t||L('No se pudo conectar. Probad los dos con WiFi o con otra red.','Could not connect. Both of you try WiFi or another network.'); leave(true); home(m); };
+  const fail=t=>{ if(S!==s||s.st!=='wait') return; const m=t||L('No se pudo conectar con la sala. Vuelve a intentarlo.','Could not connect to the room. Try again.'); leave(true); home(m); };
   s.to=setTimeout(()=>fail(),TMO);
-  loadPJ().then(Peer=>{ if(S!==s) return; const p=new Peer({config:ICE,debug:0}); s.peer=p;
-    p.on('open',()=>{ if(S!==s) return; const c=p.connect(PFX+cc,{reliable:true,serialization:'json'}); wire(c); c.on('open',()=>{ s.seen=now(); }); });
-    p.on('error',e=>{ if(S!==s) return; if(s.inGame) return; fail(pjErr(e)); }); })
-  .catch(()=>fail(L('No se pudo cargar la conexión. Revisa tu internet y vuelve a intentarlo.','The connection could not be loaded. Check your internet and try again.'))); }
+  api('/join',{code:cc}).then(d=>{ if(S!==s) return; if(!d||!d.ok){ fail(srvErr(d)); return; }
+    s.code=d.code; s.tok=d.tok; s.seen=now(); syncNow(s); })
+  .catch(()=>fail(srvErr())); }
 export function open(api,cc,ver){ A=api; VER=ver||'1'; css(); if(window) window.MAT_AD_COOP=()=>S; cc=clean(cc); if(cc&&cc.length>=4) join(cc); else home(); }
