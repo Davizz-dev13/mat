@@ -1,0 +1,32 @@
+name: noticias-diarias
+on:
+  schedule:
+    # 06:30 UTC = 07:30 CET (invierno). En verano (CEST) corre a las 08:30.
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet openai
+      - name: Genera edicion (publica solo si 5 items limpios)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python scripts/genera_edicion.py
+      - name: Commit y push solo si la edicion cambio
+        run: |
+          git config user.name 'Davizz-dev13'
+          git config user.email 'davidgallardomoreno7@gmail.com'
+          git add noticias.json
+          if git diff --cached --quiet; then
+            echo "Sin edicion nueva hoy; queda la ultima buena."
+          else
+            git commit -m "Noticias (sistema independiente): $(date -u +%Y-%m-%d)"
+            git push
+          fi
