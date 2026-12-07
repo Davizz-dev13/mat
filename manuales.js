@@ -7,6 +7,7 @@ var M=window.MAT_MANUALES_DATA||[];
 
 function css(){ if(document.getElementById('mn-css')) return; var s=document.createElement('style'); s.id='mn-css'; s.textContent=
 '.mn h1{margin:6px 0 4px}.mn-cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px;display:flex;align-items:center;gap:10px}.mn-cat:after{content:"";flex:1;height:1px;background:var(--line)}'+
+'.mn-det{margin:0}.mn-det>summary{list-style:none;cursor:pointer;user-select:none}.mn-det>summary::-webkit-details-marker{display:none}.mnx-arr{display:inline-block;transition:transform .2s;color:#c8f03c}.mn-det[open]>summary .mnx-arr{transform:rotate(90deg)}.mnx-n{opacity:.6}.mn-det>summary:hover{color:#fff}'+
 '.mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}'+
 '.mn-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background-size:cover;background-position:center;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}.mn-card:hover{transform:translateY(-2px);border-color:#8f9a6a}'+
 '.mn-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,6,.05) 0%,rgba(8,10,6,.55) 55%,rgba(8,10,6,.93) 100%)}.mn-card>div{position:relative;padding:14px}.mn-card .t{font-weight:700;font-size:17px;line-height:1.2}.mn-card .d{font-size:13px;color:#d7dccb;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mn-card .m{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c8f03c;margin-top:8px}'+
@@ -43,9 +44,9 @@ window.MAT_MANUALES=function(app,X){
   if(!id){
     var h=X.crumbs([[T.home,'#/'],[T.h]])+'<div class="mn" data-noi18n><h1>'+esc(T.h)+'</h1><p class="sub">'+T.sub+'</p>';
     CATS.forEach(function(c){ var ms=M.filter(function(m){ return m.cat===c.id; }); if(!ms.length) return;
-      h+='<div class="mn-cat">'+esc(c.n[L])+' <a class="mn-chip pdf" style="text-transform:none;letter-spacing:0;font-size:12px" href="manuales/pdf/guia-'+c.id+'-'+L+'.pdf" download>⬇ '+(L==='en'?'Full guide (PDF)':'Guía completa (PDF)')+'</a></div><div class="mn-grid">';
+      h+='<details class="mn-det"><summary class="mn-cat"><span class="mnx-arr">▸</span> '+esc(c.n[L])+' <span class="mnx-n">('+ms.length+')</span> </summary><div style="margin:4px 0 12px"><a class="mn-chip pdf" style="font-size:12px" href="manuales/pdf/guia-'+c.id+'-'+L+'.pdf" download>⬇ '+(L==='en'?'Full guide (PDF)':'Guía completa (PDF)')+'</a></div><div class="mn-grid">';
       ms.forEach(function(m){ var d=m[L]; h+='<a class="mn-card" href="#/manuales/'+m.id+'" '+bg(m.id)+'><div><div class="t">'+esc(d.t)+'</div><div class="d">'+esc(d.d)+'</div><div class="m">'+m.mins+' '+T.min+' · PDF</div></div></a>'; });
-      h+='</div>'; });
+      h+='</div></details>'; });
     h+='</div>'; X.set(h,T.h); return; }
   var m=M.filter(function(x){ return x.id===id; })[0];
   if(!m){ X.set(X.crumbs([[T.home,'#/'],[T.h,'#/manuales']])+'<p class="sub">'+T.nf+'</p>',T.h); return; }
