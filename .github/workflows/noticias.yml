@@ -3,7 +3,15 @@ on:
   schedule:
     # 06:30 UTC = 07:30 CET (invierno). En verano (CEST) corre a las 08:30.
     - cron: '30 6 * * *'
+    # Reintentos redundantes: los crons de GitHub llegan tarde o se pierden.
+    # Si ya hay edicion automatica de hoy, el resto salen sin hacer nada.
+    - cron: '15 7 * * *'
+    - cron: '45 8 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: noticias-diarias
+  cancel-in-progress: false
 
 jobs:
   genera:
@@ -11,15 +19,29 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+        with:
+          fetch-depth: 40
+      - name: Comprobar si ya hay edicion automatica hoy
+        id: guard
+        run: |
+          if git log --since="$(date -u +%Y-%m-%d)T00:00:00Z" --format=%s | grep -q 'Noticias (sistema independiente)'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Ya hay edicion automatica de hoy."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet openai
-      - name: Genera edicion (publica solo si 5 items limpios)
+      - if: steps.guard.outputs.skip != 'true'
+        run: pip install --quiet openai
+      - if: steps.guard.outputs.skip != 'true'
+        name: Genera edicion (publica solo si 5 items limpios)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python scripts/genera_edicion.py
-      - name: Commit y push solo si la edicion cambio
+      - if: steps.guard.outputs.skip != 'true'
+        name: Commit y push solo si la edicion cambio
         run: |
           git config user.name 'Davizz-dev13'
           git config user.email 'davidgallardomoreno7@gmail.com'
