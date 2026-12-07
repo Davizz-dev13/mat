@@ -293,7 +293,7 @@ ${LOG}
 <li>Los aviones militares y muchos buques de guerra no aparecen o aparecen de forma parcial.</li>
 <li>La cobertura depende de dónde haya receptores. Los datos gratuitos suelen tener retraso y menos histórico que los de pago.</li>
 <li>Los datos son una pista y se contrastan con imágenes, satélite y otras fuentes.</li></ul>
-<p class="osn">Aquí hablamos de tráfico civil y de método. No se trata de seguir a personas concretas.</p>`,
+<p class="osn">Aquí hablamos de tráfico civil y de método. No se trata de seguir a personas concretas ni de localizar unidades militares en activo, sus rutas, horarios o puntos débiles. En M.A.T solo practicamos con casos históricos, de museo o civiles.</p>`,
  s:[['ADS-B Exchange (datos de vuelos)','https://globe.adsbexchange.com/'],['VesselFinder (datos AIS)','https://www.vesselfinder.com/'],['Flightradar24','https://www.flightradar24.com/'],['MarineTraffic','https://www.marinetraffic.com/'],['Bellingcat Toolkit','https://bellingcat.gitbook.io/toolkit']]},
 
 {t:'Webs, dominios y empresas: investigar una página',min:3,h:`

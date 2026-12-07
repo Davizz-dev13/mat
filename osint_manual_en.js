@@ -289,7 +289,7 @@ ${LOG}
 <li>Military aircraft and many warships do not appear, or only partly.</li>
 <li>Coverage depends on where receivers are. Free data is usually delayed and has less history than paid data.</li>
 <li>The data is a clue and is cross-checked with images, satellite and other sources.</li></ul>
-<p class="osn">Here we talk about civilian traffic and method. It is not about following specific people.</p>`,
+<p class="osn">Here we talk about civilian traffic and method. It is not about following specific people or locating active military units, their routes, schedules or weak points. At M.A.T we only practise with historic, museum or civilian cases.</p>`,
  s:[['ADS-B Exchange (flight data)','https://globe.adsbexchange.com/'],['VesselFinder (AIS data)','https://www.vesselfinder.com/'],['Flightradar24','https://www.flightradar24.com/'],['MarineTraffic','https://www.marinetraffic.com/'],['Bellingcat Toolkit','https://bellingcat.gitbook.io/toolkit']]},
 
 {t:'Websites, domains and companies: investigating a page',min:3,h:`
