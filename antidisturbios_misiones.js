@@ -254,7 +254,7 @@ function visCtx(){ const ai=G.E.indexOf('a'); return {ai,jx:G.jx,oc:G.oc}; }
 function visEvents(){ const c=visCtx(); return G.inc.map((id,s)=>{ const I=INC.find(x=>x.id===id); const mx=VSLOT[s].max;
   return {k:id,nm:I.nm,time:hm(VSLOT[s].off),t:I.t(s,c),at:()=>I.at(c),o:I.o.map(o=>Object.assign({},o,{pts:o.ok===2?mx:o.ok?Math.round(mx*0.4):0}))}; }); }
 function visChoose(i){ const E=visEvents()[G.ev]; const o=E.o[i]; G.dec.push({ph:3,ok:o.ok,t:E.time+' · '+L(E.nm[0],E.nm[1]),r:L(o.es,o.en),why:L(o.why[0],o.why[1]),pts:o.pts,max:VSLOT[G.ev].max});
-  G.fb={cls:o.ok===2?'g':o.ok?'p':'b',b:(o.ok===2?'✓ ':o.ok?'~ ':'✗ ')+L(o.es,o.en),t:L(o.why[0],o.why[1])}; lg(L(o.why[0],o.why[1]),null,o.ok===2?'good':'bad');
+  G.fb={cls:o.ok===2?'g':o.ok?'p':'b',b:(o.ok===2?'✓ ':o.ok?'~ ':'✗ ')+L(o.es,o.en),t:L(o.why[0],o.why[1])}; lg(o.why[0],o.why[1],o.ok===2?'good':'bad');
   G.ev++; G.pulse=null; G.wait=true; }
 function visCont(){ G.wait=false; G.fb=null; const ai=G.E.indexOf('a'); const e=ENT_MAYOR[ai];
   if(G.ev===1){ G.tclock=hm(VSLOT[1].off); const q=e.q; const far=[q[Math.min(q.length-2,8)],q[Math.min(q.length-1,9)]]; G.vip={x:far[0],y:far[1],path:[[e.x,e.y],[e.ix,e.iy],[G.dais[0],G.dais[1]+1]],k:0,st:'car'}; G.pulse=visEvents()[1].at(); }
@@ -420,7 +420,7 @@ function busTick(dt){ if(G.phase!=='drive') return !!G.pulse; const v=(G.spd==='
 function busChoose(i){ const E=busEvents()[G.ev]; const o=E.o[i]; if(o.dis) return; const e=o.e||{}; G.delay+=e.delay||0; G.hits+=e.hits||0; G.ten+=e.ten||0; G.force+=e.force||0;
   const nm=(E.k?E.k+' · ':'')+L(E.nm[0],E.nm[1]);
   G.dec.push({ph:2,ok:o.ok,t:nm,r:L(o.es,o.en),why:L(o.why[0],o.why[1]),pts:o.ok===2?10:o.ok?5:0,max:10});
-  G.fb={cls:o.ok===2?'g':o.ok?'p':'b',b:(o.ok===2?'✓ ':o.ok?'~ ':'✗ ')+L(o.es,o.en),t:L(o.why[0],o.why[1])}; lg(L(o.why[0],o.why[1]),null,o.ok===2?'good':'bad');
+  G.fb={cls:o.ok===2?'g':o.ok?'p':'b',b:(o.ok===2?'✓ ':o.ok?'~ ':'✗ ')+L(o.es,o.en),t:L(o.why[0],o.why[1])}; lg(o.why[0],o.why[1],o.ok===2?'good':'bad');
   if(e.hits) G.fx.push({s:G.bs,t:performance.now()}); G.pulse=null; G.wait=true; G.phase='drive'; G.stopAt=G.bs; render(); }
 function busCont(){ G.wait=false; G.fb=null; G.ev++; const E=busEvents(); G.stopAt=G.ev<E.length?E[G.ev].s:null; animOn(); render(); }
 function endBus(){ const d=G.delay; const h=d<=1?10:d<=3?6:d<=6?3:0; const b=G.hits===0?10:G.hits===1?6:G.hits===2?3:0; const pub=G.ten===0&&G.force===0?5:G.ten<=2&&G.force===0?3:0;
