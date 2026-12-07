@@ -7,6 +7,8 @@ var M=window.MAT_MANUALES_DATA||[];
 
 function css(){ if(document.getElementById('mn-css')) return; var s=document.createElement('style'); s.id='mn-css'; s.textContent=
 '.mn h1{margin:6px 0 4px}.mn-cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px;display:flex;align-items:center;gap:10px}.mn-cat:after{content:"";flex:1;height:1px;background:var(--line)}'+
+'.mn-fig{margin:12px 0;background:#fff;border-radius:10px;padding:10px;text-align:center}.mn-fig img{max-width:100%;height:auto;max-height:420px}.mn-fig figcaption{color:#333;font-size:12px;margin-top:6px}'+
+
 '.mn-det{margin:0}.mn-det>summary{list-style:none;cursor:pointer;user-select:none}.mn-det>summary::-webkit-details-marker{display:none}.mnx-arr{display:inline-block;transition:transform .2s;color:#c8f03c}.mn-det[open]>summary .mnx-arr{transform:rotate(90deg)}.mnx-n{opacity:.6}.mn-det>summary:hover{color:#fff}'+
 '.mn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}'+
 '.mn-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background-size:cover;background-position:center;color:#fff;text-decoration:none;transition:transform .2s,border-color .2s}.mn-card:hover{transform:translateY(-2px);border-color:#8f9a6a}'+
@@ -56,6 +58,7 @@ window.MAT_MANUALES=function(app,X){
   h+='<p class="mn-lead">'+esc(d.intro)+'</p><div class="mn-ctl"><button type="button" id="mnoa">'+T.oa+'</button><button type="button" id="mnca">'+T.ca+'</button></div>';
   d.steps.forEach(function(s,i){ var title=s.h.replace(/^\d+\.\s*/,'');
     h+='<details class="mn-step"'+(i===0?' open':'')+'><summary><span class="mn-n">'+(i+1)+'</span>'+esc(title)+'<span class="mn-chev">›</span></summary><div class="mn-body">'+s.p.map(function(x){ return x.indexOf('|')>-1?'<ul class="mn-ck">'+x.split('|').map(function(it){return '<li>'+esc(it)+'</li>';}).join('')+'</ul>':'<p>'+esc(x)+'</p>'; }).join('');
+    if(s.img) h+='<figure class="mn-fig"><img src="img/manuales/fig/'+esc(s.img[0])+'" alt="'+esc(s.img[1])+'" loading="lazy"><figcaption>'+esc(s.img[1])+'</figcaption></figure>';
     if(s.widget==='watch') h+='<div class="mn-w">'+watchSVG()+'<div class="mn-wc"><label for="mnt">'+T.tm+': <span id="mntv"></span></label><input id="mnt" type="range" min="480" max="1080" step="5" value="540"><div class="chk"><input id="mnd" type="checkbox"><label for="mnd" style="display:inline;margin:0">'+T.dst+'</label></div><div class="mn-out" id="mno"></div></div></div>';
     if(s.widget==='polar') h+='<div class="mn-w">'+polarSVG()+'<div class="mn-wc">'+T.polar+'</div></div>';
     h+='</div></details>'; });
