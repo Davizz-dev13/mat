@@ -63,7 +63,7 @@ window.MAT_MANUALES=function(app,X){
     if(s.widget==='polar') h+='<div class="mn-w">'+polarSVG()+'<div class="mn-wc">'+T.polar+'</div></div>';
     h+='</div></details>'; });
   h+='<div class="mn-h">'+T.tips+'</div><div class="mn-tipg">'+d.tips.map(function(x){ return '<div class="mn-tip">'+esc(x)+'</div>'; }).join('')+'</div><div class="mn-warn"><b>'+T.wa+'.</b> '+esc(d.warn)+'</div>';
-  h+='<div class="mn-h">'+T.src+'</div><p style="font-size:13px;color:var(--dim)">'+T.bn+'</p><ul class="mn-src">'+d.src.map(function(x){ return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a></li>'; }).join('')+'</ul>';
+  h+='<div class="mn-h">'+T.src+'</div><p style="font-size:13px;color:var(--dim)">'+T.bn+'</p>'+(d.src.some(function(x){return /CICR|ICRC/.test(x.n);})?'<p style="font-size:13px;color:var(--dim)">'+(EN?'Parts based on ICRC materials are a summary and adaptation in my own words; this is not an ICRC publication.':'Las partes basadas en materiales del CICR son un resumen y adaptación con palabras propias; no es una publicación del CICR.')+'</p>':'')+'<ul class="mn-src">'+d.src.map(function(x){ return '<li><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a></li>'; }).join('')+'</ul>';
   if(m.credit) h+='<p class="mn-ph">'+T.ph+': <a href="'+esc(m.credit.u)+'" target="_blank" rel="noopener">'+esc(m.credit.t)+'</a>, '+esc(m.credit.a)+', '+esc(m.credit.l)+', Wikimedia Commons.</p>';
   h+='<p><a class="btn" href="manuales/pdf/'+m.id+'-'+L+'.pdf" download style="margin-top:10px">⬇ '+T.pdf+'</a> <a class="btn" href="#/manuales" style="margin-top:10px">'+T.all+'</a></p></div>';
   X.set(h,d.t);
