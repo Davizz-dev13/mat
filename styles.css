@@ -1365,3 +1365,17 @@ html[lang=en] .rc.on .rt:after,html[lang=en] .ddfe.on .go:after{content:" · tap
  .mxk::-webkit-scrollbar{display:none}
  .mxk .chip{flex:0 0 auto}
 }
+
+/* Boton TikTok del pie (Jose Luis) */
+.foot-tt{display:flex;justify-content:flex-end;margin-top:14px}
+.tt-btn{--cut:12px;display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 22px;background:var(--lime,#c8f03c);color:#11130c;text-decoration:none;text-align:left;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));-webkit-tap-highlight-color:transparent}
+.tt-btn:hover,.tt-btn:focus-visible{background:#d9ff55}
+.tt-btn:focus-visible{outline:2px solid #efeee6;outline-offset:2px}
+.tt-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0b0c0a;color:var(--lime,#c8f03c);font-size:14px;line-height:1}
+.tt-tx{display:flex;flex-direction:column;line-height:1.15}
+.tt-tx b{font-size:16px;font-weight:700}
+.tt-tx small{font-size:12px;font-weight:500}
+.tt-en{display:none}
+html[lang="en"] .tt-es{display:none}
+html[lang="en"] .tt-en{display:inline}
+@media(max-width:600px){.foot-tt{justify-content:center}}
