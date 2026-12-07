@@ -46,6 +46,9 @@ function leaflet(){ if(window.L&&window.L.map) return Promise.resolve(window.L);
     const s=document.createElement('script'); s.src='leaflet.js?v='+V(); s.onload=()=>{ if(window.L&&window.L.map) res(window.L); else { LP=null; rej(new Error('leaflet')); } }; s.onerror=()=>{ LP=null; rej(new Error('leaflet')); }; document.head.appendChild(s); });
   return LP; }
 function jget(f){ return fetch(f+'?v='+V()).then(r=>{ if(!r.ok) throw new Error(f); return r.json(); }); }
+let TEMAS=null;
+function loadTemas(){ return TEMAS?Promise.resolve(TEMAS):jget('osint_temas.json').then(x=>TEMAS=x).catch(()=>TEMAS={}); }
+function tema(){ const t=store('mat_osint_tema'); return t==='puertos'||t==='historicos'?t:''; }
 function loadData(){ return Promise.all([CITIES?CITIES:jget('osint_ciudades.json').then(x=>CITIES=x), POOL?POOL:jget('osint_pool.json').then(x=>POOL=x)]); }
 
 /* ---------- generación de retos ---------- */
@@ -53,7 +56,7 @@ const strip=s=>{ const d=document.createElement('div'); d.innerHTML=String(s||''
 async function fromCity(c){ /* c = [es,en,pais,paisen,cont,lat,lon] */
   const u=API+'?'+new URLSearchParams({action:'query',format:'json',origin:'*',generator:'geosearch',ggscoord:c[5]+'|'+c[6],ggsradius:'6000',ggsnamespace:'6',ggslimit:'50',
     prop:'imageinfo|categories|coordinates',iiprop:'url|size|extmetadata|mime',iiurlwidth:'1000',cllimit:'500',colimit:'50'});
-  const r=await fetch(u); if(!r.ok) throw new Error('commons'); const j=await r.json(); if(!j.query) return null;
+  const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),4500); let r; try{ r=await fetch(u,{signal:ac.signal}); } finally{ clearTimeout(tm); } if(!r.ok) throw new Error('commons'); const j=await r.json(); if(!j.query) return null;
   const out=[];
   for(const pg of Object.values(j.query.pages)){
     const ii=(pg.imageinfo||[])[0]; if(!ii||ii.mime!=='image/jpeg'||!pg.coordinates) continue;
@@ -67,16 +70,23 @@ async function fromCity(c){ /* c = [es,en,pais,paisen,cont,lat,lon] */
   out.sort((a,b)=>b.sc-a.sc||a.k-b.k); return out;
 }
 function mk(c,im,src){ return {es:c[0],en:c[1],pais:c[2],paisen:c[3],cont:c[4],lat:im.lat,lon:im.lon,u:im.u,pg:im.pg,t:im.t,lic:im.lic,lu:im.lu,au:im.au,src}; }
-async function liveChallenge(R,top,minSc,tries){ /* R: generador pseudoaleatorio; top: nº de mejores fotos entre las que elegir */
-  for(let i=0;i<tries;i++){ const c=CITIES[Math.floor(R()*CITIES.length)]; let L;
-    try{ L=await fromCity(c); }catch(e){ return null; }
-    if(L&&L.length&&L[0].sc>=minSc){ const n=Math.min(top,L.length); return mk(c,L[Math.floor(R()*n)],'live'); } }
+async function liveChallenge(R,top,minSc,tries,LIST){ LIST=LIST||CITIES; /* R: generador pseudoaleatorio; top: nº de mejores fotos entre las que elegir.
+  Prueba varias ciudades a la vez (el orden decide, así el reto diario sigue siendo el mismo) con un tope de tiempo total. */
+  const t0=Date.now(); let dead=false;
+  for(let i=0;i<tries&&Date.now()-t0<9000&&!dead;i+=3){ const cs=[0,1,2].map(()=>LIST[Math.floor(R()*LIST.length)]), picks=[0,1,2].map(()=>R());
+    const res=await Promise.all(cs.map(c=>fromCity(c).catch(()=>undefined)));
+    if(res.every(x=>x===undefined)) dead=true; /* sin red o límite de Commons: se usa el fondo de fotos revisadas */
+    for(let k=0;k<3;k++){ const L=res[k]; if(L&&L.length&&L[0].sc>=minSc){ const n=Math.min(top,L.length); return mk(cs[k],L[Math.floor(picks[k]*n)],'live'); } } }
   return null; }
-function poolChallenge(R){ const p=POOL[Math.floor(R()*POOL.length)]; return {es:p.es,en:p.en,pais:p.pais,paisen:p.paisen,cont:p.cont,lat:p.lat,lon:p.lon,u:p.u,pg:p.pg,t:p.t,lic:p.lic,lu:p.lu,au:p.au,src:'pool'}; }
+function poolChallenge(R){ const PP=POOL.filter(x=>!x.tema), p=PP[Math.floor(R()*PP.length)]; return {es:p.es,en:p.en,pais:p.pais,paisen:p.paisen,cont:p.cont,lat:p.lat,lon:p.lon,u:p.u,pg:p.pg,t:p.t,lic:p.lic,lu:p.lu,au:p.au,src:'pool'}; }
 async function dailyChallenge(){ const d=madridDay(), k='mat_osint_c_'+d.key, c=store(k); if(c) return {d,c};
   let ch=await liveChallenge(rng(d.n*7919+13),3,3,12); if(!ch) ch=poolChallenge(rng(d.n*7919+13));
   store(k,ch); return {d,c:ch}; }
-async function freeChallenge(){ const R=Math.random; let ch=await liveChallenge(R,6,3,3)||await liveChallenge(R,6,1,4); if(!ch) ch=poolChallenge(R); return ch; }
+let NEXT=null,NEXTT='';
+async function makeFree(){ const R=Math.random, t=tema();
+  if(t){ const pp=POOL.filter(x=>x.tema===t); if(pp.length){ const p=pp[Math.floor(R()*pp.length)]; return Object.assign({},p,{src:'pool'}); } }
+  let ch=await liveChallenge(R,6,3,3)||await liveChallenge(R,6,1,3); if(!ch) ch=poolChallenge(R); return ch; }
+async function freeChallenge(){ const p=(NEXTT===tema())?NEXT:null; NEXT=null; let ch=null; if(p){ try{ ch=await Promise.race([p,new Promise(r=>setTimeout(()=>r(null),300))]); }catch(e){} } if(!ch) ch=await makeFree(); setTimeout(()=>{ NEXTT=tema(); NEXT=makeFree().then(c=>{ const im=new Image(); im.referrerPolicy='no-referrer'; im.src=c.u; return c; }).catch(()=>null); },1500); return ch; }
 
 /* ---------- progreso (guardado en el navegador) ---------- */
 const RANKS=[[0,'Aprendiz','Trainee'],[3000,'Observador','Observer'],[10000,'Analista','Analyst'],[25000,'Analista sénior','Senior analyst'],[60000,'Jefe de equipo','Team lead'],[120000,'Maestro OSINT','OSINT master']];
@@ -180,7 +190,7 @@ async function detective(mode){
   if(pie){ const R=Math.random, real=(c.es===undefined)?null:c; const tru=R()<.5; let fc=null;
     if(!tru){ const pool=CITIES.filter(x=>x[2]!==c.pais&&(R()<.5?x[4]===c.cont:true)); const same=pool.filter(x=>x[4]===c.cont); const arr=(same.length&&R()<.6)?same:pool; fc=arr[Math.floor(R()*arr.length)]; }
     claim={tru,name:tru?(EN()?c.en:c.es):(EN()?fc[1]:fc[0]),pais:tru?(EN()?(c.paisen||c.pais):c.pais):(EN()?fc[3]:fc[2]),lat:tru?c.lat:fc[5],lon:tru?c.lon:fc[6]}; }
-  const tabs='<div class="os-tabs"><a href="#/osint/detective"'+(!free&&!pie?' class="on"':'')+'>'+L2('Caso de hoy','Today')+'</a><a href="#/osint/detective/libre"'+(free?' class="on"':'')+'>'+L2('Sin fin','Endless')+'</a><a href="#/osint/detective/pie"'+(pie?' class="on"':'')+'>'+L2('¿Pie de foto?','Caption?')+'</a></div>';
+  const tabs='<div class="os-tabs"><a href="#/osint/detective"'+(!free&&!pie?' class="on"':'')+'>'+L2('Caso de hoy','Today')+'</a><a href="#/osint/detective/libre"'+(free?' class="on"':'')+'>'+L2('Sin fin','Endless')+'</a><a href="#/osint/detective/pie"'+(pie?' class="on"':'')+'>'+L2('¿Pie de foto?','Caption?')+'</a></div>'+(free||pie?'<div class="os-tabs os-tema">'+[['',L2('Todo','All')],['puertos',L2('Puertos y barcos','Ports and ships')],['historicos',L2('Lugares históricos de guerra','Historic war sites')]].map(x=>'<a href="#" data-t="'+x[0]+'"'+(tema()===x[0]?' class="on"':'')+'>'+x[1]+'</a>').join('')+'</div>':'');
   const cr='<div class="os-cr">'+L2('Foto','Photo')+': '+esc(c.au)+' · <a href="'+esc(c.lu||c.pg)+'" target="_blank" rel="noopener">'+esc(c.lic)+'</a> · <a href="'+esc(c.pg)+'" target="_blank" rel="noopener">Wikimedia Commons</a></div>';
   const hintBtn='<div class="os-row"><button class="btn" id="oshint">'+L2('Aplicar una técnica (pista)','Apply a technique (clue)')+'</button>'+(free||pie?'<button class="btn" id="osskip">'+L2('Saltar caso','Skip case')+'</button>':'')+'</div>';
   const R0=free||pie?Math.random:rng(d.n*31+7);
@@ -190,9 +200,10 @@ async function detective(mode){
   H.set(head('Detective')+'<div class="os" data-noi18n><h1>Detective OSINT'+(free||pie?'':' · #'+d.n)+'</h1>'+tabs
    +'<p class="os-st">'+L2('¿Primera vez? <a href="#/osint/manual">Lee el manual</a> (opcional). ','First time? <a href="#/osint/manual">Read the manual</a> (optional). ')+(pie?L2('Cada técnica que aplicas resta XP.','Each technique you apply costs XP.'):L2('Cada técnica resta puntos y tu informe lleva un nivel de confianza. Máximo 6.000.','Each technique costs points and your report carries a confidence level. Maximum 6,000.'))+'</p>'+intro
    +'<div class="os-img"><img id="osimg" alt="'+L2('Foto del caso','Case photo')+'" src="'+esc(c.u)+'" referrerpolicy="no-referrer"></div>'+cr+'<div class="os-clues" id="osclues"></div>'+body+'</div>','Detective OSINT');
-  const img=document.getElementById('osimg'); img.onerror=()=>{ if(free||pie){ detective(mode); } else { img.alt=L2('No se pudo cargar la foto.','Could not load the photo.'); } };
+  const img=document.getElementById('osimg'); img.onerror=()=>{ if(free||pie){ detective(mode); } else if(c.src!=='pool'){ const d0=madridDay(); store('mat_osint_c_'+d0.key,poolChallenge(rng(d0.n*7919+13))); detective(mode); } else { img.alt=L2('No se pudo cargar la foto.','Could not load the photo.'); } };
   document.getElementById('oshint').onclick=()=>{ if(G.fin||G.used>=3) return; const t=clues(c)[G.used]; G.used++; const e=document.createElement('div'); e.className='os-clue'; e.innerHTML='<b>'+G.used+'. '+esc(t[0])+'</b><br>'+esc(t[1]); document.getElementById('osclues').appendChild(e); if(G.used>=3) document.getElementById('oshint').disabled=true; };
   if(free||pie) document.getElementById('osskip').onclick=()=>{ detective(mode); };
+  [].forEach.call(document.querySelectorAll('.os-tema a'),a=>{ a.onclick=e=>{ e.preventDefault(); store('mat_osint_tema',a.getAttribute('data-t')); NEXT=null; detective(mode); }; });
   const out=document.getElementById('osres');
   if(pie){
     const ans=(says)=>{ if(G.fin) return; G.fin=true; document.getElementById('ostrue').disabled=true; document.getElementById('osfalse').disabled=true; document.getElementById('oshint').disabled=true;
