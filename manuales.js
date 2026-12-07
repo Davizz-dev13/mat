@@ -43,7 +43,7 @@ window.MAT_MANUALES=function(app,X){
   if(!id){
     var h=X.crumbs([[T.home,'#/'],[T.h]])+'<div class="mn" data-noi18n><h1>'+esc(T.h)+'</h1><p class="sub">'+T.sub+'</p>';
     CATS.forEach(function(c){ var ms=M.filter(function(m){ return m.cat===c.id; }); if(!ms.length) return;
-      h+='<div class="mn-cat">'+esc(c.n[L])+'</div><div class="mn-grid">';
+      h+='<div class="mn-cat">'+esc(c.n[L])+' <a class="mn-chip pdf" style="text-transform:none;letter-spacing:0;font-size:12px" href="manuales/pdf/guia-'+c.id+'-'+L+'.pdf" download>⬇ '+(L==='en'?'Full guide (PDF)':'Guía completa (PDF)')+'</a></div><div class="mn-grid">';
       ms.forEach(function(m){ var d=m[L]; h+='<a class="mn-card" href="#/manuales/'+m.id+'" '+bg(m.id)+'><div><div class="t">'+esc(d.t)+'</div><div class="d">'+esc(d.d)+'</div><div class="m">'+m.mins+' '+T.min+' · PDF</div></div></a>'; });
       h+='</div>'; });
     h+='</div>'; X.set(h,T.h); return; }
