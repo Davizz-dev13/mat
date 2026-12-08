@@ -5,6 +5,9 @@
 # cambios v2.2 (5 dic 2026): 6 feeds RSS, parser RDF, seleccion por titular (TPM plan gratuito).
 # cambios v2.4 (8 dic 2026): generacion con effort medium y prompt que recorre frases (8 claims/par),
 # reintentos de generacion ante JSON invalido, pre-filtro Jaccard 0.10 y hasta 3 pares por cluster.
+# cambios v2.5 (8 dic 2026): seleccion determinista (clusters por solape de titulares, union-find) +
+# UNA llamada LLM que aprueba mismo-suceso y linea editorial; se eliminan las 2 pasadas SEL que
+# devolvian grupos basura (176 de 162 titulares en el run v2.4).
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
@@ -32,6 +35,7 @@ def cut(t,n=3000):
 ISO2_NAMES={'es':['spain','spanish','madrid'],'fr':['france','french','paris'],'de':['germany','german','berlin'],'it':['italy','italian','rome'],'gb':['britain','british','uk','london','united kingdom','england'],'pl':['poland','polish','warsaw'],'ua':['ukraine','ukrainian','kyiv'],'ru':['russia','russian','moscow','kremlin'],'cn':['china','chinese','beijing'],'us':['united states','u.s.','washington','american'],'mm':['myanmar','burma','rohingya'],'tr':['turkey','turkish','ankara','antalya'],'ir':['iran','iranian','tehran'],'il':['israel','israeli','jerusalem'],'ps':['palestine','palestinian','gaza','west bank'],'sa':['saudi','riyadh'],'bh':['bahrain','bahraini','manama'],'ae':['emirates','emirati','abu dhabi','dubai'],'ye':['yemen','yemeni','houthi','sanaa'],'sy':['syria','syrian','damascus'],'iq':['iraq','iraqi','baghdad'],'dk':['denmark','danish','copenhagen'],'se':['sweden','swedish','stockholm'],'no':['norway','norwegian','oslo'],'fi':['finland','finnish','helsinki'],'nl':['netherlands','dutch','amsterdam'],'be':['belgium','belgian','brussels'],'ch':['switzerland','swiss','geneva'],'at':['austria','austrian','vienna'],'gr':['greece','greek','athens'],'pt':['portugal','portuguese','lisbon'],'kr':['south korea','korean','seoul'],'kp':['north korea','pyongyang'],'jp':['japan','japanese','tokyo'],'in':['india','indian','new delhi'],'pk':['pakistan','pakistani','islamabad'],'af':['afghanistan','afghan','kabul'],'eg':['egypt','egyptian','cairo'],'so':['somalia','somali','mogadishu'],'sd':['sudan','sudanese','khartoum'],'et':['ethiopia','ethiopian','addis'],'ng':['nigeria','nigerian','abuja'],'za':['south africa','pretoria','cape town'],'cd':['congo','congolese','kinshasa'],'ke':['kenya','kenyan','nairobi'],'mx':['mexico','mexican'],'br':['brazil','brazilian','brasilia'],'ar':['argentina','argentine','buenos aires'],'co':['colombia','colombian','bogota'],'ve':['venezuela','venezuelan','caracas'],'cu':['cuba','cuban','havana'],'ca':['canada','canadian','ottawa'],'au':['australia','australian','canberra','sydney'],'nz':['new zealand','wellington'],'id':['indonesia','indonesian','jakarta'],'eu':['european union','brussels','bloc'],'un':['united nations'],'ge':['georgia','georgian','tbilisi'],'by':['belarus','belarusian','minsk'],'kpa':[],}
 
 EDITORIAL="MAT publica geopolitica: conflictos, defensa, diplomacia, instituciones internacionales, sanciones, cumbres, seguridad. Fuera de linea: deportes, espectaculo, sucesos domesticos sin dimension internacional, mercados/empresas salvo impacto geopolitico, clima salvo negociacion internacional."
+CLAS_SYS="""Para cada par de titulares (publishers distintos) decide: same_event = ambos titulares tratan del MISMO suceso concreto (mismo incidente/anuncio, aunque con distinto enfoque; no basta mismo tema o region) e in_line = el suceso encaja en la linea editorial: """+EDITORIAL+""" JSON: {"verdicts":[{"pair":0,"same_event":true,"in_line":true}]}. Estricto: incidentes distintos dentro del mismo conflicto NO son el mismo suceso; un directo/live-blog que cubre muchos incidentes NO es el mismo suceso que un articulo de un solo incidente."""
 SEL_SYS="""Agrupa estas noticias por SUCESO (mismo incidente/anuncio; no basta mismo tema o region). Para cada suceso con articulos de >=2 publishers distintos, decide si encaja en la linea editorial: """+EDITORIAL+"""
 Devuelve JSON: {"groups":[{"title":"...","in_line":true,"item_indices":[1,5,9]}]}. Solo sucesos con >=2 publishers. Lista TODOS los sucesos cubiertos por >=2 publishers (suele haber 8-15 en 137 titulares); incluye los fuera de linea con in_line=false en vez de omitirlos. Ordena por relevancia geopolitica."""
 GEN_SYS="""Eres redactor de MAT. Con los 2 documentos dados (mismo suceso), escribe el item: t_es/t_en (titular+desarrollo, <110 palabras cada uno), res_es/res_en (<45), por_que_es/por_que_en (<45), reg_es/reg_en (region), paises (ISO2 minusculas, SOLO paises explicitamente nombrados en los textos), y claims bilingues (claim_es/claim_en), SIN citas ni referencias. Cada documento llega como frases numeradas (sentences: s,t). REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan, y debes indicar la frase de cada documento que lo sostiene: sid0 = numero s de la frase del documento 0, sid1 = numero s de la frase del documento 1. El claim solo puede decir lo que dicen esas dos frases; NO anadas cifras, nombres ni detalles que no esten en ellas. Si no hay frase en uno de los documentos, no escribas el claim. COMO SACAR LOS CLAIMS: recorre las frases del documento 0 en orden, de la 0 a la ultima. Para CADA frase, busca si el documento 1 tiene una frase que afirme el mismo hecho, aunque con otras palabras; si la tiene, escribe el claim y pasa a la siguiente frase. Hechos tipicos compartidos: quien hizo o dijo que, donde, cuando, una cifra citada por ambos, que anuncio o acordo quien, que paso despues. Escribe TODOS los claims que existan; el objetivo es 8 y entre dos articulos sobre el mismo suceso casi siempre hay 5 o mas hechos compartidos. No escribas menos de 5 salvo que de verdad no haya mas. No rellenes con hechos de un solo documento. JSON con claves: t_es,t_en,res_es,res_en,por_que_es,por_que_en,reg_es,reg_en,paises,claims."""
@@ -111,23 +115,30 @@ async def main():
     c=AsyncOpenAI(api_key=KEY,base_url='https://api.groq.com/openai/v1',max_retries=0)
     items,counts=fetch_feeds()
     print('items:',len(items),'| by pub:',counts)
-    # Seleccion por titular (v2.2)
-    lst=[{'i':i,'publisher':it['publisher'],'title':it['title']} for i,it in enumerate(items)]
-    out=json.loads(await llm(c,SEL_SYS,json.dumps(lst,ensure_ascii=False),6000))
-    groups=out.get('groups',[])
-    print('grupos pasada 1:',len(groups))
-    # Pasada 2 (v2.3): el modelo devuelve menos sucesos de los pedidos; segunda pasada con otra temperatura y union sin duplicados
-    try:
+    # Seleccion v2.5: pares candidatos por solape de titulares entre publishers (determinista),
+    # luego UNA llamada LLM que aprueba mismo-suceso + linea editorial por cada par.
+    pairs=[]
+    for a in range(len(items)):
+        for b in range(a+1,len(items)):
+            if items[a]['publisher']==items[b]['publisher']: continue
+            jj=jaccard(items[a]['title'],items[b]['title'])
+            if jj>=0.13: pairs.append((jj,a,b))
+    pairs.sort(key=lambda x:-x[0])
+    pairs=pairs[:14]
+    print('pares titulares >=0.13:',len(pairs))
+    groups=[]
+    if pairs:
         await asyncio.sleep(65)
-        out2=json.loads(await llm(c,SEL_SYS,json.dumps(lst,ensure_ascii=False),6000,0.5))
-        have=[set(g.get('item_indices') or []) for g in groups]
-        for g2 in out2.get('groups',[]):
-            s2=set(g2.get('item_indices') or [])
-            if s2 and not any(len(s2&h)/max(1,len(s2|h))>=0.4 for h in have):
-                groups.append(g2); have.append(s2)
-    except Exception as e:
-        print('pasada 2 fallo:',type(e).__name__)
-    print('grupos:',len(groups),'| in_line:',sum(1 for g in groups if g.get('in_line')))
+        ask=[{'pair':k,'a':items[a]['title'],'b':items[b]['title']} for k,(jj,a,b) in enumerate(pairs)]
+        out=json.loads(await llm(c,CLAS_SYS,json.dumps(ask,ensure_ascii=False),4000))
+        ok={v['pair'] for v in out.get('verdicts',[]) if v.get('same_event') and v.get('in_line')}
+        usados=set()
+        for k in sorted(ok):
+            jj,a,b=pairs[k]
+            if a in usados or b in usados: continue  # un suceso, un item: descarta pares que repiten articulo
+            usados.add(a); usados.add(b)
+            groups.append({'title':items[a]['title'],'in_line':True,'item_indices':[a,b]})
+    print('pares aprobados (mismo suceso + en linea):',len(groups))
     # Mejor par por cluster (solape Jaccard >=0.12, publishers distintos)
     cand=[]
     for gi,g in enumerate(groups):
@@ -149,7 +160,7 @@ async def main():
         if good:
             cand.append({'cluster':gi,'title':g.get('title',''),'overlap':round(good[0][0],3),'docs':[docs[good[0][1]],docs[good[0][2]]],
                          'alt':[[docs[x[1]],docs[x[2]]] for x in good[1:]]})
-    print('candidatos >=0.12:',len(cand))
+    print('candidatos >=0.10:',len(cand))
     if not cand:
         print('SIN EDICION: ningun par elegible'); return
     flat=[]
