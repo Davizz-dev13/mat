@@ -3,6 +3,9 @@
 # Derivado de Horizon (github.com/Thysrael/Horizon, licencia MIT, autor original Thysrael);
 # adaptacion y cambios a nombre de David Gallardo. Pipeline congelado v2.1 (23 nov 2026) +
 # cambios v2.2 (5 dic 2026): 6 feeds RSS, parser RDF, seleccion por titular (TPM plan gratuito).
+# cambios v2.4 (8 dic 2026): generacion con effort medium y prompt que recorre frases (8 claims/par),
+# reintentos de generacion ante JSON invalido, pre-filtro Jaccard 0.10 y hasta 3 pares por cluster.
+# La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
 import asyncio, json, os, re, sys, html, subprocess, email.utils, datetime
@@ -31,7 +34,7 @@ ISO2_NAMES={'es':['spain','spanish','madrid'],'fr':['france','french','paris'],'
 EDITORIAL="MAT publica geopolitica: conflictos, defensa, diplomacia, instituciones internacionales, sanciones, cumbres, seguridad. Fuera de linea: deportes, espectaculo, sucesos domesticos sin dimension internacional, mercados/empresas salvo impacto geopolitico, clima salvo negociacion internacional."
 SEL_SYS="""Agrupa estas noticias por SUCESO (mismo incidente/anuncio; no basta mismo tema o region). Para cada suceso con articulos de >=2 publishers distintos, decide si encaja en la linea editorial: """+EDITORIAL+"""
 Devuelve JSON: {"groups":[{"title":"...","in_line":true,"item_indices":[1,5,9]}]}. Solo sucesos con >=2 publishers. Lista TODOS los sucesos cubiertos por >=2 publishers (suele haber 8-15 en 137 titulares); incluye los fuera de linea con in_line=false en vez de omitirlos. Ordena por relevancia geopolitica."""
-GEN_SYS="""Eres redactor de MAT. Con los 2 documentos dados (mismo suceso), escribe el item: t_es/t_en (titular+desarrollo, <110 palabras cada uno), res_es/res_en (<45), por_que_es/por_que_en (<45), reg_es/reg_en (region), paises (ISO2 minusculas, SOLO paises explicitamente nombrados en los textos), y claims bilingues (claim_es/claim_en), SIN citas ni referencias. REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan (cada uno con sus palabras). Escribe 4-6 claims si hay tantos hechos compartidos; si hay menos, escribe solo los que existan (minimo 0). No rellenes con hechos de un solo documento. JSON con claves: t_es,t_en,res_es,res_en,por_que_es,por_que_en,reg_es,reg_en,paises,claims."""
+GEN_SYS="""Eres redactor de MAT. Con los 2 documentos dados (mismo suceso), escribe el item: t_es/t_en (titular+desarrollo, <110 palabras cada uno), res_es/res_en (<45), por_que_es/por_que_en (<45), reg_es/reg_en (region), paises (ISO2 minusculas, SOLO paises explicitamente nombrados en los textos), y claims bilingues (claim_es/claim_en), SIN citas ni referencias. Cada documento llega como frases numeradas (sentences: s,t). REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan, y debes indicar la frase de cada documento que lo sostiene: sid0 = numero s de la frase del documento 0, sid1 = numero s de la frase del documento 1. El claim solo puede decir lo que dicen esas dos frases; NO anadas cifras, nombres ni detalles que no esten en ellas. Si no hay frase en uno de los documentos, no escribas el claim. COMO SACAR LOS CLAIMS: recorre las frases del documento 0 en orden, de la 0 a la ultima. Para CADA frase, busca si el documento 1 tiene una frase que afirme el mismo hecho, aunque con otras palabras; si la tiene, escribe el claim y pasa a la siguiente frase. Hechos tipicos compartidos: quien hizo o dijo que, donde, cuando, una cifra citada por ambos, que anuncio o acordo quien, que paso despues. Escribe TODOS los claims que existan; el objetivo es 8 y entre dos articulos sobre el mismo suceso casi siempre hay 5 o mas hechos compartidos. No escribas menos de 5 salvo que de verdad no haya mas. No rellenes con hechos de un solo documento. JSON con claves: t_es,t_en,res_es,res_en,por_que_es,por_que_en,reg_es,reg_en,paises,claims."""
 VER_SYS="""Verificador estricto. Para cada claim y sus ventanas candidatas (texto verbatim de la fuente), elige el indice de la ventana que sostiene DIRECTAMENTE el claim (mismo suceso, actores, hechos) o -1 si ninguna. JSON: {"verdicts":[{"claim":0,"doc":0,"window":1}]}. Ante la duda, -1."""
 GATE_SYS="""For each pair decide if both articles report the SAME single event (same incident/announcement, possibly different angles), versus merely sharing a topic or region. JSON only: {"verdicts":[{"pair":0,"same_event":true}]}. Strict: different incidents within the same conflict are NOT the same event; a live-blog covering many incidents is NOT the same event as a single-incident article."""
 
@@ -53,9 +56,15 @@ def region_windows(doc, claim_es, claim_en, topk=3):
         out.append((ov,s))
     return out
 
+def sents_of(doc,n=32):
+    fd=fold(doc)
+    return [x for x in re.split(r'(?<=[.!?])\s+',fd) if len(x)>40][:n]
+def gen_payload(docs):
+    return json.dumps({'documents':[{'source_index':j,'publisher':d['publisher'],'sentences':[{'s':i,'t':t} for i,t in enumerate(sents_of(d['text']))]} for j,d in enumerate(docs)]},ensure_ascii=False)
+
 from openai import AsyncOpenAI
-async def llm(c,sys_,user,tok=6000):
-    r=await c.chat.completions.create(model=MODEL,messages=[{'role':'system','content':sys_},{'role':'user','content':user}],temperature=0.1,max_tokens=tok,response_format={'type':'json_object'},extra_body={'reasoning_effort':'low'})
+async def llm(c,sys_,user,tok=6000,temp=0.1,effort='low'):
+    r=await c.chat.completions.create(model=MODEL,messages=[{'role':'system','content':sys_},{'role':'user','content':user}],temperature=temp,max_tokens=tok,response_format={'type':'json_object'},extra_body={'reasoning_effort':effort})
     return r.choices[0].message.content
 
 def fetch_feeds():
@@ -106,6 +115,18 @@ async def main():
     lst=[{'i':i,'publisher':it['publisher'],'title':it['title']} for i,it in enumerate(items)]
     out=json.loads(await llm(c,SEL_SYS,json.dumps(lst,ensure_ascii=False),6000))
     groups=out.get('groups',[])
+    print('grupos pasada 1:',len(groups))
+    # Pasada 2 (v2.3): el modelo devuelve menos sucesos de los pedidos; segunda pasada con otra temperatura y union sin duplicados
+    try:
+        await asyncio.sleep(65)
+        out2=json.loads(await llm(c,SEL_SYS,json.dumps(lst,ensure_ascii=False),6000,0.5))
+        have=[set(g.get('item_indices') or []) for g in groups]
+        for g2 in out2.get('groups',[]):
+            s2=set(g2.get('item_indices') or [])
+            if s2 and not any(len(s2&h)/max(1,len(s2|h))>=0.4 for h in have):
+                groups.append(g2); have.append(s2)
+    except Exception as e:
+        print('pasada 2 fallo:',type(e).__name__)
     print('grupos:',len(groups),'| in_line:',sum(1 for g in groups if g.get('in_line')))
     # Mejor par por cluster (solape Jaccard >=0.12, publishers distintos)
     cand=[]
@@ -124,12 +145,21 @@ async def main():
                 if docs[a]['publisher']==docs[b]['publisher']: continue
                 pairs.append((jaccard(docs[a]['text'],docs[b]['text']),a,b))
         pairs.sort(key=lambda x:-x[0])
-        if pairs and pairs[0][0]>=0.12:
-            ov,a,b=pairs[0]
-            cand.append({'cluster':gi,'title':g.get('title',''),'overlap':round(ov,3),'docs':[docs[a],docs[b]]})
+        good=[x for x in pairs if x[0]>=0.10][:3]
+        if good:
+            cand.append({'cluster':gi,'title':g.get('title',''),'overlap':round(good[0][0],3),'docs':[docs[good[0][1]],docs[good[0][2]]],
+                         'alt':[[docs[x[1]],docs[x[2]]] for x in good[1:]]})
     print('candidatos >=0.12:',len(cand))
     if not cand:
         print('SIN EDICION: ningun par elegible'); return
+    flat=[]
+    for p0 in cand:
+        flat.append({k:v for k,v in p0.items() if k!='alt'})
+    for p0 in cand:
+        for al in p0.get('alt',[]):
+            flat.append({'cluster':p0['cluster'],'title':p0['title'],'overlap':0,'docs':al})
+    cand=flat
+    print('pares a puerta (incl. alternativos):',len(cand))
     await asyncio.sleep(65)
     gates=json.loads(await llm(c,GATE_SYS,json.dumps([{'pair':k,'a':p['docs'][0]['title'],'b':p['docs'][1]['title']} for k,p in enumerate(cand)],ensure_ascii=False),1500))
     ok={v['pair'] for v in gates.get('verdicts',[]) if v.get('same_event')}
@@ -139,32 +169,40 @@ async def main():
     clean=[]
     for p in cand:
         if len(clean)>=5: break
+        if any(c0['cluster']==p['cluster'] for c0 in clean): continue  # un item por suceso
         await asyncio.sleep(65)  # rate limit del plan gratuito antes de cada gen
         docs=p['docs']
-        try:
-            raw=json.loads(await llm(c,GEN_SYS,json.dumps({'documents':[{'source_index':j,'publisher':d['publisher'],'text':d['text']} for j,d in enumerate(docs)]},ensure_ascii=False)))
-            claims=raw.get('claims')
-            if not isinstance(claims,list) or not claims:
-                await asyncio.sleep(30)
-                raw=json.loads(await llm(c,GEN_SYS,json.dumps({'documents':[{'source_index':j,'publisher':d['publisher'],'text':d['text']} for j,d in enumerate(docs)]},ensure_ascii=False)))
+        raw=None
+        for intento in range(3):
+            try:
+                raw=json.loads(await llm(c,GEN_SYS,gen_payload(docs),6000,0.1,'medium'))
                 claims=raw.get('claims')
-            if not isinstance(claims,list) or not claims:
-                print('cluster',p['cluster'],'FAIL gen'); continue
-        except Exception as e:
-            print('cluster',p['cluster'],'FAIL gen exc:',type(e).__name__); continue
+                if isinstance(claims,list) and claims: break
+            except Exception as e:
+                print('cluster',p['cluster'],'gen intento',intento,'exc:',type(e).__name__)
+                raw=None
+            await asyncio.sleep(30)
+        if not raw:
+            print('cluster',p['cluster'],'FAIL gen'); continue
+        claims=raw.get('claims')
         await asyncio.sleep(65)
         try:
             perdoc=[]
             for cl in claims:
                 pd=[]
                 for j,d in enumerate(docs):
-                    ws=[w for ov,w in region_windows(d['text'],cl['claim_es'],cl['claim_en'])][:2]
+                    ws=[w for ov,w in region_windows(d['text'],cl['claim_es'],cl['claim_en'],topk=4)][:2]
+                    ss=sents_of(d['text']); sid=cl.get('sid%d'%j)
+                    if isinstance(sid,int) and 0<=sid<len(ss) and not any(ss[sid] in w or w in ss[sid] for w in ws):
+                        ws=[ss[sid]]+ws   # la frase citada por el generador va primero; el verificador sigue decidiendo
+                    elif isinstance(sid,int) and 0<=sid<len(ss):
+                        pass
                     pd.append(ws)
                 perdoc.append(pd)
             ask=[]
             for k,cl in enumerate(claims):
                 for j in range(2):
-                    ask.append({'claim':k,'doc':j,'claim_es':cl['claim_es'],'claim_en':cl['claim_en'],'windows':[{'w':i,'text':w[:350]} for i,w in enumerate(perdoc[k][j])]})
+                    ask.append({'claim':k,'doc':j,'claim_es':cl['claim_es'],'claim_en':cl['claim_en'],'windows':[{'w':i,'text':w[:400]} for i,w in enumerate(perdoc[k][j])]})
             vout=json.loads(await llm(c,VER_SYS,json.dumps(ask,ensure_ascii=False),5000))
             ver={}
             for v in vout.get('verdicts',[]):
