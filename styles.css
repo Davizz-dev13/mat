@@ -1396,3 +1396,12 @@ html[lang="en"] .tt-en{display:inline}
 .exhalo{transform-box:fill-box;transform-origin:center;animation:exp 2.2s ease-out infinite}
 @keyframes exp{0%{transform:scale(.7);opacity:.9}80%{transform:scale(1.5);opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.exhalo{animation:none}}
+.nw-ext{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:12px 14px;margin:14px 0;text-decoration:none;color:var(--tx)}
+.nw-ext:hover{border-color:var(--ac)}
+.nw-ext .nw-eb{flex:1;min-width:0}
+.nw-ext .nw-et{display:block;font-weight:650;font-size:15.5px}
+.nw-ext .nw-ea{flex:0 0 auto;color:var(--ac2);font-size:18px}
+.nw-ext.nw-slim{padding:9px 14px;border-radius:999px;margin:8px 0 12px}
+.nw-ext.nw-slim .nw-et{font-weight:500;font-size:14px}
+.xsh .n a.xext{white-space:nowrap;color:var(--tx);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lime)}
+.xsh .n a.xext:hover{color:var(--lime)}
