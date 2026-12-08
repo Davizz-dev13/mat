@@ -19,6 +19,10 @@
 # cambios v2.8 (8 dic 2026): mas materia prima (solape de titulares >=0.11, hasta 20 pares; dos feeds
 # nuevos: France24 y The Guardian) y clasificador menos estricto (mismo-suceso probable; la estriccion
 # la ponen la puerta GATE y la verificacion dual verbatim, que no cambian).
+# cambios v2.9 (8 dic 2026): el pre-filtro de solape de texto completo baja de 0.10 a 0.06 (solo ordena
+# y acota candidatos; quien decide mismo-suceso es la puerta GATE y los hechos la verificacion dual
+# verbatim, intactas) y los articulos se leen hasta 4000 caracteres (Euronews cayo en el run v2.8 y
+# solo 1 de 6 grupos pasaba el 0.10).
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
@@ -43,7 +47,7 @@ def fold(s):
     for ch in '‐‑‒–—―': s=s.replace(ch,'-')
     for a,b in [('“','"'),('”','"'),('‘',"'"),('’',"'"),(' ',' '),(' ',' ')]: s=s.replace(a,b)
     return s
-def cut(t,n=3000):
+def cut(t,n=4000):
     t=t[:n];p=t.rfind('. ');return t[:p+1] if p>n*0.6 else t
 
 ISO2_NAMES={'es':['spain','spanish','madrid'],'fr':['france','french','paris'],'de':['germany','german','berlin'],'it':['italy','italian','rome'],'gb':['britain','british','uk','london','united kingdom','england'],'pl':['poland','polish','warsaw'],'ua':['ukraine','ukrainian','kyiv'],'ru':['russia','russian','moscow','kremlin'],'cn':['china','chinese','beijing'],'us':['united states','u.s.','washington','american'],'mm':['myanmar','burma','rohingya'],'tr':['turkey','turkish','ankara','antalya'],'ir':['iran','iranian','tehran'],'il':['israel','israeli','jerusalem'],'ps':['palestine','palestinian','gaza','west bank'],'sa':['saudi','riyadh'],'bh':['bahrain','bahraini','manama'],'ae':['emirates','emirati','abu dhabi','dubai'],'ye':['yemen','yemeni','houthi','sanaa'],'sy':['syria','syrian','damascus'],'iq':['iraq','iraqi','baghdad'],'dk':['denmark','danish','copenhagen'],'se':['sweden','swedish','stockholm'],'no':['norway','norwegian','oslo'],'fi':['finland','finnish','helsinki'],'nl':['netherlands','dutch','amsterdam'],'be':['belgium','belgian','brussels'],'ch':['switzerland','swiss','geneva'],'at':['austria','austrian','vienna'],'gr':['greece','greek','athens'],'pt':['portugal','portuguese','lisbon'],'kr':['south korea','korean','seoul'],'kp':['north korea','pyongyang'],'jp':['japan','japanese','tokyo'],'in':['india','indian','new delhi'],'pk':['pakistan','pakistani','islamabad'],'af':['afghanistan','afghan','kabul'],'eg':['egypt','egyptian','cairo'],'so':['somalia','somali','mogadishu'],'sd':['sudan','sudanese','khartoum'],'et':['ethiopia','ethiopian','addis'],'ng':['nigeria','nigerian','abuja'],'za':['south africa','pretoria','cape town'],'cd':['congo','congolese','kinshasa'],'ke':['kenya','kenyan','nairobi'],'mx':['mexico','mexican'],'br':['brazil','brazilian','brasilia'],'ar':['argentina','argentine','buenos aires'],'co':['colombia','colombian','bogota'],'ve':['venezuela','venezuelan','caracas'],'cu':['cuba','cuban','havana'],'ca':['canada','canadian','ottawa'],'au':['australia','australian','canberra','sydney'],'nz':['new zealand','wellington'],'id':['indonesia','indonesian','jakarta'],'eu':['european union','brussels','bloc'],'un':['united nations'],'ge':['georgia','georgian','tbilisi'],'by':['belarus','belarusian','minsk'],'kpa':[],}
@@ -195,11 +199,11 @@ async def main():
                 if docs[a]['publisher']==docs[b]['publisher']: continue
                 pairs.append((jaccard(docs[a]['text'],docs[b]['text']),a,b))
         pairs.sort(key=lambda x:-x[0])
-        good=[x for x in pairs if x[0]>=0.10][:3]
+        good=[x for x in pairs if x[0]>=0.06][:3]
         if good:
             cand.append({'cluster':gi,'title':g.get('title',''),'overlap':round(good[0][0],3),'docs':[docs[good[0][1]],docs[good[0][2]]],
                          'alt':[[docs[x[1]],docs[x[2]]] for x in good[1:]]})
-    print('candidatos >=0.10:',len(cand))
+    print('candidatos >=0.06:',len(cand))
     if not cand:
         print('SIN EDICION: ningun par elegible'); return
     flat=[]
