@@ -14,10 +14,10 @@ window.MAT_FABRICANTES=function(app,X){
   var id=(X.p&&X.p[1])||'', F=null, i;
   for(i=0;i<DATA.fab.length;i++){ if(DATA.fab[i].k===id){ F=DATA.fab[i]; break; } }
   var h;
-  function tname(c,t){ var T=X.TIPOS||[], j; for(j=0;j<T.length;j++){ if(T[j].c===c&&T[j].id===t) return T[j].n; } return CATN[c][EN?1:0]; }
+  function tname(c,t){ var T=X.TIPOS||[], j; for(j=0;j<T.length;j++){ if(T[j].c===c&&T[j].id===t) return (EN&&window.MAT_T)?window.MAT_T(T[j].n):T[j].n; } return CATN[c][EN?1:0]; }
   if(!F){
     h=X.crumbs([[L('Inicio','Home'),'#/'],[L('Fabricantes','Manufacturers')]])+'<div data-noi18n><h1>'+L('Fabricantes','Manufacturers')+'</h1><p class="sub">'+L('Qué ha fabricado cada empresa, en orden cronológico y por tipo, con enlace a cada ficha de M.A.T.','What each company has built, in chronological order and by type, linked to each M.A.T profile.')+'</p><div class="list">'+
-    DATA.fab.map(function(f){ var n=f.i.filter(function(x){return BY[x[0]];}).length; return '<a class="row" href="#/fabricantes/'+f.k+'"><div class="m"><div class="nm">'+esc(f.n)+'</div><div class="ds">'+n+' '+L('fichas','profiles')+'</div></div><div class="ch">›</div></a>'; }).join('')+'</div></div>';
+    DATA.fab.map(function(f){ var n=f.i.filter(function(x){return BY[x[0]];}).length; return '<a class="row" href="#/fabricantes/'+f.k+'"><div class="m"><div class="nm">'+esc(f.n)+'</div><div class="ds">'+n+' '+(n===1?L('ficha','profile'):L('fichas','profiles'))+'</div></div><div class="ch">›</div></a>'; }).join('')+'</div></div>';
     return X.set(h);
   }
   var im=HDR[F.k]; var by={};
