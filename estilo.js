@@ -28,7 +28,7 @@ function decorate(){
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.classList.add('in'); }); });
   }
   var pn=app.querySelector('.pn');
-  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))) var hd=head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']); hd.querySelector('.n').insertAdjacentHTML('beforeend',' · '+'<a class="xext" href="https://entreguerras.es/" target="_blank" rel="noopener" aria-label="ENTRE GUERRAS ('+(en?'opens in a new tab':'se abre en otra pestaña')+')">'+(en?'More on ENTRE GUERRAS ↗':'Más en ENTRE GUERRAS ↗')+'</a>'); pn.parentNode.insertBefore(hd,pn);
+  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))){ var hd=head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']); hd.querySelector('.n').insertAdjacentHTML('beforeend',' · '+'<a class="xext" href="https://entreguerras.es/" target="_blank" rel="noopener" aria-label="ENTRE GUERRAS ('+(en?'opens in a new tab':'se abre en otra pestaña')+')">'+(en?'More on ENTRE GUERRAS ↗':'Más en ENTRE GUERRAS ↗')+'</a>'); pn.parentNode.insertBefore(hd,pn); }
   var cats=app.querySelector('.cats');
   if(cats&&!app.querySelector('#xcat')){ var hs=cats.previousElementSibling; if(hs&&hs.matches&&hs.matches('h2.hsec')) cats=hs; var hc=head(en?'Categories':'Categorías',(pn?'02':'01')+' · '+(en?'Encyclopedia':'Enciclopedia')); hc.id='xcat'; cats.parentNode.insertBefore(hc,cats); }
   [].forEach.call(app.querySelectorAll('.frase,.xsh,.pn,.cats'),function(el){ rv(el,0); });
