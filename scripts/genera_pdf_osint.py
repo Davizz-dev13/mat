@@ -98,7 +98,7 @@ def blocks(h,lang,figs_used):
         elif b.startswith('<figure'):
             k=re.search(r'data-fig="(\w+)"',b)[1]; cap=re.search(r'<figcaption>(.*?)</figcaption>',b,re.S)[1]; p,w,hh=get_img(k); f=IMG[k]; figs_used.append(k)
             cr=('Foto' if lang=='es' else 'Photo')+': %s · %s · Wikimedia Commons'%(html.escape(f['au']),html.escape(f['lic']))
-            out.append(KeepTogether([img_flow(p,w,hh,maxh=85*mm),Spacer(1,3),Paragraph(inline(cap),ST['cap']),Paragraph(cr,ST['cr'])]))
+            out.append(KeepTogether([img_flow(p,w,hh,maxh=72*mm),Spacer(1,3),Paragraph(inline(cap),ST['cap']),Paragraph(cr,ST['cr'])]))
         elif b.startswith('<p'):
             cls='note' if 'class="osn"' in b[:30] else 'body'; inner=re.sub(r'^<p\b[^>]*>|</p>$','',b)
             m2=re.match(r'\s*<(?:b|strong)>(.*?)</(?:b|strong)>',inner,re.S); lab=re.sub('<[^>]+>','',m2[1]).strip() if m2 else ''
@@ -138,7 +138,7 @@ class Doc(BaseDocTemplate):
         c.saveState(); pa=c.beginPath(); pa.rect(0,0,bw,bh); c.clipPath(pa,stroke=0,fill=0)
         sc=max(bw/w,bh/h); c.drawImage(p,(bw-w*sc)/2,0,w*sc,h*sc); c.restoreState()
         c.setFillColor(LIME); c.rect(0,bh,W,1.2*mm,fill=1,stroke=0)
-        c.setFillColor(colors.Color(0,0,0,.6)); c.rect(0,0,W,8*mm,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont('DV',6.5); c.drawString(22*mm,3.2*mm,'Foto: %s · %s · Wikimedia Commons'%(IMG['evergiven']['au'],IMG['evergiven']['lic']))
+        c.setFillColor(colors.Color(0,0,0,.6)); c.rect(0,0,W,8*mm,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont('DV',6.5); c.drawString(22*mm,3.2*mm,('Foto' if s.lang=='es' else 'Photo')+': %s · %s · Wikimedia Commons'%(IMG['evergiven']['au'],IMG['evergiven']['lic']))
     def page(s,c,d):
         W,H=A4; t=T[s.lang]
         c.setFillColor(LIME); c.rect(0,H-3*mm,W,3*mm,fill=1,stroke=0)
