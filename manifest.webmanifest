@@ -1,0 +1,19 @@
+{
+  "name": "M.A.T Militar · Enciclopedia militar",
+  "short_name": "M.A.T",
+  "description": "Enciclopedia militar: armamento e inventario de todos los países, guerras, mapa y geopolítica.",
+  "lang": "es",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0c0a",
+  "theme_color": "#0b0c0a",
+  "categories": ["education", "news"],
+  "icons": [
+    {"src": "/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

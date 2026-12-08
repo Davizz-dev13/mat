@@ -18,6 +18,11 @@
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="M.A.T">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="data.json.gz?v=1796724920" as="fetch" crossorigin>
 <link rel="preload" href="tanques.json.gz?v=1796724920" as="fetch" crossorigin>
 <link rel="preload" href="blindados.json.gz?v=1796724920" as="fetch" crossorigin>
@@ -104,6 +109,7 @@
 <script src="medallas.js?v=1796724920" data-v="1796674442"></script>
 <script src="perfil.js?v=1796724920" data-v="1796674442" defer></script>
 <script src="gc.js?v=1796724920" data-v="1796674442"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/radar-sw.js").catch(function(){});});</script>
 <script data-goatcounter="https://matmilitar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
