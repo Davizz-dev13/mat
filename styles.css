@@ -846,6 +846,13 @@ body.r-home .hero p{text-wrap:pretty}
 .frase-q:focus-visible{outline:1px solid #c9a862;outline-offset:2px;border-radius:2px}
 .frase-ctx{margin:2px 0 2px;font-size:12px;line-height:1.45;color:var(--mu);text-wrap:pretty}
 .frase-ctx[hidden]{display:none}
+.frase.hoy{margin-top:0}
+.hoy-h{font-size:11.5px;line-height:1.4;color:var(--mu);letter-spacing:.01em}
+.hoy-h span{color:#c9a862}
+.hoy-src{color:#c9a862;white-space:nowrap}
+body.px-home .frase.hoy{margin:0 0 10px}
+body.px-home .frase.hoy .hoy-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600}
+body.px-home .frase.hoy .hoy-h span{color:var(--lime)}
 @media (min-width:1000px){.frase-q{font-size:12.5px}.frase-ctx{font-size:13px}}
 
 /* ---- capa satélites (mapa) ---- */

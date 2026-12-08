@@ -65,7 +65,7 @@ function newsHTML(D){
   }).join('')+'</div>';
   return h; }
 function news(){
-  var fr=app.querySelector(':scope > figure.frase'); if(!fr) return;
+  var fr=app.querySelector(':scope > figure.frase'); if(!fr) return; var fh=app.querySelector(':scope > figure.frase.hoy'); if(fh) fr=fh;
   var box=app.querySelector(':scope > .pn');
   if(box&&box.getAttribute('data-lang')===(EN()?'en':'es')) return;
   if(!box){ box=document.createElement('section'); box.className='pn'; box.setAttribute('data-noi18n',''); box.setAttribute('aria-label',EN()?'News':'Noticias'); fr.parentNode.insertBefore(box,fr.nextSibling); }
