@@ -19,8 +19,9 @@
 # cambios v2.8 (8 dic 2026): mas materia prima (solape de titulares >=0.11, hasta 20 pares; dos feeds
 # nuevos: France24 y The Guardian) y clasificador menos estricto (mismo-suceso probable; la estriccion
 # la ponen la puerta GATE y la verificacion dual verbatim, que no cambian).
-# cambios v2.9 (8 dic 2026): el pre-filtro de solape de texto completo baja de 0.10 a 0.06 (solo ordena
-# y acota candidatos; quien decide mismo-suceso es la puerta GATE y los hechos la verificacion dual
+# cambios v3.0 (8 dic 2026): el solape de texto ya no descarta candidatos (baja a 0.04 y, si ninguno
+# llega, entra el mejor par del grupo); el solape solo ordena. Quien decide mismo-suceso es la puerta
+# GATE y los hechos la verificacion dual verbatim
 # verbatim, intactas) y los articulos se leen hasta 4000 caracteres (Euronews cayo en el run v2.8 y
 # solo 1 de 6 grupos pasaba el 0.10).
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
@@ -199,11 +200,12 @@ async def main():
                 if docs[a]['publisher']==docs[b]['publisher']: continue
                 pairs.append((jaccard(docs[a]['text'],docs[b]['text']),a,b))
         pairs.sort(key=lambda x:-x[0])
-        good=[x for x in pairs if x[0]>=0.06][:3]
+        good=[x for x in pairs if x[0]>=0.04][:3]
+        if not good and pairs: good=pairs[:1]  # el solape solo ordena; la puerta GATE decide
         if good:
             cand.append({'cluster':gi,'title':g.get('title',''),'overlap':round(good[0][0],3),'docs':[docs[good[0][1]],docs[good[0][2]]],
                          'alt':[[docs[x[1]],docs[x[2]]] for x in good[1:]]})
-    print('candidatos >=0.06:',len(cand))
+    print('candidatos a puerta:',len(cand))
     if not cand:
         print('SIN EDICION: ningun par elegible'); return
     flat=[]
