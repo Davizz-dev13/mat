@@ -6,7 +6,7 @@ function EN(){ return window.MAT_LANG==='en'; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 var ORDER=['#/mapa','#/batallas','#/guerras','#/radar','#/guerra-nuclear','#/ejercito','#/modelos-3d','#/exterior','#/gasto','#/fyse','#/manuales','#/inteligencia','#/osint','#/ceuta-melilla','#/onu','#/debate'];
 var BIG={'#/mapa':'img/portada_mapa.webp','#/batallas':'img/portada_batallas.webp'};
-var PH={'#/radar':'img/sec_radar.webp','#/guerras':'img/sec_guerras.webp','#/guerra-nuclear':'img/sec_nuclear.webp','#/ejercito':'img/sec_ejercito.webp','#/modelos-3d':'img/sec_m3d.webp','#/exterior':'img/sec_exterior.webp','#/gasto':'img/sec_gasto.webp','#/fyse':'img/sec_fyse.webp','#/manuales':'img/sec_manuales.webp','#/osint':'img/sec_osint.webp','#/inteligencia':'img/sec_intel.webp','#/ceuta-melilla':'img/sec_cym.webp','#/onu':'img/sec_onu.webp','#/debate':'img/sec_debate.webp'};
+var PH={'#/radar':'img/sec_radar.webp','#/guerras':'img/sec_guerras.webp','#/guerra-nuclear':'img/sec_nuclear.webp','#/ejercito':'img/sec_ejercito.webp','#/modelos-3d':'img/sec_m3d.webp','#/exterior':'img/sec_exterior.webp','#/gasto':'img/sec_gasto.webp','#/fyse':'img/sec_fyse.webp','#/manuales':'img/sec_manuales.webp','#/osint':'img/sec_osint.webp','#/inteligencia':'img/sec_intel.webp','#/ceuta-melilla':'img/sec_cym.webp','#/onu':'img/sec_onu.webp','#/debate':'img/sec_debate.webp','#/fabricantes':'img/sec_fabricantes.webp'};
 var css=''
 +'.pn{margin:14px 0 8px;padding:2px 0 2px 12px;border-left:2px solid #c9a862;min-width:0}'
 +'.pn-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 9px}'
