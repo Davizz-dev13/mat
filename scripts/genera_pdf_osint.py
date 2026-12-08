@@ -31,13 +31,15 @@ def font(names):
 pdfmetrics.registerFont(TTFont('DV',font(['DejaVuSans.ttf']))); pdfmetrics.registerFont(TTFont('DV-B',font(['DejaVuSans-Bold.ttf'])))
 pdfmetrics.registerFont(TTFont('DV-I',font(['DejaVuSans-Oblique.ttf']))); pdfmetrics.registerFont(TTFont('DV-BI',font(['DejaVuSans-BoldOblique.ttf'])))
 pdfmetrics.registerFontFamily('DV',normal='DV',bold='DV-B',italic='DV-I',boldItalic='DV-BI')
-INK=colors.HexColor('#1d2310'); GREEN=colors.HexColor('#2f3d14'); MUTE=colors.HexColor('#5d6650'); LINK='#2d5a8a'
+LIME=colors.HexColor('#c8f03c'); DARK=colors.HexColor('#0d100b'); PAPER=colors.HexColor('#f4f6ec'); AMBER=colors.HexColor('#e0a526'); INK=colors.HexColor('#1d2310'); GREEN=colors.HexColor('#2f3d14'); MUTE=colors.HexColor('#5d6650'); LINK='#2d5a8a'
 S=lambda n,**k: ParagraphStyle(n,fontName=k.pop('fontName','DV'),fontSize=k.pop('fs',9.5),leading=k.pop('ld',14),textColor=k.pop('textColor',INK),**k)
 ST=dict(body=S('b',spaceAfter=6),h1=S('h1',fontName='DV-B',fs=19,ld=23,textColor=GREEN,spaceAfter=8,spaceBefore=0),
   cap=S('cap',fs=8,ld=11,textColor=MUTE,spaceAfter=2),cr=S('cr',fs=7,ld=9.5,textColor=MUTE,spaceAfter=8),
   note=S('note',fontName='DV-I',fs=8.8,ld=12.5,textColor=MUTE,spaceAfter=6),h2=S('h2',fontName='DV-B',fs=10.5,ld=14,textColor=GREEN,spaceBefore=8,spaceAfter=3),
   src=S('src',fs=8.3,ld=11.5,spaceAfter=1),toc0=S('t0',fs=9.2,ld=14),li=S('li',fs=9.5,ld=13.5,spaceAfter=2),
-  cell=S('cell',fs=8.5,ld=11.5),cellh=S('cellh',fontName='DV-B',fs=8.5,ld=11.5,textColor=GREEN),tiny=S('tiny',fs=7.5,ld=10,textColor=MUTE))
+  cell=S('cell',fs=8.5,ld=11.5),cellh=S('cellh',fontName='DV-B',fs=8.5,ld=11.5,textColor=GREEN),tiny=S('tiny',fs=7.5,ld=10,textColor=MUTE),
+  callo=S('callo',fs=9.3,ld=13.6,textColor=INK),chnum=S('chnum',fontName='DV-B',fs=34,ld=38,textColor=LIME,alignment=1),
+  cht=S('cht',fontName='DV-B',fs=17,ld=21,textColor=colors.white),chm=S('chm',fs=8,ld=11,textColor=colors.HexColor('#aab48a')),srch=S('srch',fontName='DV-B',fs=9,ld=12,textColor=GREEN,spaceAfter=3))
 
 def dump(lang):
     f='osint_manual_en.js' if lang=='en' else 'osint_manual.js'
@@ -78,6 +80,8 @@ def inline(h):
 def img_flow(path,w,h,maxw=170*mm,maxh=95*mm):
     r=min(maxw/w,maxh/h); return Image(path,w*r,h*r)
 
+CALL=re.compile(r'(Cuidado|Regla pr|Buena pr|Lo que debes|Conclusi|Pregunta|Ojo|Límites|Careful|Caution|Practical|Good practice|What to remember|Useful question|Watch out|Limits|Take care)',re.I)
+WARN=re.compile(r'(Cuidado|Ojo|Careful|Caution|Watch out|Take care)',re.I)
 def blocks(h,lang,figs_used):
     out=[]
     pat=re.compile(r'<svg.*?</svg>|<div class="osx">.*?</table>.*?(?:<div class="osxf">.*?</div>)?</div>|<figure.*?</figure>|<p\b[^>]*>.*?</p>|<ul>.*?</ul>|<ol>.*?</ol>',re.S)
@@ -89,7 +93,7 @@ def blocks(h,lang,figs_used):
             tt=re.search(r'class="osxh">(.*?)</div>',b,re.S)[1]; rows=re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>',b,re.S)
             ft=re.search(r'class="osxf">(.*?)</div>',b,re.S)
             data=[[Paragraph(tt,ST['cellh']),'']]+[[Paragraph(inline(a),ST['cellh']),Paragraph(inline(c),ST['cell'])] for a,c in rows]
-            t=Table(data,colWidths=[45*mm,125*mm]); t.setStyle(TableStyle([('SPAN',(0,0),(1,0)),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6ead8')),('GRID',(0,0),(-1,-1),.4,colors.HexColor('#b7bfa3')),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3)]))
+            t=Table(data,colWidths=[45*mm,125*mm]); t.setStyle(TableStyle([('SPAN',(0,0),(1,0)),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dfe6c8')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PAPER]),('BOX',(0,0),(-1,-1),.6,colors.HexColor('#9aa57a')),('LINEBELOW',(0,0),(-1,-2),.3,colors.HexColor('#cfd6b8')),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3)]))
             out+=[t]+([Paragraph(inline(ft[1]),ST['note'])] if ft else [])+[Spacer(1,6)]
         elif b.startswith('<figure'):
             k=re.search(r'data-fig="(\w+)"',b)[1]; cap=re.search(r'<figcaption>(.*?)</figcaption>',b,re.S)[1]; p,w,hh=get_img(k); f=IMG[k]; figs_used.append(k)
@@ -97,36 +101,54 @@ def blocks(h,lang,figs_used):
             out.append(KeepTogether([img_flow(p,w,hh,maxh=85*mm),Spacer(1,3),Paragraph(inline(cap),ST['cap']),Paragraph(cr,ST['cr'])]))
         elif b.startswith('<p'):
             cls='note' if 'class="osn"' in b[:30] else 'body'; inner=re.sub(r'^<p\b[^>]*>|</p>$','',b)
-            out.append(Paragraph(inline(inner),ST[cls]))
+            m2=re.match(r'\s*<(?:b|strong)>(.*?)</(?:b|strong)>',inner,re.S); lab=re.sub('<[^>]+>','',m2[1]).strip() if m2 else ''
+            if cls=='body' and lab and CALL.match(lab):
+                warn=bool(WARN.match(lab)); bar=AMBER if warn else GREEN; bg=colors.HexColor('#fbf3dc') if warn else PAPER
+                t=Table([[Paragraph(inline(inner),ST['callo'])]],colWidths=[168*mm]); t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),bg),('LINEBEFORE',(0,0),(0,-1),3,bar),('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),9),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+                out+=[t,Spacer(1,7)]
+            else: out.append(Paragraph(inline(inner),ST[cls]))
         else:
             ordered=b.startswith('<ol'); items=re.findall(r'<li>(.*?)</li>',b,re.S)
             out.append(ListFlowable([ListItem(Paragraph(inline(i),ST['li']),leftIndent=14) for i in items],bulletType='1' if ordered else 'bullet',start=1 if ordered else '•',bulletFontName='DV',bulletFontSize=8.5,leftIndent=14,bulletColor=GREEN))
             out.append(Spacer(1,4))
     return out
 
-T={'es':dict(title='Manual de OSINT y verificación',tag='MANUAL DE OSINT',idx='Índice',intro='Cómo se falsean imágenes y vídeos y cómo se comprueban con métodos públicos: búsqueda inversa, metadatos, geolocalización, cronolocalización, fuentes y satélite. Cada capítulo cita sus fuentes. Es contenido propio de M.A.T, con palabras propias. Solo información pública, sin imágenes violentas. Los créditos de las fotos están al final.',ch='capítulos',src='Fuentes y para saber más',cred='Créditos de las fotos',credi='Fotos de Wikimedia Commons con licencia libre. Los dibujos y las tablas son propios de M.A.T.',pg='pág.',foot='© 2026 José Luis Pérez Rodríguez · M.A.T · matmilitar.es',min='min'),
- 'en':dict(title='OSINT and verification manual',tag='OSINT MANUAL',idx='Contents',intro='How images and videos get faked and how they are checked with public methods: reverse search, metadata, geolocation, chronolocation, sources and satellite imagery. Every chapter cites its sources. This is M.A.T content, in our own words. Public information only, no violent images. Photo credits are at the end.',ch='chapters',src='Sources and further reading',cred='Photo credits',credi='Photos from Wikimedia Commons under free licences. The diagrams and tables are M.A.T\'s own.',pg='p.',foot='© 2026 José Luis Pérez Rodríguez · M.A.T · matmilitar.es',min='min')}
+T={'es':dict(sub='Cómo se falsean imágenes y vídeos y cómo se comprueban con métodos públicos.',title='Manual de OSINT y verificación',tag='MANUAL DE OSINT',idx='Índice',intro='Cómo se falsean imágenes y vídeos y cómo se comprueban con métodos públicos: búsqueda inversa, metadatos, geolocalización, cronolocalización, fuentes y satélite. Cada capítulo cita sus fuentes. Es contenido propio de M.A.T, con palabras propias. Solo información pública, sin imágenes violentas. Los créditos de las fotos están al final.',ch='capítulos',src='Fuentes y para saber más',cred='Créditos de las fotos',credi='Fotos de Wikimedia Commons con licencia libre. Los dibujos y las tablas son propios de M.A.T.',pg='pág.',foot='© 2026 José Luis Pérez Rodríguez · M.A.T · matmilitar.es',min='min'),
+ 'en':dict(sub='How images and videos get faked, and how they are checked with public methods.',title='OSINT and verification manual',tag='OSINT MANUAL',idx='Contents',intro='How images and videos get faked and how they are checked with public methods: reverse search, metadata, geolocation, chronolocation, sources and satellite imagery. Every chapter cites its sources. This is M.A.T content, in our own words. Public information only, no violent images. Photo credits are at the end.',ch='chapters',src='Sources and further reading',cred='Photo credits',credi='Photos from Wikimedia Commons under free licences. The diagrams and tables are M.A.T\'s own.',pg='p.',foot='© 2026 José Luis Pérez Rodríguez · M.A.T · matmilitar.es',min='min')}
 
 class Doc(BaseDocTemplate):
     def __init__(s,fn,lang,**k):
-        super().__init__(fn,pagesize=A4,leftMargin=20*mm,rightMargin=20*mm,topMargin=18*mm,bottomMargin=20*mm,title=T[lang]['title'],author='M.A.T · matmilitar.es',subject='M.A.T',**k)
+        super().__init__(fn,pagesize=A4,leftMargin=20*mm,rightMargin=20*mm,topMargin=20*mm,bottomMargin=20*mm,title=T[lang]['title'],author='M.A.T · matmilitar.es',subject='M.A.T',**k)
         s.lang=lang; fr=Frame(s.leftMargin,s.bottomMargin,s.width,s.height,id='f')
         s.addPageTemplates([PageTemplate(id='cover',frames=[fr],onPage=s.cover),PageTemplate(id='n',frames=[fr],onPage=s.page)])
     def cover(s,c,d):
-        W,H=A4; c.setFillColor(colors.HexColor('#0d100b')); c.rect(0,0,W,H,fill=1,stroke=0); c.setStrokeColor(colors.HexColor('#8f9a6a')); c.setLineWidth(1); c.rect(14*mm,14*mm,W-28*mm,H-28*mm,fill=0)
-        c.setFillColor(colors.white); c.setFont('DV-B',44); c.drawCentredString(W/2,H-72*mm,'M.A.T'); c.setFont('DV',9); c.setFillColor(colors.HexColor('#8f9a6a')); c.drawCentredString(W/2,H-80*mm,'matmilitar.es')
-        c.setFont('DV',9); c.drawCentredString(W/2,H-96*mm,T[s.lang]['tag'])
-        c.setFillColor(colors.white); c.setFont('DV-B',19)
+        W,H=A4; t=T[s.lang]
+        c.setFillColor(DARK); c.rect(0,0,W,H,fill=1,stroke=0)
+        c.setFillColor(LIME); c.rect(0,H-6*mm,W,6*mm,fill=1,stroke=0)
+        c.setFillColor(colors.white); c.setFont('DV-B',30); c.drawString(22*mm,H-34*mm,'M.A.T'); c.setFont('DV',8.5); c.setFillColor(colors.HexColor('#8f9a6a')); c.drawString(22*mm,H-40*mm,'matmilitar.es')
+        c.setFillColor(LIME); c.setFont('DV-B',9.5); c.drawString(22*mm,H-84*mm,t['tag'])
+        c.setFillColor(LIME); c.rect(22*mm,H-88*mm,18*mm,1.2,fill=1,stroke=0)
         from reportlab.lib.utils import simpleSplit
-        y=H-118*mm
-        for ln in simpleSplit(T[s.lang]['title'],'DV-B',19,W-60*mm): c.drawCentredString(W/2,y,ln); y-=24
-        c.setFont('DV',9); c.setFillColor(colors.HexColor('#8f9a6a')); c.drawCentredString(W/2,y-4,'%d %s'%(s.nch,T[s.lang]['ch']))
-        p,w,h=get_img('evergiven'); iw=W-60*mm; ih=iw*h/w; c.drawImage(p,30*mm,24*mm,iw,ih)
+        c.setFillColor(colors.white); y=H-104*mm
+        for ln in simpleSplit(t['title'],'DV-B',31,W-44*mm): c.setFont('DV-B',31); c.drawString(22*mm,y,ln); y-=37
+        c.setFont('DV',10.5); c.setFillColor(colors.HexColor('#aab48a'))
+        for ln in simpleSplit(t['sub'],'DV',10.5,W-60*mm): c.drawString(22*mm,y-6,ln); y-=15
+        c.setFont('DV-B',9); c.setFillColor(LIME); c.drawString(22*mm,y-18,('%d %s'%(s.nch,t['ch'])).upper())
+        p,w,h=get_img('evergiven'); bw=W; bh=95*mm
+        c.saveState(); pa=c.beginPath(); pa.rect(0,0,bw,bh); c.clipPath(pa,stroke=0,fill=0)
+        sc=max(bw/w,bh/h); c.drawImage(p,(bw-w*sc)/2,0,w*sc,h*sc); c.restoreState()
+        c.setFillColor(LIME); c.rect(0,bh,W,1.2*mm,fill=1,stroke=0)
+        c.setFillColor(colors.Color(0,0,0,.6)); c.rect(0,0,W,8*mm,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont('DV',6.5); c.drawString(22*mm,3.2*mm,'Foto: %s · %s · Wikimedia Commons'%(IMG['evergiven']['au'],IMG['evergiven']['lic']))
     def page(s,c,d):
-        c.setFont('DV',7.5); c.setFillColor(MUTE); c.drawString(20*mm,12*mm,T[s.lang]['foot']); c.drawRightString(A4[0]-20*mm,12*mm,str(d.page))
+        W,H=A4; t=T[s.lang]
+        c.setFillColor(LIME); c.rect(0,H-3*mm,W,3*mm,fill=1,stroke=0)
+        c.setFont('DV-B',7.5); c.setFillColor(GREEN); c.drawString(20*mm,H-10*mm,'M.A.T'); c.setFont('DV',7.5); c.setFillColor(MUTE); c.drawRightString(W-20*mm,H-10*mm,t['tag'])
+        c.setStrokeColor(colors.HexColor('#cfd6b8')); c.setLineWidth(.5); c.line(20*mm,15*mm,W-20*mm,15*mm)
+        c.setFont('DV',7.3); c.setFillColor(MUTE); c.drawString(20*mm,10.5*mm,t['foot'])
+        c.setFillColor(DARK); c.circle(W-24*mm,11.5*mm,4.2*mm,fill=1,stroke=0); c.setFillColor(LIME); c.setFont('DV-B',8); c.drawCentredString(W-24*mm,10.2*mm,str(d.page))
     def afterFlowable(s,f):
-        if isinstance(f,Paragraph) and f.style.name=='h1':
-            t=f.getPlainText(); k='c%d'%id(f); s.canv.bookmarkPage(k); s.canv.addOutlineEntry(t,k,0,0); s.notify('TOCEntry',(0,t,s.page,k))
+        if hasattr(f,'_toc') or (isinstance(f,Paragraph) and f.style.name=='h1'):
+            t=getattr(f,'_toc',None) or f.getPlainText(); k='c%d'%id(f); s.canv.bookmarkPage(k); s.canv.addOutlineEntry(t,k,0,0); s.notify('TOCEntry',(0,t,s.page,k))
 
 def build(lang):
     CH=dump(lang); t=T[lang]; fig=[]; story=[]
@@ -135,9 +157,12 @@ def build(lang):
     toc=TableOfContents(); toc.levelStyles=[ParagraphStyle('t0',fontName='DV',fontSize=9.2,leading=15,textColor=INK)]; toc.dotsMinLevel=-1
     story+=[toc,PageBreak()]
     for i,c in enumerate(CH,1):
-        h=Paragraph('%d. %s'%(i,html.escape(c['t'])),ST['h1']); body=blocks(c['h'],lang,fig)
-        story+=[h,Paragraph('%d %s'%(c['min'],t['min']),ST['tiny']),Spacer(1,4)]+body
-        story+=[Paragraph(t['src'],ST['h2'])]+[Paragraph('• <a href="%s" color="%s">%s</a>'%(html.escape(u,quote=True),LINK,html.escape(n)),ST['src']) for n,u in c['s']]
+        h=Table([[Paragraph(str(i),ST['chnum']),[Paragraph(html.escape(c['t']),ST['cht']),Paragraph(('%d %s'%(c['min'],t['min'])).upper(),ST['chm'])]]],colWidths=[22*mm,146*mm])
+        h.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),DARK),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LEFTPADDING',(0,0),(-1,-1),8),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10),('LINEBELOW',(0,0),(-1,-1),2.5,LIME)])); h._toc='%d. %s'%(i,c['t']); body=blocks(c['h'],lang,fig)
+        story+=[h,Spacer(1,10)]+body
+        sb=[[Paragraph(t['src'].upper(),ST['srch'])]]+[[Paragraph('• <a href="%s" color="%s">%s</a>'%(html.escape(u,quote=True),LINK,html.escape(n)),ST['src'])] for n,u in c['s']]
+        st=Table(sb,colWidths=[168*mm]); st.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),PAPER),('LINEABOVE',(0,0),(-1,0),1.2,GREEN),('LEFTPADDING',(0,0),(-1,-1),10),('TOPPADDING',(0,0),(-1,-1),2),('BOTTOMPADDING',(0,0),(-1,-1),2),('TOPPADDING',(0,0),(-1,0),6),('BOTTOMPADDING',(0,-1),(-1,-1),6)]))
+        story+=[Spacer(1,8),st]
         story.append(PageBreak())
     story+=[Paragraph(t['cred'],ST['h1']),Paragraph(t['credi'],ST['body'])]
     for k,f in IMG.items():
