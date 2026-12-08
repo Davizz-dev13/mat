@@ -16,6 +16,9 @@
 # SOLO a partir de los claims verificados) en gpt-oss-120b effort medium, JSON parseado en cliente sin
 # response_format (el modo JSON estricto dejaba completions vacias en el 20b a effort medium: rachas
 # de 400). Clasificar/puerta/verificar siguen en el 20b.
+# cambios v2.8 (8 dic 2026): mas materia prima (solape de titulares >=0.11, hasta 20 pares; dos feeds
+# nuevos: France24 y The Guardian) y clasificador menos estricto (mismo-suceso probable; la estriccion
+# la ponen la puerta GATE y la verificacion dual verbatim, que no cambian).
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
@@ -32,6 +35,8 @@ FEEDS={
  'Euronews':'https://www.euronews.com/rss?level=theme&name=news',
  'CNA':'https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511',
  'DW':'https://rss.dw.com/rdf/rss-en-world',
+ 'France24':'https://www.france24.com/en/rss',
+ 'The Guardian':'https://www.theguardian.com/world/rss',
 }
 
 def fold(s):
@@ -44,7 +49,7 @@ def cut(t,n=3000):
 ISO2_NAMES={'es':['spain','spanish','madrid'],'fr':['france','french','paris'],'de':['germany','german','berlin'],'it':['italy','italian','rome'],'gb':['britain','british','uk','london','united kingdom','england'],'pl':['poland','polish','warsaw'],'ua':['ukraine','ukrainian','kyiv'],'ru':['russia','russian','moscow','kremlin'],'cn':['china','chinese','beijing'],'us':['united states','u.s.','washington','american'],'mm':['myanmar','burma','rohingya'],'tr':['turkey','turkish','ankara','antalya'],'ir':['iran','iranian','tehran'],'il':['israel','israeli','jerusalem'],'ps':['palestine','palestinian','gaza','west bank'],'sa':['saudi','riyadh'],'bh':['bahrain','bahraini','manama'],'ae':['emirates','emirati','abu dhabi','dubai'],'ye':['yemen','yemeni','houthi','sanaa'],'sy':['syria','syrian','damascus'],'iq':['iraq','iraqi','baghdad'],'dk':['denmark','danish','copenhagen'],'se':['sweden','swedish','stockholm'],'no':['norway','norwegian','oslo'],'fi':['finland','finnish','helsinki'],'nl':['netherlands','dutch','amsterdam'],'be':['belgium','belgian','brussels'],'ch':['switzerland','swiss','geneva'],'at':['austria','austrian','vienna'],'gr':['greece','greek','athens'],'pt':['portugal','portuguese','lisbon'],'kr':['south korea','korean','seoul'],'kp':['north korea','pyongyang'],'jp':['japan','japanese','tokyo'],'in':['india','indian','new delhi'],'pk':['pakistan','pakistani','islamabad'],'af':['afghanistan','afghan','kabul'],'eg':['egypt','egyptian','cairo'],'so':['somalia','somali','mogadishu'],'sd':['sudan','sudanese','khartoum'],'et':['ethiopia','ethiopian','addis'],'ng':['nigeria','nigerian','abuja'],'za':['south africa','pretoria','cape town'],'cd':['congo','congolese','kinshasa'],'ke':['kenya','kenyan','nairobi'],'mx':['mexico','mexican'],'br':['brazil','brazilian','brasilia'],'ar':['argentina','argentine','buenos aires'],'co':['colombia','colombian','bogota'],'ve':['venezuela','venezuelan','caracas'],'cu':['cuba','cuban','havana'],'ca':['canada','canadian','ottawa'],'au':['australia','australian','canberra','sydney'],'nz':['new zealand','wellington'],'id':['indonesia','indonesian','jakarta'],'eu':['european union','brussels','bloc'],'un':['united nations'],'ge':['georgia','georgian','tbilisi'],'by':['belarus','belarusian','minsk'],'kpa':[],}
 
 EDITORIAL="MAT publica geopolitica: conflictos, defensa, diplomacia, instituciones internacionales, sanciones, cumbres, seguridad. Fuera de linea: deportes, espectaculo, sucesos domesticos sin dimension internacional, mercados/empresas salvo impacto geopolitico, clima salvo negociacion internacional."
-CLAS_SYS="""Para cada par de titulares (publishers distintos) decide: same_event = ambos titulares tratan del MISMO suceso concreto (mismo incidente/anuncio, aunque con distinto enfoque; no basta mismo tema o region) e in_line = el suceso encaja en la linea editorial: """+EDITORIAL+""" JSON: {"verdicts":[{"pair":0,"same_event":true,"in_line":true}]}. Estricto: incidentes distintos dentro del mismo conflicto NO son el mismo suceso; un directo/live-blog que cubre muchos incidentes NO es el mismo suceso que un articulo de un solo incidente."""
+CLAS_SYS="""Para cada par de titulares (publishers distintos) decide: same_event = es PROBABLE que ambos titulares cubran el mismo suceso concreto (mismo incidente/anuncio, aunque con distinto enfoque; NO basta que compartan tema general o region) e in_line = el suceso encaja en la linea editorial: """+EDITORIAL+""" Un directo/live-blog que cubre muchos incidentes NO es el mismo suceso que un articulo de un solo incidente. JSON: {"verdicts":[{"pair":0,"same_event":true,"in_line":true}]}."""
 SEL_SYS="""Agrupa estas noticias por SUCESO (mismo incidente/anuncio; no basta mismo tema o region). Para cada suceso con articulos de >=2 publishers distintos, decide si encaja en la linea editorial: """+EDITORIAL+"""
 Devuelve JSON: {"groups":[{"title":"...","in_line":true,"item_indices":[1,5,9]}]}. Solo sucesos con >=2 publishers. Lista TODOS los sucesos cubiertos por >=2 publishers (suele haber 8-15 en 137 titulares); incluye los fuera de linea con in_line=false en vez de omitirlos. Ordena por relevancia geopolitica."""
 CLAIMS_SYS="""De los 2 documentos dados (mismo suceso), extrae TODOS los hechos que AMBOS reportan. Cada documento llega como frases numeradas (sentences: s,t). REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan, indicando la frase que lo sostiene en cada uno: sid0 (documento 0) y sid1 (documento 1). El claim solo puede decir lo que dicen esas dos frases; NO anadas cifras, nombres ni detalles que no esten en ellas. Si un hecho no tiene frase en uno de los documentos, no lo escribas. Recorre las frases del documento 0 en orden; para cada una que tenga equivalente en el documento 1 (mismo hecho, aunque con otras palabras), escribe el claim y sigue. El objetivo es 8 claims; entre dos articulos sobre el mismo suceso casi siempre hay 5 o mas. Devuelve SOLO un JSON: {"claims":[{"claim_es":"...","claim_en":"...","sid0":0,"sid1":0}]}."""
@@ -144,10 +149,10 @@ async def main():
         for b in range(a+1,len(items)):
             if items[a]['publisher']==items[b]['publisher']: continue
             jj=jaccard(items[a]['title'],items[b]['title'])
-            if jj>=0.13: pairs.append((jj,a,b))
+            if jj>=0.11: pairs.append((jj,a,b))
     pairs.sort(key=lambda x:-x[0])
-    pairs=pairs[:14]
-    print('pares titulares >=0.13:',len(pairs))
+    pairs=pairs[:20]
+    print('pares titulares >=0.11:',len(pairs))
     groups=[]
     if pairs:
         # Dos pasadas de clasificacion (temp 0.1 y 0.4) y union: una sola pasada varia mucho entre runs
