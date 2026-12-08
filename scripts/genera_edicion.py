@@ -8,6 +8,10 @@
 # cambios v2.5 (8 dic 2026): seleccion determinista (clusters por solape de titulares, union-find) +
 # UNA llamada LLM que aprueba mismo-suceso y linea editorial; se eliminan las 2 pasadas SEL que
 # devolvian grupos basura (176 de 162 titulares en el run v2.4).
+# cambios v2.6 (8 dic 2026): clasificacion en dos pasadas (temp 0.1/0.4) con union (una pasada varia
+# entre 3 y 9 aprobados); pares que comparten articulo se funden en grupos de hasta 4 fuentes para
+# elegir el par mas rico; filtro de documentos pobres (<5 frases); reintenta la generacion si da <4
+# claims y se queda con el mejor intento. Puertas de fidelidad intactas.
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
@@ -128,17 +132,29 @@ async def main():
     print('pares titulares >=0.13:',len(pairs))
     groups=[]
     if pairs:
-        await asyncio.sleep(65)
-        ask=[{'pair':k,'a':items[a]['title'],'b':items[b]['title']} for k,(jj,a,b) in enumerate(pairs)]
-        out=json.loads(await llm(c,CLAS_SYS,json.dumps(ask,ensure_ascii=False),4000))
-        ok={v['pair'] for v in out.get('verdicts',[]) if v.get('same_event') and v.get('in_line')}
-        usados=set()
+        # Dos pasadas de clasificacion (temp 0.1 y 0.4) y union: una sola pasada varia mucho entre runs
+        ok=set()
+        for temp in (0.1,0.4):
+            await asyncio.sleep(65)
+            try:
+                ask=[{'pair':k,'a':items[a]['title'],'b':items[b]['title']} for k,(jj,a,b) in enumerate(pairs)]
+                out=json.loads(await llm(c,CLAS_SYS,json.dumps(ask,ensure_ascii=False),4000,temp))
+                ok|={v['pair'] for v in out.get('verdicts',[]) if v.get('same_event') and v.get('in_line')}
+            except Exception as e:
+                print('clasif fallo:',type(e).__name__)
+        # Pares que comparten articulo = mismo suceso con 3+ fuentes: se funden en un grupo (tope 4)
+        grupos_idx=[]
         for k in sorted(ok):
             jj,a,b=pairs[k]
-            if a in usados or b in usados: continue  # un suceso, un item: descarta pares que repiten articulo
-            usados.add(a); usados.add(b)
-            groups.append({'title':items[a]['title'],'in_line':True,'item_indices':[a,b]})
-    print('pares aprobados (mismo suceso + en linea):',len(groups))
+            colocado=False
+            for gr in grupos_idx:
+                if a in gr or b in gr:
+                    if a not in gr and len(gr)<4: gr.append(a)
+                    if b not in gr and len(gr)<4: gr.append(b)
+                    colocado=True; break
+            if not colocado: grupos_idx.append([a,b])
+        groups=[{'title':items[gr[0]]['title'],'in_line':True,'item_indices':gr} for gr in grupos_idx]
+    print('grupos aprobados (mismo suceso + en linea):',len(groups))
     # Mejor par por cluster (solape Jaccard >=0.12, publishers distintos)
     cand=[]
     for gi,g in enumerate(groups):
@@ -149,7 +165,7 @@ async def main():
         docs=[]
         for i in idxs[:4]:
             txt=fetch_text(items[i]['url'])
-            if txt: docs.append({'i':i,'publisher':items[i]['publisher'],'title':items[i]['title'],'published':items[i]['published'],'url':items[i]['url'],'text':cut(txt)})
+            if txt and len(sents_of(txt))>=5: docs.append({'i':i,'publisher':items[i]['publisher'],'title':items[i]['title'],'published':items[i]['published'],'url':items[i]['url'],'text':cut(txt)})
         pairs=[]
         for a in range(len(docs)):
             for b in range(a+1,len(docs)):
@@ -186,12 +202,13 @@ async def main():
         raw=None
         for intento in range(3):
             try:
-                raw=json.loads(await llm(c,GEN_SYS,gen_payload(docs),6000,0.1,'medium'))
-                claims=raw.get('claims')
-                if isinstance(claims,list) and claims: break
+                r2=json.loads(await llm(c,GEN_SYS,gen_payload(docs),6000,0.1,'medium'))
+                cl2=r2.get('claims')
+                if isinstance(cl2,list) and cl2 and (raw is None or len(cl2)>len(raw.get('claims') or [])):
+                    raw=r2
+                if isinstance(cl2,list) and len(cl2)>=4: break
             except Exception as e:
                 print('cluster',p['cluster'],'gen intento',intento,'exc:',type(e).__name__)
-                raw=None
             await asyncio.sleep(30)
         if not raw:
             print('cluster',p['cluster'],'FAIL gen'); continue
