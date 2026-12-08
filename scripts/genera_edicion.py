@@ -12,6 +12,10 @@
 # entre 3 y 9 aprobados); pares que comparten articulo se funden en grupos de hasta 4 fuentes para
 # elegir el par mas rico; filtro de documentos pobres (<5 frases); reintenta la generacion si da <4
 # claims y se queda con el mejor intento. Puertas de fidelidad intactas.
+# cambios v2.7 (8 dic 2026): generacion partida en dos llamadas (claims con sids + redaccion del item
+# SOLO a partir de los claims verificados) en gpt-oss-120b effort medium, JSON parseado en cliente sin
+# response_format (el modo JSON estricto dejaba completions vacias en el 20b a effort medium: rachas
+# de 400). Clasificar/puerta/verificar siguen en el 20b.
 # La puerta de fidelidad NO cambia: mismo-suceso por LLM + >=3 claims con evidencia dual verbatim.
 # Publica solo si una edicion completa de 5 items pasa TODAS las puertas; si no, no toca nada
 # y queda la ultima edicion buena.
@@ -19,6 +23,7 @@ import asyncio, json, os, re, sys, html, subprocess, email.utils, datetime
 from zoneinfo import ZoneInfo
 
 MODEL=os.environ.get('MAT_MODEL','openai/gpt-oss-20b')
+MODEL_GEN=os.environ.get('MAT_MODEL_GEN','openai/gpt-oss-120b')
 KEY=os.environ['GROQ_API_KEY']
 FEEDS={
  'BBC News':'https://feeds.bbci.co.uk/news/world/rss.xml',
@@ -42,6 +47,8 @@ EDITORIAL="MAT publica geopolitica: conflictos, defensa, diplomacia, institucion
 CLAS_SYS="""Para cada par de titulares (publishers distintos) decide: same_event = ambos titulares tratan del MISMO suceso concreto (mismo incidente/anuncio, aunque con distinto enfoque; no basta mismo tema o region) e in_line = el suceso encaja en la linea editorial: """+EDITORIAL+""" JSON: {"verdicts":[{"pair":0,"same_event":true,"in_line":true}]}. Estricto: incidentes distintos dentro del mismo conflicto NO son el mismo suceso; un directo/live-blog que cubre muchos incidentes NO es el mismo suceso que un articulo de un solo incidente."""
 SEL_SYS="""Agrupa estas noticias por SUCESO (mismo incidente/anuncio; no basta mismo tema o region). Para cada suceso con articulos de >=2 publishers distintos, decide si encaja en la linea editorial: """+EDITORIAL+"""
 Devuelve JSON: {"groups":[{"title":"...","in_line":true,"item_indices":[1,5,9]}]}. Solo sucesos con >=2 publishers. Lista TODOS los sucesos cubiertos por >=2 publishers (suele haber 8-15 en 137 titulares); incluye los fuera de linea con in_line=false en vez de omitirlos. Ordena por relevancia geopolitica."""
+CLAIMS_SYS="""De los 2 documentos dados (mismo suceso), extrae TODOS los hechos que AMBOS reportan. Cada documento llega como frases numeradas (sentences: s,t). REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan, indicando la frase que lo sostiene en cada uno: sid0 (documento 0) y sid1 (documento 1). El claim solo puede decir lo que dicen esas dos frases; NO anadas cifras, nombres ni detalles que no esten en ellas. Si un hecho no tiene frase en uno de los documentos, no lo escribas. Recorre las frases del documento 0 en orden; para cada una que tenga equivalente en el documento 1 (mismo hecho, aunque con otras palabras), escribe el claim y sigue. El objetivo es 8 claims; entre dos articulos sobre el mismo suceso casi siempre hay 5 o mas. Devuelve SOLO un JSON: {"claims":[{"claim_es":"...","claim_en":"...","sid0":0,"sid1":0}]}."""
+ITEM_SYS="""Eres redactor de MAT. Escribe el item a partir UNICAMENTE de los hechos verificados dados (claims bilingues; cada uno esta sostenido por dos fuentes independientes). Claves JSON: t_es/t_en (titular + desarrollo, <110 palabras cada uno), res_es/res_en (resumen, <45 palabras), por_que_es/por_que_en (por que importa geopoliticamente, <45 palabras), reg_es/reg_en (region), paises (ISO2 minusculas, SOLO paises explicitamente nombrados en los claims). No uses cifras, nombres ni hechos que no esten en los claims. Estilo sobrio e informativo, sin adjetivos valorativos. Devuelve SOLO un JSON con claves: t_es,t_en,res_es,res_en,por_que_es,por_que_en,reg_es,reg_en,paises."""
 GEN_SYS="""Eres redactor de MAT. Con los 2 documentos dados (mismo suceso), escribe el item: t_es/t_en (titular+desarrollo, <110 palabras cada uno), res_es/res_en (<45), por_que_es/por_que_en (<45), reg_es/reg_en (region), paises (ISO2 minusculas, SOLO paises explicitamente nombrados en los textos), y claims bilingues (claim_es/claim_en), SIN citas ni referencias. Cada documento llega como frases numeradas (sentences: s,t). REGLA DURA: cada claim debe afirmar un hecho que AMBOS documentos reportan, y debes indicar la frase de cada documento que lo sostiene: sid0 = numero s de la frase del documento 0, sid1 = numero s de la frase del documento 1. El claim solo puede decir lo que dicen esas dos frases; NO anadas cifras, nombres ni detalles que no esten en ellas. Si no hay frase en uno de los documentos, no escribas el claim. COMO SACAR LOS CLAIMS: recorre las frases del documento 0 en orden, de la 0 a la ultima. Para CADA frase, busca si el documento 1 tiene una frase que afirme el mismo hecho, aunque con otras palabras; si la tiene, escribe el claim y pasa a la siguiente frase. Hechos tipicos compartidos: quien hizo o dijo que, donde, cuando, una cifra citada por ambos, que anuncio o acordo quien, que paso despues. Escribe TODOS los claims que existan; el objetivo es 8 y entre dos articulos sobre el mismo suceso casi siempre hay 5 o mas hechos compartidos. No escribas menos de 5 salvo que de verdad no haya mas. No rellenes con hechos de un solo documento. JSON con claves: t_es,t_en,res_es,res_en,por_que_es,por_que_en,reg_es,reg_en,paises,claims."""
 VER_SYS="""Verificador estricto. Para cada claim y sus ventanas candidatas (texto verbatim de la fuente), elige el indice de la ventana que sostiene DIRECTAMENTE el claim (mismo suceso, actores, hechos) o -1 si ninguna. JSON: {"verdicts":[{"claim":0,"doc":0,"window":1}]}. Ante la duda, -1."""
 GATE_SYS="""For each pair decide if both articles report the SAME single event (same incident/announcement, possibly different angles), versus merely sharing a topic or region. JSON only: {"verdicts":[{"pair":0,"same_event":true}]}. Strict: different incidents within the same conflict are NOT the same event; a live-blog covering many incidents is NOT the same event as a single-incident article."""
@@ -71,8 +78,19 @@ def gen_payload(docs):
     return json.dumps({'documents':[{'source_index':j,'publisher':d['publisher'],'sentences':[{'s':i,'t':t} for i,t in enumerate(sents_of(d['text']))]} for j,d in enumerate(docs)]},ensure_ascii=False)
 
 from openai import AsyncOpenAI
-async def llm(c,sys_,user,tok=6000,temp=0.1,effort='low'):
-    r=await c.chat.completions.create(model=MODEL,messages=[{'role':'system','content':sys_},{'role':'user','content':user}],temperature=temp,max_tokens=tok,response_format={'type':'json_object'},extra_body={'reasoning_effort':effort})
+def parse_loose(txt):
+    try: return json.loads(txt)
+    except Exception: pass
+    m=re.search(r'\{.*\}',txt or '',re.S)
+    if m:
+        try: return json.loads(m.group(0))
+        except Exception: return None
+    return None
+
+async def llm(c,sys_,user,tok=6000,temp=0.1,effort='low',model=None,rf=True):
+    kw={'model':model or MODEL,'messages':[{'role':'system','content':sys_},{'role':'user','content':user}],'temperature':temp,'max_tokens':tok,'extra_body':{'reasoning_effort':effort}}
+    if rf: kw['response_format']={'type':'json_object'}
+    r=await c.chat.completions.create(**kw)
     return r.choices[0].message.content
 
 def fetch_feeds():
@@ -199,20 +217,18 @@ async def main():
         if any(c0['cluster']==p['cluster'] for c0 in clean): continue  # un item por suceso
         await asyncio.sleep(65)  # rate limit del plan gratuito antes de cada gen
         docs=p['docs']
-        raw=None
+        claims=None
         for intento in range(3):
             try:
-                r2=json.loads(await llm(c,GEN_SYS,gen_payload(docs),6000,0.1,'medium'))
-                cl2=r2.get('claims')
-                if isinstance(cl2,list) and cl2 and (raw is None or len(cl2)>len(raw.get('claims') or [])):
-                    raw=r2
+                rr=await llm(c,CLAIMS_SYS,gen_payload(docs),4000,0.1,'medium',MODEL_GEN,False)
+                cl2=(parse_loose(rr) or {}).get('claims')
+                if isinstance(cl2,list) and cl2 and (claims is None or len(cl2)>len(claims)): claims=cl2
                 if isinstance(cl2,list) and len(cl2)>=4: break
             except Exception as e:
-                print('cluster',p['cluster'],'gen intento',intento,'exc:',type(e).__name__)
+                print('cluster',p['cluster'],'claims intento',intento,'exc:',type(e).__name__)
             await asyncio.sleep(30)
-        if not raw:
+        if not claims:
             print('cluster',p['cluster'],'FAIL gen'); continue
-        claims=raw.get('claims')
         await asyncio.sleep(65)
         try:
             perdoc=[]
@@ -249,7 +265,14 @@ async def main():
         print('cluster',p['cluster'],'dual-verified',len(kept),'of',len(claims))
         if len(kept)<3:
             print('cluster',p['cluster'],'FAIL dual<3'); continue
-        result={kk:vv for kk,vv in raw.items() if kk!='claims'}
+        await asyncio.sleep(65)
+        try:
+            ik=await llm(c,ITEM_SYS,json.dumps({'claims':kept,'fuentes':[d['publisher'] for d in docs]},ensure_ascii=False),3000,0.1,'medium',MODEL_GEN,False)
+            result=parse_loose(ik) or {}
+        except Exception as e:
+            print('cluster',p['cluster'],'FAIL item exc:',type(e).__name__); continue
+        if not result.get('t_es') or not result.get('t_en'):
+            print('cluster',p['cluster'],'FAIL item'); continue
         corpus=' '.join(d['text'] for d in docs).lower()
         norm=[]
         for cc in result.get('paises') or []:
