@@ -39,7 +39,7 @@ function page(){
 function onClick(e){if(!APP||!APP.querySelector('.gmw'))return;const t=e.target.closest('[data-cat],[data-era],.oa-it,#oa-next,#oa-share');if(!t)return;
  if(t.dataset.cat){S.cat=t.dataset.cat;if(S.era!=='all'&&eraLow()[S.era])S.era='all';page();start();}
  else if(t.dataset.era){S.era=t.dataset.era;page();start();}
- else if(t.classList.contains('oa-it')){if(done||t.classList.contains('picked'))return;const i=items5[+t.dataset.k];order.push(i);t.classList.add('picked');t.querySelector('.oa-n').textContent=order.length;if(order.length===items5.length)check();}
+ else if(t.classList.contains('oa-it')){if(done)return;const i=items5[+t.dataset.k];if(t.classList.contains('picked')){order.splice(order.indexOf(i),1);t.classList.remove('picked');t.querySelector('.oa-n').textContent='';document.querySelectorAll('.oa-it.picked').forEach(e=>{e.querySelector('.oa-n').textContent=order.indexOf(items5[+e.dataset.k])+1;});return;}order.push(i);t.classList.add('picked');t.querySelector('.oa-n').textContent=order.length;if(order.length===items5.length)check();}
  else if(t.id==='oa-next'){round++;newRound();}
  else if(t.id==='oa-share'){const m=L('Llevo '+pts+' puntos ordenando por año en M.A.T Militar. ','I have '+pts+' points ordering by year on M.A.T Militar. ')+location.origin+location.pathname+'#/ordenar-anio';
   if(navigator.share){navigator.share({text:m}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(m).then(()=>{t.textContent=L('Copiado','Copied');});}}}
