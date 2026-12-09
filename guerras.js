@@ -28,7 +28,7 @@ function css(){ if(document.getElementById('guerras-css')) return; var s=documen
  '.gwtag.on{border-color:#c25b4c;color:#f2b8ad}.gwfl{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 6px}'+
  '.gwfl img{width:27px;height:18px;object-fit:cover;border-radius:2px;border:1px solid var(--line)}'+
  '.gwmeta{font-size:13px;color:var(--mu);line-height:1.45}.gwmeta b{color:var(--tx);font-weight:600}'+
- '.gwst{font-size:13px;color:#e6c27a;margin:6px 0 4px;line-height:1.4}.gwres{font-size:14px;line-height:1.5;margin:6px 0}'+
+ '.gwst{font-size:13px;color:#e6c27a;margin:6px 0 4px;line-height:1.4}.gwtl{margin:8px 0;font-size:13px;line-height:1.45}.gwtl summary{cursor:pointer;color:#c8f03c}.gwtl ul{margin:6px 0 0;padding-left:18px}.gwtl li{margin:5px 0}.gwres{font-size:14px;line-height:1.5;margin:6px 0}'+
  '.gwsrc{font-size:12px;color:var(--dim);margin-top:6px}.gwsrc a{color:var(--ac2)}.gwnote{font-size:12.5px;color:var(--mu);line-height:1.5}.gwnote a{color:var(--ac2)}'+
  '.guhd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.guhd img{width:36px;height:24px;border-radius:2px;border:1px solid var(--line);object-fit:cover}.guhd .vs{color:var(--dim);font-size:13px;letter-spacing:.12em}'+
  '.gumap.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.55)}.gumap{position:relative;height:60vh;min-height:340px;max-height:620px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0e1113;margin:12px 0 0}'+
@@ -71,6 +71,7 @@ function card(w){
   h+='<div class="gwst">● '+(EN()?'Active':'Activa')+' · '+(EN()?'combat deaths 2026: ':'muertes en combate 2026: ')+'<b>'+e(numx(w.f.y26))+'</b>'+dlt(w)+' · 2025: <b>'+e(numx(w.f.y25))+'</b> · '+(EN()?'cumulative: ':'acumuladas: ')+e(numx(w.f.cum))+'</div>';
   h+='<div class="gwres">'+e(T(w.res))+'</div>';
   if(!href&&w.upd) h+='<div class="gwres gw2upd"><b>'+(EN()?'Update, ':'Actualización, ')+fd(w.upd.d)+'.</b> '+e(T(w.upd.t))+' <span class="gwsrc">'+(EN()?'Sources: ':'Fuentes: ')+w.upd.s.map(function(x){ return '<a href="'+e(x[1])+'" target="_blank" rel="noopener">'+e(x[0])+' ('+fd(x[2])+')</a>'; }).join(' · ')+'</span></div>';
+  if(!href&&w.tl) h+='<details class="gwtl"><summary>'+(EN()?'Timeline':'Cronología')+' ('+w.tl.length+')</summary><ul>'+w.tl.map(function(x){ return '<li><b>'+fd(x.d)+'</b> '+e(T(x.t))+' <span class="gwsrc"><a href="'+e(x.s[1])+'" target="_blank" rel="noopener">'+e(x.s[0])+'</a></span></li>'; }).join('')+'</ul></details>';
   var src='<div class="gwsrc">'+(EN()?'Source: ':'Fuente: ')+'Wikipedia (<a href="'+e(w.src.en)+'" target="_blank" rel="noopener">EN</a>'+(w.src.es?' · <a href="'+e(w.src.es)+'" target="_blank" rel="noopener">ES</a>':'')+')</div>';
   if(href) return '<a class="gwcard map" href="'+href+'">'+h+'<div class="gwsrc">'+(EN()?'Source: Wikipedia (see the war page)':'Fuente: Wikipedia (ver la página de la guerra)')+'</div></a>';
   return '<div class="gwcard">'+h+src+'</div>';
