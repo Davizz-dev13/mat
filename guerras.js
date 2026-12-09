@@ -70,6 +70,7 @@ function card(w){
   if(w.par) h+='<div class="gwmeta">'+(EN()?'Main parties: ':'Partes principales: ')+e(T(w.par))+'</div>';
   h+='<div class="gwst">● '+(EN()?'Active':'Activa')+' · '+(EN()?'combat deaths 2026: ':'muertes en combate 2026: ')+'<b>'+e(numx(w.f.y26))+'</b>'+dlt(w)+' · 2025: <b>'+e(numx(w.f.y25))+'</b> · '+(EN()?'cumulative: ':'acumuladas: ')+e(numx(w.f.cum))+'</div>';
   h+='<div class="gwres">'+e(T(w.res))+'</div>';
+  if(!href&&w.upd) h+='<div class="gwres gw2upd"><b>'+(EN()?'Update, ':'Actualización, ')+fd(w.upd.d)+'.</b> '+e(T(w.upd.t))+' <span class="gwsrc">'+(EN()?'Sources: ':'Fuentes: ')+w.upd.s.map(function(x){ return '<a href="'+e(x[1])+'" target="_blank" rel="noopener">'+e(x[0])+' ('+fd(x[2])+')</a>'; }).join(' · ')+'</span></div>';
   var src='<div class="gwsrc">'+(EN()?'Source: ':'Fuente: ')+'Wikipedia (<a href="'+e(w.src.en)+'" target="_blank" rel="noopener">EN</a>'+(w.src.es?' · <a href="'+e(w.src.es)+'" target="_blank" rel="noopener">ES</a>':'')+')</div>';
   if(href) return '<a class="gwcard map" href="'+href+'">'+h+'<div class="gwsrc">'+(EN()?'Source: Wikipedia (see the war page)':'Fuente: Wikipedia (ver la página de la guerra)')+'</div></a>';
   return '<div class="gwcard">'+h+src+'</div>';
