@@ -161,6 +161,8 @@ function uaPage(app,X){
   var U=D.ua, q=X.qs?X.qs():{}, cur=U.snaps[sel(q.s||U.snaps[U.snaps.length-1].k)].k, ix=sel(cur);
   var h=X.crumbs([[EN()?'Home':'Inicio','#/'],[EN()?'Wars today':'Guerras en la actualidad','#/guerras'],[EN()?'Ukraine – Russia':'Ucrania – Rusia']])+'<div data-noi18n>';
   h+='<div class="guhd">'+flagImg('ru','')+'<span class="vs">VS</span>'+flagImg('ua','')+'</div><h1>'+(EN()?'Russo-Ukrainian war':'Guerra ruso-ucraniana')+'</h1>';
+  var uw=D.wars.filter(function(x){return x.id==='ucrania';})[0];
+  if(uw&&uw.upd) h+='<div class="gwnote gw2note gw2upd"><b>'+(EN()?'Update, ':'Actualización, ')+fd(uw.upd.d)+'.</b> '+e(T(uw.upd.t))+' <span class="gwsrc">'+(EN()?'Sources: ':'Fuentes: ')+uw.upd.s.map(function(x){ return '<a href="'+e(x[1])+'" target="_blank" rel="noopener">'+e(x[0])+' ('+fd(x[2])+')</a>'; }).join(' · ')+'</span></div>';
   h+='<p class="gwintro">'+(EN()?'Territory under Russian control on each date, on an interactive map: drag to move, pinch or use +/− to zoom down to cities. Choose a date:':'Territorio bajo control ruso en cada fecha, en un mapa interactivo: arrastra para moverte y pellizca o usa +/− para acercarte hasta las ciudades. Elige una fecha:')+'</p>';
   h+='<div class="chips gusnaps" role="group" aria-label="'+(EN()?'Date':'Fecha')+'">'+U.snaps.map(function(s,i){return '<button type="button" class="chip" data-k="'+e(s.k)+'" aria-pressed="'+(s.k===cur)+'">'+e(T(s.l))+'</button>';}).join('')+'</div>';
   h+='<input type="range" class="gurange" min="0" max="'+(U.snaps.length-1)+'" step="1" value="'+ix+'" aria-label="'+(EN()?'Timeline':'Línea temporal')+'">';
