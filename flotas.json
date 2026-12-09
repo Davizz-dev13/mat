@@ -3,61 +3,533 @@
  "nota_es": "Posiciones aproximadas y con fecha, recogidas a mano de fuentes públicas. Los buques de guerra no emiten su posición en directo (apagan el AIS), así que esto NO es un seguimiento en tiempo real.",
  "nota_en": "Approximate, dated positions collected by hand from public sources. Warships do not broadcast their position live (they switch AIS off), so this is NOT real-time tracking.",
  "ships": [
-  {"id":"cvn-73","name":"USS George Washington","hull":"CVN-73","cc":"us","type":"portaaviones","fid":"s-nimitz-class-aircraft-carrier",
-   "cls_es":"Clase Nimitz","cls_en":"Nimitz class",
-   "grp_es":"Grupo de combate (CSG 5) con el Ala Aérea 5","grp_en":"Carrier Strike Group 5 with Carrier Air Wing 5",
-   "lat":22.0,"lon":135.0,"prec":400,
-   "zone_es":"Mar de Filipinas","zone_en":"Philippine Sea","date":"2026-12-07",
-   "note_es":"Único portaaviones estadounidense con base permanente en el extranjero (Yokosuka, Japón).","note_en":"The only US carrier permanently based abroad (Yokosuka, Japan).",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"cvn-77","name":"USS George H. W. Bush","hull":"CVN-77","cc":"us","type":"portaaviones","fid":"s-nimitz-class-aircraft-carrier",
-   "cls_es":"Clase Nimitz","cls_en":"Nimitz class",
-   "grp_es":"Grupo de combate (CSG 10) con el Ala Aérea 7","grp_en":"Carrier Strike Group 10 with Carrier Air Wing 7",
-   "lat":18.0,"lon":62.0,"prec":500,
-   "zone_es":"Mar Arábigo","zone_en":"Arabian Sea","date":"2026-12-07",
-   "note_es":"Desplegado en apoyo de las operaciones de EE. UU. en Oriente Medio. Base: Norfolk (Virginia).","note_en":"Deployed in support of US operations in the Middle East. Homeport: Norfolk, Virginia.",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"cvn-71","name":"USS Theodore Roosevelt","hull":"CVN-71","cc":"us","type":"portaaviones","fid":"s-nimitz-class-aircraft-carrier",
-   "cls_es":"Clase Nimitz","cls_en":"Nimitz class",
-   "grp_es":"Grupo de combate (CSG 9) con el Ala Aérea 11","grp_en":"Carrier Strike Group 9 with Carrier Air Wing 11",
-   "lat":20.5,"lon":66.5,"prec":500,
-   "zone_es":"Mar Arábigo","zone_en":"Arabian Sea","date":"2026-12-07",
-   "note_es":"Segundo portaaviones de EE. UU. en la misma zona. Base: North Island (California).","note_en":"Second US carrier in the same area. Homeport: North Island, California.",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"cvn-68","name":"USS Nimitz","hull":"CVN-68","cc":"us","type":"portaaviones","fid":"s-nimitz-class-aircraft-carrier",
-   "cls_es":"Clase Nimitz","cls_en":"Nimitz class",
-   "grp_es":"En la mar, sin grupo de combate indicado","grp_en":"At sea, no strike group listed",
-   "lat":35.0,"lon":-70.0,"prec":600,
-   "zone_es":"Atlántico occidental","zone_en":"Western Atlantic","date":"2026-12-07",
-   "note_es":"Zarpó de Norfolk (Virginia) el 3 de diciembre.","note_en":"Left Norfolk, Virginia, on 3 December.",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"lhd-8","name":"USS Makin Island","hull":"LHD-8","cc":"us","type":"anfibio","fid":"s-wasp-class-amphibious-assault-ship",
-   "cls_es":"Clase Wasp (buque anfibio de asalto)","cls_en":"Wasp class (amphibious assault ship)",
-   "grp_es":"Grupo Anfibio Makin Island con la 13.ª MEU de marines","grp_en":"Makin Island Amphibious Ready Group with the 13th MEU",
-   "lat":15.0,"lon":59.0,"prec":500,
-   "zone_es":"Mar Arábigo","zone_en":"Arabian Sea","date":"2026-12-07",
-   "note_es":"El grupo anfibio incluye también los buques USS John P. Murtha y USS Anchorage.","note_en":"The amphibious group also includes USS John P. Murtha and USS Anchorage.",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"lhd-4","name":"USS Boxer","hull":"LHD-4","cc":"us","type":"anfibio","fid":"s-wasp-class-amphibious-assault-ship",
-   "cls_es":"Clase Wasp (buque anfibio de asalto)","cls_en":"Wasp class (amphibious assault ship)",
-   "grp_es":"Grupo Anfibio Boxer con la 11.ª MEU de marines","grp_en":"Boxer Amphibious Ready Group with the 11th MEU",
-   "lat":5.0,"lon":71.0,"prec":700,
-   "zone_es":"Océano Índico","zone_en":"Indian Ocean","date":"2026-12-07",
-   "note_es":"Lleva cazas F-35B del escuadrón VMFA-122.","note_en":"Carries F-35B jets of squadron VMFA-122.",
-   "src":[{"n":"USNI News Fleet Tracker, 7 dic 2026","u":"https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"}]},
-  {"id":"r91","name":"Charles de Gaulle","hull":"R91","cc":"fr","type":"portaaviones","fid":"s-french-aircraft-carrier-charles-de-gaulle",
-   "cls_es":"Portaaviones nuclear","cls_en":"Nuclear-powered carrier",
-   "grp_es":"Grupo aeronaval francés","grp_en":"French carrier group",
-   "lat":42.9,"lon":6.2,"prec":150,
-   "zone_es":"Toulon (Mediterráneo occidental)","zone_en":"Toulon (western Mediterranean)","date":"2026-11-25",
-   "note_es":"Salió de Toulon el 23 de noviembre para las pruebas tras su parada técnica. La próxima misión está prevista para el primer trimestre de 2027.","note_en":"Left Toulon on 23 November for post-maintenance trials. Its next mission is planned for the first quarter of 2027.",
-   "src":[{"n":"Mer et Marine, 25 nov 2026","u":"https://www.meretmarine.com/fr/defense/le-porte-avions-charles-de-gaulle-reprend-la-mer-en-vue-d-une-derniere-sequence-operationnelle-avant"}]},
-  {"id":"cv-16","name":"Liaoning","hull":"16","cc":"cn","type":"portaaviones","fid":"s-chinese-aircraft-carrier-liaoning",
-   "cls_es":"Tipo 001","cls_en":"Type 001",
-   "grp_es":"Grupo de portaaviones de la Armada china","grp_en":"PLA Navy carrier task group",
-   "lat":24.0,"lon":133.0,"prec":900,
-   "zone_es":"Pacífico occidental (sin zona exacta)","zone_en":"Western Pacific (no exact area given)","date":"2026-12-05",
-   "note_es":"La Armada china dijo que lo envió a \"aguas relevantes\" del Pacífico occidental, sin dar la posición exacta.","note_en":"The Chinese navy said it sent the group to \"relevant waters\" of the Western Pacific without giving an exact position.",
-   "src":[{"n":"Infomarine, 5 dic 2026","u":"https://www.infomarine.net/en/global-shipping-news/19-world-maritime-news/77038-taiwan-calls-out-china-as-the-main-source-of-regional-unease.html"}]}
+  {
+   "id": "cvn-73",
+   "name": "USS George Washington",
+   "hull": "CVN-73",
+   "cc": "us",
+   "type": "portaaviones",
+   "fid": "s-nimitz-class-aircraft-carrier",
+   "cls_es": "Clase Nimitz",
+   "cls_en": "Nimitz class",
+   "grp_es": "Grupo de combate (CSG 5) con el Ala Aérea 5",
+   "grp_en": "Carrier Strike Group 5 with Carrier Air Wing 5",
+   "lat": 27.0,
+   "lon": 132.5,
+   "prec": 300,
+   "zone_es": "Océano Pacífico, frente a Japón (este de Okinawa)",
+   "zone_en": "Pacific Ocean off Japan (east of Okinawa)",
+   "date": "2026-12-08",
+   "note_es": "Vuelve a su base de Yokosuka (Japón) tras su despliegue en Oriente Medio. Su ala aérea aún no había regresado a Iwakuni. Único portaaviones de EE. UU. con base permanente en el extranjero.",
+   "note_en": "Heading home to Yokosuka, Japan, after its Middle East deployment. Its air wing had not yet returned to Iwakuni. The only US carrier permanently based abroad.",
+   "src": [
+    {
+     "n": "USNI News, 8 dic 2026",
+     "u": "https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment"
+    },
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "cvn-77",
+   "name": "USS George H. W. Bush",
+   "hull": "CVN-77",
+   "cc": "us",
+   "type": "portaaviones",
+   "fid": "s-nimitz-class-aircraft-carrier",
+   "cls_es": "Clase Nimitz",
+   "cls_en": "Nimitz class",
+   "grp_es": "Grupo de combate (CSG 10) con el Ala Aérea 7",
+   "grp_en": "Carrier Strike Group 10 with Carrier Air Wing 7",
+   "lat": 18.0,
+   "lon": 62.0,
+   "prec": 500,
+   "zone_es": "Mar Arábigo",
+   "zone_en": "Arabian Sea",
+   "date": "2026-12-07",
+   "note_es": "Desplegado en apoyo de las operaciones de EE. UU. en Oriente Medio. Base: Norfolk (Virginia).",
+   "note_en": "Deployed in support of US operations in the Middle East. Homeport: Norfolk, Virginia.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "cvn-71",
+   "name": "USS Theodore Roosevelt",
+   "hull": "CVN-71",
+   "cc": "us",
+   "type": "portaaviones",
+   "fid": "s-nimitz-class-aircraft-carrier",
+   "cls_es": "Clase Nimitz",
+   "cls_en": "Nimitz class",
+   "grp_es": "Grupo de combate (CSG 9) con el Ala Aérea 11",
+   "grp_en": "Carrier Strike Group 9 with Carrier Air Wing 11",
+   "lat": 20.5,
+   "lon": 66.5,
+   "prec": 500,
+   "zone_es": "Mar Arábigo",
+   "zone_en": "Arabian Sea",
+   "date": "2026-12-07",
+   "note_es": "Segundo portaaviones de EE. UU. en la misma zona. Base: North Island (California).",
+   "note_en": "Second US carrier in the same area. Homeport: North Island, California.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "cvn-68",
+   "name": "USS Nimitz",
+   "hull": "CVN-68",
+   "cc": "us",
+   "type": "portaaviones",
+   "fid": "s-nimitz-class-aircraft-carrier",
+   "cls_es": "Clase Nimitz",
+   "cls_en": "Nimitz class",
+   "grp_es": "En la mar, sin grupo de combate indicado",
+   "grp_en": "At sea, no strike group listed",
+   "lat": 35.0,
+   "lon": -70.0,
+   "prec": 600,
+   "zone_es": "Atlántico occidental",
+   "zone_en": "Western Atlantic",
+   "date": "2026-12-07",
+   "note_es": "Zarpó de Norfolk (Virginia) el 3 de diciembre.",
+   "note_en": "Left Norfolk, Virginia, on 3 December.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "lhd-8",
+   "name": "USS Makin Island",
+   "hull": "LHD-8",
+   "cc": "us",
+   "type": "anfibio",
+   "fid": "s-wasp-class-amphibious-assault-ship",
+   "cls_es": "Clase Wasp (buque anfibio de asalto)",
+   "cls_en": "Wasp class (amphibious assault ship)",
+   "grp_es": "Grupo Anfibio Makin Island con la 13.ª MEU de marines",
+   "grp_en": "Makin Island Amphibious Ready Group with the 13th MEU",
+   "lat": 15.0,
+   "lon": 59.0,
+   "prec": 500,
+   "zone_es": "Mar Arábigo",
+   "zone_en": "Arabian Sea",
+   "date": "2026-12-07",
+   "note_es": "El grupo anfibio incluye también los buques USS John P. Murtha y USS Anchorage.",
+   "note_en": "The amphibious group also includes USS John P. Murtha and USS Anchorage.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "lhd-4",
+   "name": "USS Boxer",
+   "hull": "LHD-4",
+   "cc": "us",
+   "type": "anfibio",
+   "fid": "s-wasp-class-amphibious-assault-ship",
+   "cls_es": "Clase Wasp (buque anfibio de asalto)",
+   "cls_en": "Wasp class (amphibious assault ship)",
+   "grp_es": "Grupo Anfibio Boxer con la 11.ª MEU de marines",
+   "grp_en": "Boxer Amphibious Ready Group with the 11th MEU",
+   "lat": 5.0,
+   "lon": 71.0,
+   "prec": 700,
+   "zone_es": "Océano Índico",
+   "zone_en": "Indian Ocean",
+   "date": "2026-12-07",
+   "note_es": "Lleva cazas F-35B del escuadrón VMFA-122.",
+   "note_en": "Carries F-35B jets of squadron VMFA-122.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "r91",
+   "name": "Charles de Gaulle",
+   "hull": "R91",
+   "cc": "fr",
+   "type": "portaaviones",
+   "fid": "s-french-aircraft-carrier-charles-de-gaulle",
+   "cls_es": "Portaaviones nuclear",
+   "cls_en": "Nuclear-powered carrier",
+   "grp_es": "Grupo aeronaval francés",
+   "grp_en": "French carrier group",
+   "lat": 42.9,
+   "lon": 6.2,
+   "prec": 150,
+   "zone_es": "Toulon (Mediterráneo occidental)",
+   "zone_en": "Toulon (western Mediterranean)",
+   "date": "2026-11-25",
+   "note_es": "Salió de Toulon el 23 de noviembre para las pruebas tras su parada técnica. La próxima misión está prevista para el primer trimestre de 2027.",
+   "note_en": "Left Toulon on 23 November for post-maintenance trials. Its next mission is planned for the first quarter of 2027.",
+   "src": [
+    {
+     "n": "Mer et Marine, 25 nov 2026",
+     "u": "https://www.meretmarine.com/fr/defense/le-porte-avions-charles-de-gaulle-reprend-la-mer-en-vue-d-une-derniere-sequence-operationnelle-avant"
+    }
+   ]
+  },
+  {
+   "id": "cv-16",
+   "name": "Liaoning",
+   "hull": "16",
+   "cc": "cn",
+   "type": "portaaviones",
+   "fid": "s-chinese-aircraft-carrier-liaoning",
+   "cls_es": "Tipo 001",
+   "cls_en": "Type 001",
+   "grp_es": "Grupo de portaaviones de la Armada china",
+   "grp_en": "PLA Navy carrier task group",
+   "lat": 24.0,
+   "lon": 133.0,
+   "prec": 900,
+   "zone_es": "Pacífico occidental (sin zona exacta)",
+   "zone_en": "Western Pacific (no exact area given)",
+   "date": "2026-12-05",
+   "note_es": "La Armada china dijo que lo envió a \"aguas relevantes\" del Pacífico occidental, sin dar la posición exacta.",
+   "note_en": "The Chinese navy said it sent the group to \"relevant waters\" of the Western Pacific without giving an exact position.",
+   "src": [
+    {
+     "n": "Infomarine, 5 dic 2026",
+     "u": "https://www.infomarine.net/en/global-shipping-news/19-world-maritime-news/77038-taiwan-calls-out-china-as-the-main-source-of-regional-unease.html"
+    }
+   ]
+  },
+  {
+   "id": "ddg-113",
+   "name": "USS John Finn",
+   "hull": "DDG-113",
+   "cc": "us",
+   "type": "destructor",
+   "fid": "s-arleigh-burke-class-destroyer",
+   "cls_es": "Clase Arleigh Burke",
+   "cls_en": "Arleigh Burke class",
+   "grp_es": "Escolta del grupo del George Washington",
+   "grp_en": "Escort of the George Washington group",
+   "lat": 33.16,
+   "lon": 129.72,
+   "prec": 30,
+   "zone_es": "Sasebo (Japón)",
+   "zone_en": "Sasebo (Japan)",
+   "date": "2026-12-08",
+   "note_es": "Hizo escala en Sasebo el martes 8 de diciembre, vista por observadores locales.",
+   "note_en": "Made a port call at Sasebo on Tuesday 8 December, seen by local ship spotters.",
+   "src": [
+    {
+     "n": "USNI News, 8 dic 2026",
+     "u": "https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment"
+    }
+   ]
+  },
+  {
+   "id": "ddg-83",
+   "name": "USS Howard",
+   "hull": "DDG-83",
+   "cc": "us",
+   "type": "destructor",
+   "fid": "s-arleigh-burke-class-destroyer",
+   "cls_es": "Clase Arleigh Burke",
+   "cls_en": "Arleigh Burke class",
+   "grp_es": "Escolta del grupo del George Washington",
+   "grp_en": "Escort of the George Washington group",
+   "lat": 26.5,
+   "lon": 130.8,
+   "prec": 150,
+   "zone_es": "Este de Okinawa (Japón)",
+   "zone_en": "East of Okinawa (Japan)",
+   "date": "2026-12-06",
+   "note_es": "Ejercicio con el George Washington, el USS John Finn y el destructor japonés Murasame el 5 y 6 de diciembre.",
+   "note_en": "Exercised with the George Washington, USS John Finn and Japanese destroyer Murasame on 5 and 6 December.",
+   "src": [
+    {
+     "n": "USNI News, 8 dic 2026",
+     "u": "https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment"
+    }
+   ]
+  },
+  {
+   "id": "dd-101",
+   "name": "JS Murasame",
+   "hull": "DD-101",
+   "cc": "jp",
+   "type": "destructor",
+   "fid": "s-murasame-class-destroyer-1994",
+   "cls_es": "Clase Murasame",
+   "cls_en": "Murasame class",
+   "grp_es": "Fuerza Marítima de Autodefensa de Japón",
+   "grp_en": "Japan Maritime Self-Defense Force",
+   "lat": 26.5,
+   "lon": 130.8,
+   "prec": 150,
+   "zone_es": "Este de Okinawa (Japón)",
+   "zone_en": "East of Okinawa (Japan)",
+   "date": "2026-12-06",
+   "note_es": "Maniobras tácticas con el portaaviones George Washington y dos destructores de EE. UU. el 5 y 6 de diciembre.",
+   "note_en": "Tactical manoeuvres with carrier George Washington and two US destroyers on 5 and 6 December.",
+   "src": [
+    {
+     "n": "USNI News, 8 dic 2026",
+     "u": "https://news.usni.org/2026/12/08/carrier-uss-george-washington-drills-near-japan-following-middle-east-deployment"
+    }
+   ]
+  },
+  {
+   "id": "f-81",
+   "name": "Santa María",
+   "hull": "F-81",
+   "cc": "es",
+   "type": "fragata",
+   "fid": "s-santa-maria-class-frigate",
+   "cls_es": "Clase Santa María",
+   "cls_en": "Santa María class",
+   "grp_es": "Operación Atalanta de la UE (seis meses de misión)",
+   "grp_en": "EU Operation Atalanta (six-month mission)",
+   "lat": 17.0,
+   "lon": 60.0,
+   "prec": 500,
+   "zone_es": "Mar Arábigo",
+   "zone_en": "Arabian Sea",
+   "date": "2026-12-01",
+   "note_es": "Lideró el primer abordaje de Atalanta a un petrolero sospechoso de la \"flota fantasma\" rusa, que navegaba sin bandera. La fuente no da la posición exacta.",
+   "note_en": "Led the first Atalanta boarding of a tanker suspected of belonging to Russia's \"shadow fleet\"; it was sailing without a flag. The source gives no exact position.",
+   "src": [
+    {
+     "n": "El País, 2 dic 2026",
+     "u": "https://elpais.com/espana/2026-12-02/una-fragata-espanola-aborda-un-buque-de-la-flota-fantasma-rusa-en-el-mar-arabigo.html"
+    },
+    {
+     "n": "Infodefensa, 2 dic 2026",
+     "u": "https://www.infodefensa.com/texto-diario/mostrar/6117755/fragata-santa-maria-lidera-primer-abordaje-operacion-atalanta-petrolero-sospechoso-flota-fantasma-rusa"
+    }
+   ]
+  },
+  {
+   "id": "s-81",
+   "name": "Isaac Peral",
+   "hull": "S-81",
+   "cc": "es",
+   "type": "submarino",
+   "fid": "s-s-80-plus-class-submarine",
+   "cls_es": "Clase S-80 Plus",
+   "cls_en": "S-80 Plus class",
+   "grp_es": "Armada Española",
+   "grp_en": "Spanish Navy",
+   "lat": 37.58,
+   "lon": -0.98,
+   "prec": 15,
+   "zone_es": "Arsenal de Cartagena",
+   "zone_en": "Cartagena Arsenal",
+   "date": "2026-12-09",
+   "note_es": "Volvió a Cartagena tras 55 días de despliegue: 5.098 millas y 990 horas sumergido. Hundió el antiguo patrullero Infanta Elena con un torpedo en el ejercicio Sinkex 26.",
+   "note_en": "Back in Cartagena after a 55-day deployment: 5,098 nautical miles and 990 hours submerged. Sank the former patrol vessel Infanta Elena with one torpedo in exercise Sinkex 26.",
+   "src": [
+    {
+     "n": "Infodefensa, 9 dic 2026",
+     "u": "https://www.infodefensa.com/texto-diario/mostrar/6124856/patrullar-otan-hundimiento-infanta-elena-canarias-submarino-isaac-peral-completa-exigente-despliegue-casi-meses"
+    }
+   ]
+  },
+  {
+   "id": "f805",
+   "name": "HNLMS Evertsen",
+   "hull": "F805",
+   "cc": "nl",
+   "type": "fragata",
+   "fid": "s-de-zeven-provincien-class-frigate",
+   "cls_es": "Clase De Zeven Provinciën",
+   "cls_en": "De Zeven Provinciën class",
+   "grp_es": "Operación Atalanta de la UE",
+   "grp_en": "EU Operation Atalanta",
+   "lat": 12.5,
+   "lon": 47.5,
+   "prec": 400,
+   "zone_es": "Golfo de Adén",
+   "zone_en": "Gulf of Aden",
+   "date": "2026-11-28",
+   "note_es": "Ayudó a un mercante amenazado por piratas (no los había). De mediados de diciembre a principios de enero apoyará la operación Aspides en el mar Rojo.",
+   "note_en": "Helped a merchant ship reported threatened by pirates (there were none). From mid-December to early January it will support Operation Aspides in the Red Sea.",
+   "src": [
+    {
+     "n": "Defensie.nl, 28 nov 2026",
+     "u": "https://www.defensie.nl/nieuws/20261128-zrms-evertsen-ondersteunt-schip-in-nood-in-golf-van-aden"
+    }
+   ]
+  },
+  {
+   "id": "ru-levchenko",
+   "name": "Admiral Levchenko",
+   "hull": "",
+   "cc": "ru",
+   "type": "destructor",
+   "fid": "s-udaloy-class-destroyer",
+   "cls_es": "Clase Udaloy (antisubmarino)",
+   "cls_en": "Udaloy class (anti-submarine)",
+   "grp_es": "Flota del Norte, con el petrolero militar Elnya",
+   "grp_en": "Northern Fleet, with the military tanker Elnya",
+   "lat": 35.95,
+   "lon": -5.6,
+   "prec": 40,
+   "zone_es": "Estrecho de Gibraltar",
+   "zone_en": "Strait of Gibraltar",
+   "date": "2026-12-03",
+   "note_es": "Cruzó hacia el Atlántico la tarde-noche del 3 de diciembre. Según el medio, Rusia se queda sin buques de guerra en el Mediterráneo. Dato difundido por un observador naval aficionado.",
+   "note_en": "Crossed into the Atlantic on the evening of 3 December. According to the outlet, Russia now has no warships in the Mediterranean. Reported by an amateur naval observer.",
+   "src": [
+    {
+     "n": "Europa Sur, 4 dic 2026",
+     "u": "https://www.europasur.es/campo-de-gibraltar/rusia-sin-buques-guerra-mediterraneo-admiral-levchenko-estrecho_0_2008664439.html"
+    }
+   ]
+  },
+  {
+   "id": "p281",
+   "name": "HMS Tyne",
+   "hull": "P281",
+   "cc": "gb",
+   "type": "patrullero",
+   "fid": "s-river-class-patrol-vessel",
+   "cls_es": "Clase River (patrullero)",
+   "cls_en": "River class (patrol vessel)",
+   "grp_es": "Royal Navy",
+   "grp_en": "Royal Navy",
+   "lat": 49.9,
+   "lon": -2.0,
+   "prec": 250,
+   "zone_es": "Canal de la Mancha (aprox.)",
+   "zone_en": "English Channel (approx.)",
+   "date": "2026-12-06",
+   "note_es": "Seguía a tres cargueros rusos que salieron del Mediterráneo tras volver atrás por el ataque con drones en Bengasi.",
+   "note_en": "Trailing three Russian cargo ships that left the Mediterranean after turning back following the Benghazi drone attack.",
+   "src": [
+    {
+     "n": "Naval Daily, 7 dic 2026 (cita a The Maritime Executive)",
+     "u": "https://navaldaily.com/russian-military-cargo-convoy-leaves-mediterranean-trailed-by-royal-navys-hms-tyne/"
+    }
+   ]
+  },
+  {
+   "id": "us-med",
+   "name": "USS Bulkeley, Oscar Austin y Paul Ignatius",
+   "hull": "DDG-84 / 79 / 117",
+   "cc": "us",
+   "type": "destructor",
+   "fid": "s-arleigh-burke-class-destroyer",
+   "cls_es": "Clase Arleigh Burke",
+   "cls_en": "Arleigh Burke class",
+   "grp_es": "Destructores con base en Rota (España), desplegados por separado",
+   "grp_en": "Rota-based destroyers (Spain), deployed independently",
+   "lat": 35.5,
+   "lon": 18.0,
+   "prec": 900,
+   "zone_es": "Mar Mediterráneo",
+   "zone_en": "Mediterranean Sea",
+   "date": "2026-12-07",
+   "note_es": "Los tres tienen base en Rota. Es el centro de la zona, no su posición.",
+   "note_en": "All three are based at Rota. The marker is the middle of the area, not their position.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "us-rojo",
+   "name": "USS Jason Dunham y USS Gonzalez",
+   "hull": "DDG-109 / 66",
+   "cc": "us",
+   "type": "destructor",
+   "fid": "s-arleigh-burke-class-destroyer",
+   "cls_es": "Clase Arleigh Burke",
+   "cls_en": "Arleigh Burke class",
+   "grp_es": "Dos destructores en el mar Rojo",
+   "grp_en": "Two destroyers in the Red Sea",
+   "lat": 20.0,
+   "lon": 38.5,
+   "prec": 400,
+   "zone_es": "Mar Rojo",
+   "zone_en": "Red Sea",
+   "date": "2026-12-07",
+   "note_es": "Dos destructores operando en el mar Rojo.",
+   "note_en": "Two destroyers operating in the Red Sea.",
+   "src": [
+    {
+     "n": "USNI News Fleet Tracker, 7 dic 2026",
+     "u": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026"
+    }
+   ]
+  },
+  {
+   "id": "ssn-753",
+   "name": "USS Albany",
+   "hull": "SSN-753",
+   "cc": "us",
+   "type": "submarino",
+   "fid": "s-los-angeles-class-submarine",
+   "cls_es": "Clase Los Angeles",
+   "cls_en": "Los Angeles class",
+   "grp_es": "Escuadrón de Desarrollo de Submarinos 5",
+   "grp_en": "Submarine Development Squadron 5",
+   "lat": 47.73,
+   "lon": -122.72,
+   "prec": 15,
+   "zone_es": "Base Naval Kitsap-Bangor (Washington)",
+   "zone_en": "Naval Base Kitsap-Bangor (Washington)",
+   "date": "2026-12-04",
+   "note_es": "Llegó a su nueva base tras cambiar de New London (Connecticut). En puerto, no en patrulla. Imagen y texto oficiales de la Marina de EE. UU.",
+   "note_en": "Arrived at its new homeport after moving from New London, Connecticut. In port, not on patrol. Official US Navy imagery and text.",
+   "src": [
+    {
+     "n": "DVIDS (US Navy), 7 dic 2026",
+     "u": "https://www.dvidshub.net/news/580884/uss-albany-completes-home-port-change-naval-base-kitsap-bangor"
+    }
+   ]
+  },
+  {
+   "id": "in-arabigo",
+   "name": "Armada de la India: unos 20 buques",
+   "hull": "",
+   "cc": "in",
+   "type": "grupo",
+   "fid": "",
+   "cls_es": "Varios buques de guerra",
+   "cls_en": "Several warships",
+   "grp_es": "Despliegue en el mar Arábigo occidental",
+   "grp_en": "Deployment in the western Arabian Sea",
+   "lat": 19.0,
+   "lon": 59.0,
+   "prec": 600,
+   "zone_es": "Mar Arábigo occidental",
+   "zone_en": "Western Arabian Sea",
+   "date": "2026-12-02",
+   "note_es": "El jefe del Estado Mayor naval dijo que India mantiene unos 20 buques desplegados para proteger el tráfico comercial. No dio la lista ni las posiciones.",
+   "note_en": "The Chief of the Naval Staff said India has about 20 ships deployed to protect trade. No list or positions were given.",
+   "src": [
+    {
+     "n": "Akashvani (All India Radio), 2 dic 2026",
+     "u": "https://newsonair.gov.in/indian-navy-deploys-20-ships-in-western-arabian-sea-to-ensure-safe-transit-of-trade-amid-ongoing-west-asia-crisis/"
+    }
+   ]
+  }
  ]
 }

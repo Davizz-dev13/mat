@@ -174,7 +174,7 @@ function shell(tab){
   return '<div class="rd" data-noi18n>'
   +'<div class="rd-top">'+S.ctx.crumbs([[en?'Home':'Inicio','#/'],[en?'Radar':'Radar']])
   +'<h1><span class="rd-scope" aria-hidden="true"></span>Radar</h1>'
-  +'<p class="sub">'+(en?'Military aircraft broadcasting their position right now, with the route each has flown, and carriers and strike groups at their last known position, with date and source.':'Aviones militares que están emitiendo su posición ahora mismo, con su recorrido, y portaaviones y grupos de combate en su última posición conocida, con fecha y fuente.')+'</p></div>'
+  +'<p class="sub">'+(en?'Military aircraft broadcasting their position right now, with the route each has flown, and warships at their last known position, with date and source.':'Aviones militares que están emitiendo su posición ahora mismo, con su recorrido, y buques de guerra en su última posición conocida, con fecha y fuente.')+'</p></div>'
   +'<nav class="rd-tabs"><a href="#/radar" class="'+(tab==='live'?'on':'')+'">'+(en?'● Live':'● En directo')+'</a><a href="#/radar/dias" class="'+(tab==='dias'?'on':'')+'">'+(en?'Recent days':'Últimos días')+'</a></nav>'
   +(tab==='live'?'<div class="rd-mode" role="group" aria-label="'+(en?'Show':'Mostrar')+'">'+[['aire',en?'Aircraft':'Aviones'],['barcos',en?'Ships':'Barcos'],['ambos',en?'Both':'Ambos']].map(function(m){ return '<button type="button" data-m="'+m[0]+'" class="'+(S.mode===m[0]?'on':'')+'" aria-pressed="'+(S.mode===m[0])+'">'+m[1]+'</button>'; }).join('')+'</div>':'')
   +'<div id="rd-main"></div></div>';
