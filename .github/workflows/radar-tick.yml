@@ -1,14 +1,16 @@
 name: Radar M.A.T
-# Graba posiciones del Radar militar (datos públicos adsb.lol, ODbL) llamando a /api/tick cada minuto.
+# Recoge cada minuto los aviones militares con posición (adsb.lol, ODbL 1.0; si falla, adsb.fi) y publica JSON estáticos
+# en la rama radar-data (la web los lee de raw.githubusercontent.com). Sin servidor propio y sin IA.
 # GitHub retrasa o se salta muchos cron en repos pequeños, así que cada ejecución se queda en marcha
-# ~5 h 40 min registrando cada 60 s; las ejecuciones nuevas esperan en cola (concurrency) y toman el relevo.
+# ~5 h 40 min recogiendo cada 60 s; las ejecuciones nuevas esperan en cola (concurrency) y toman el relevo.
 on:
   schedule:
     - cron: '*/5 * * * *'
     - cron: '3-58/15 * * * *'
     - cron: '41 */2 * * *'
   workflow_dispatch:
-permissions: {}
+permissions:
+  contents: write
 concurrency:
   group: radar-tick
   cancel-in-progress: false
@@ -17,13 +19,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - name: Registrar posiciones del Radar militar (datos públicos adsb.lol, ODbL)
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Preparar la rama radar-data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git clone -q --depth 1 --branch radar-data "$URL" ../data 2>/dev/null; then
+            echo "Rama radar-data existente."
+          else
+            mkdir ../data
+            git -C ../data init -q -b radar-data
+            echo "Rama radar-data nueva."
+          fi
+      - name: Recoger y publicar cada 60 s
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C ../data config user.name 'Davizz-dev13'
+          git -C ../data config user.email 'davidgallardomoreno7@gmail.com'
           fin=$(( $(date +%s) + 340*60 ))
           n=0
           while [ "$(date +%s)" -lt "$fin" ]; do
-            curl -s -m 20 https://mat-radar.sites.tab.bot/api/tick > /dev/null || true
+            ini=$(date +%s)
+            python3 scripts/radar_snapshot.py ../data || true
+            git -C ../data add -A
+            if git -C ../data rev-parse -q --verify HEAD > /dev/null; then
+              git -C ../data commit -q --amend -m "Radar $(date -u +%FT%TZ)" || true
+            else
+              git -C ../data commit -q -m "Radar $(date -u +%FT%TZ)" || true
+            fi
+            git -C ../data push -q -f "$URL" HEAD:radar-data || echo "push fallido, se reintenta en la siguiente pasada"
             n=$((n+1))
-            sleep 60
+            rest=$(( 60 - ( $(date +%s) - ini ) ))
+            [ "$rest" -gt 0 ] && sleep "$rest"
           done
-          echo "Ticks enviados: $n"
+          echo "Pasadas: $n"
