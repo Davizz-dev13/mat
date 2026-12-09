@@ -24,8 +24,11 @@ jobs:
       - name: Comprobar si ya hay edicion automatica hoy
         id: guard
         run: |
+          HOY=$(TZ=Europe/Madrid date +%F)
           if git log --since="$(date -u +%Y-%m-%d)T00:00:00Z" --format=%s | grep -q 'Noticias (sistema independiente)'; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Ya hay edicion automatica de hoy."
+          elif grep -q "\"fecha\":\"$HOY\"" noticias.json; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Ya hay edicion de hoy ($HOY) publicada (tanda revisada); no se pisa."
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
