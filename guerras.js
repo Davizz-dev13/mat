@@ -52,7 +52,13 @@ function css(){ if(document.getElementById('guerras-css')) return; var s=documen
  '.gutl li:before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:#c25b4c}.gutl b{display:block;color:#e6c27a;font-size:12.5px;letter-spacing:.02em}'+
  '.gutab{width:100%;border-collapse:collapse;font-size:13px}.gutab td,.gutab th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.gutab th{color:var(--mu);font-weight:600;font-size:12px}.gutab td.r{text-align:right;white-space:nowrap}'+
  '.gunews{border-top:1px solid var(--line)}.gunew{padding:10px 2px;border-bottom:1px solid var(--line)}.gunew .d{font-size:12px;color:var(--dim)}.gunew .t{font-size:15px;font-weight:600;line-height:1.35;margin:2px 0}'+
- '.gunew .s{font-size:12px;color:var(--mu)}.gunew .s a{color:var(--ac2);margin-right:8px}';
+ '.gunew .s{font-size:12px;color:var(--mu)}.gunew .s a{color:var(--ac2);margin-right:8px}'+
+ '.gwch{border:1px solid var(--line);border-radius:var(--r);background:var(--s1);padding:12px 14px;margin:12px 0}.gwch h2{margin:0 0 4px;font-size:17px}'+
+ '.gwch .lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin:6px 0 10px}.gwch .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}'+
+ '.gwr{display:grid;grid-template-columns:minmax(92px,32%) 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}.gwr:first-of-type{border-top:0}'+
+ '.gwr .nm{font-size:12.5px;line-height:1.25}.gwr .bs{display:grid;gap:3px}.gwb{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);min-width:0}'+
+ '.gwb span.bar{display:block;height:9px;border-radius:2px;min-width:2px;flex:0 0 auto}.gwb.a25 .bar{background:#6b7480}.gwb.a26 .bar{background:#c25b4c}.gwb.a26{color:var(--tx)}.gwb em{font-style:normal;white-space:nowrap}'+
+ '.gwr.na .bs{font-size:12px;color:var(--dim)}.gwch .nt{font-size:12px;color:var(--mu);line-height:1.45;margin:8px 0 0}';
  document.head.appendChild(s); }
 function flagImg(iso,title){ return '<img src="flags/'+e(iso)+'.png" alt="" title="'+e(title||'')+'" loading="lazy">'; }
 function killMap(){ if(MAP){ try{ MAP.remove(); }catch(x){} MAP=null; } }
@@ -76,6 +82,20 @@ function card(w){
   if(href) return '<a class="gwcard map" href="'+href+'">'+h+'<div class="gwsrc">'+(EN()?'Source: Wikipedia (see the war page)':'Fuente: Wikipedia (ver la página de la guerra)')+'</div></a>';
   return '<div class="gwcard">'+h+src+'</div>';
 }
+function pure(x){ return /^[\d.]+$/.test(x||''); }
+function chartHTML(){
+  var rows=D.wars.map(function(w){ var ok=pure(w.f.y25)&&pure(w.f.y26); return {w:w,ok:ok,a:ok?n1(w.f.y25):null,b:ok?n1(w.f.y26):null}; });
+  var okr=rows.filter(function(r){return r.ok;}).sort(function(x,y){return y.b-x.b;}), no=rows.filter(function(r){return !r.ok;});
+  var mx=0; okr.forEach(function(r){ mx=Math.max(mx,r.a,r.b); });
+  function bar(c,v){ return '<div class="gwb '+c+'"><span class="bar" style="width:'+(v/mx*100*0.62).toFixed(2)+'%"></span><em>'+nf(v)+'</em></div>'; }
+  var h='<div class="gwch"><h2>'+(EN()?'Deaths in combat: 2025 vs 2026':'Muertes en combate: 2025 frente a 2026')+'</h2>';
+  h+='<div class="lg"><span><i style="background:#6b7480"></i>2025</span><span><i style="background:#c25b4c"></i>'+(EN()?'2026 (to 7 Dec)':'2026 (hasta el 7 dic)')+'</span></div>';
+  okr.forEach(function(r){ h+='<div class="gwr"><div class="nm">'+e(T(r.w.n))+(r.w.id==='ecuador'?' <sup>1</sup>':'')+'</div><div class="bs">'+bar('a25',r.a)+bar('a26',r.b)+'</div></div>'; });
+  no.forEach(function(r){ h+='<div class="gwr na"><div class="nm">'+e(T(r.w.n))+'</div><div class="bs">—</div></div>'; });
+  h+='<p class="nt">'+(EN()?'Source: Wikipedia, list of ongoing armed conflicts (rev. 7 Dec 2026); 2026 up to 7 Dec. Figures as given by the source. Linear scale. “—”: the source gives a range or a lower bound for one of the two years (Sudan, DR Congo, Mexico, Iran), so no bar is drawn.':'Fuente: Wikipedia, lista de conflictos armados en curso (rev. 7 dic 2026); 2026 hasta 7 dic. Cifras tal cual las da la fuente. Escala lineal. «—»: la fuente da un rango o una cifra mínima en uno de los dos años (Sudán, Congo, México, Irán), por eso no se dibuja barra.')+'</p>';
+  h+='<p class="nt"><sup>1</sup> '+(EN()?'Ecuador: the figure counts combat deaths, not homicides. Reuters reported 9,216 murders in 2025 according to the interior ministry (<a href="https://www.reuters.com/world/americas/murders-ecuador-jump-30-2025-2026-01-20/" target="_blank" rel="noopener">Reuters, 20 Jan 2026</a>).':'Ecuador: la cifra son muertes en combate, no homicidios. Reuters informó de 9.216 asesinatos en 2025 según el Ministerio del Interior (<a href="https://www.reuters.com/world/americas/murders-ecuador-jump-30-2025-2026-01-20/" target="_blank" rel="noopener">Reuters, 20 ene 2026</a>).')+'</p></div>';
+  return h;
+}
 function listPage(app,X){
   var h=X.crumbs([[EN()?'Home':'Inicio','#/'],[EN()?'Wars today':'Guerras en la actualidad']])+'<div data-noi18n><h1>'+(EN()?'Wars today':'Guerras en la actualidad')+'</h1>';
   h+='<p class="gwintro">'+(EN()?'Armed conflicts that are active now, as classified by Wikipedia’s “List of ongoing armed conflicts” (revision of '+fd(D.acc)+') by combat deaths in the current or previous year. Figures as given by the source; “—” if there is none.':'Conflictos armados activos hoy, según la clasificación de la lista de Wikipedia «List of ongoing armed conflicts» (revisión del '+fd(D.acc)+') por muertes en combate en el año actual o el anterior. Cifras tal como las da la fuente; «—» si no hay dato.')+'</p>';
@@ -83,6 +103,7 @@ function listPage(app,X){
   var t26=0,t25=0; D.wars.forEach(function(w){ t26+=n1(w.f.y26)||0; t25+=n1(w.f.y25)||0; });
   h+='<div class="gwstats"><div class="gwstat"><b>'+D.wars.length+'</b><span>'+(EN()?'active conflicts in the list':'conflictos activos en la lista')+'</span></div><div class="gwstat"><b>'+maj.length+'</b><span>'+(EN()?'major wars (10,000+ deaths in the current or previous year)':'guerras mayores (más de 10.000 muertes en el año actual o el anterior)')+'</span></div><div class="gwstat"><b>≥ '+nf(t26)+'</b><span>'+(EN()?'combat deaths in 2026 so far (sum of the figures in the list)':'muertes en combate en 2026 hasta ahora (suma de las cifras de la lista)')+'</span></div><div class="gwstat"><b>≥ '+nf(t25)+'</b><span>'+(EN()?'combat deaths in 2025 (sum of the lower figures in the list)':'muertes en combate en 2025 (suma de las cifras mínimas de la lista)')+'</span></div></div>';
   h+='<p class="gwupd">'+(EN()?'Updated to the Wikipedia list revision of '+fd(D.acc)+' (previous update: '+fd(D.prev.acc)+'). Orange = increase in 2026 deaths since then. Yemen now counts as a major war.':'Actualizado a la revisión de la lista de Wikipedia del '+fd(D.acc)+' (anterior: '+fd(D.prev.acc)+'). En naranja, el aumento de muertes de 2026 desde entonces. Yemen pasa a contar como guerra mayor.')+'</p>';
+  h+=chartHTML();
   h+='<h2>'+(EN()?'Major wars · 10,000+ deaths a year ('+maj.length+')':'Guerras mayores · más de 10.000 muertes al año ('+maj.length+')')+'</h2>'+maj.map(card).join('');
   h+='<h2>'+(EN()?'Minor wars · 1,000–9,999 deaths a year ('+min.length+')':'Guerras menores · 1.000–9.999 muertes al año ('+min.length+')')+'</h2>'+min.map(card).join('');
   h+='<h2>'+(EN()?'Sources and notes':'Fuentes y notas')+'</h2><p class="gwnote">'+(EN()?'List, start years, affected countries and death figures: <a href="'+e(D.list_url)+'" target="_blank" rel="noopener">Wikipedia, “List of ongoing armed conflicts”</a> (fixed revision; its figures come mainly from ACLED and UCDP). Summaries written by M.A.T from each war’s Wikipedia article, in neutral terms. “Where” lists the countries the source marks as affected, not necessarily belligerents. The list also includes smaller conflicts (100–999 deaths a year) that are not shown here.':'Lista, años de inicio, países afectados y cifras de muertos: <a href="'+e(D.list_url)+'" target="_blank" rel="noopener">Wikipedia, «List of ongoing armed conflicts»</a> (revisión fija; sus cifras proceden sobre todo de ACLED y UCDP) · <a href="'+e(D.list_url_es)+'" target="_blank" rel="noopener">versión en español</a>. Resúmenes redactados por M.A.T a partir del artículo de Wikipedia de cada guerra, en términos neutrales. «Dónde» son los países que la fuente marca como afectados, no necesariamente beligerantes. La lista incluye también conflictos menores (100–999 muertes al año) que aquí no se muestran.')+'</p></div>';
