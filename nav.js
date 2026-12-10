@@ -39,7 +39,7 @@ function secItems(){
     [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){ var k=a.getAttribute('href'), te=a.querySelector('.t'); if(!te||k==='#/noticias') return; by[k]=te.textContent.trim(); var de=a.querySelector('.d'); if(de) DS[k]=de.textContent.trim(); }); }
   else ORDER.forEach(function(k){ by[k]=null; });
   by['#/debate']=EN()?'Debate & feedback':'Debate y feedback';
-  if(by['#/radar']==='Radar aéreo'||by['#/radar']==null) by['#/radar']='Radar';
+  if(by['#/radar']==='Radar aéreo'||by['#/radar']==null) by['#/radar']='Radar aéreo';
   var keys=ORDER.filter(function(k){ return k in by; }).concat(Object.keys(by).filter(function(k){ return ORDER.indexOf(k)<0; }));
   if(window.MAT_FUERZAS!==false){ keys.splice(Math.min(1,keys.length),0,'#/fuerzas'); by['#/fuerzas']=t('fz'); }
   return keys.map(function(k){ var tt=by[k]; if(EN()&&SEN[k]) tt=SEN[k]; if(!tt) tt=k.slice(2);

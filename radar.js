@@ -169,8 +169,8 @@ function fetchJSON(u,ms){ var c=('AbortController' in window)?new AbortControlle
 function shell(tab){
   var en=EN();
   return '<div class="rd" data-noi18n>'
-  +'<div class="rd-top">'+S.ctx.crumbs([[en?'Home':'Inicio','#/'],[en?'Radar':'Radar']])
-  +'<h1><span class="rd-scope" aria-hidden="true"></span>Radar</h1>'
+  +'<div class="rd-top">'+S.ctx.crumbs([[en?'Home':'Inicio','#/'],[en?'Air radar':'Radar aéreo']])
+  +'<h1><span class="rd-scope" aria-hidden="true"></span>'+(en?'Air radar':'Radar aéreo')+'</h1>'
   +'<p class="sub">'+(en?'Military aircraft broadcasting their position right now, with the route each has flown.':'Aviones militares que están emitiendo su posición ahora mismo, con su recorrido.')+'</p></div>'
   +'<nav class="rd-tabs"><a href="#/radar" class="'+(tab==='live'?'on':'')+'">'+(en?'● Live':'● En directo')+'</a><a href="#/radar/dias" class="'+(tab==='dias'?'on':'')+'">'+(en?'Recent days':'Últimos días')+'</a></nav>'
   +'<div id="rd-main"></div></div>';
@@ -625,7 +625,7 @@ window.MAT_RADAR=function(app,ctx){ addCss(); stop(); AV.open=false; AV.lsel=nul
     try{ history.replaceState(history.state,'',hash.slice(0,query)+(params.length?'?'+params.join('&'):'')); }catch(e){}
   }
   if(S.map){ try{ S.map.remove(); }catch(e){} } S.map=null; S.mk={}; S.base=null; S.fitted=false; S.sel=null; S.trk=null; S.heat=null; S.hheat=null; TRL=null; S.data=S.data||null;
-  if(ctx&&ctx.set) ctx.set(shell(tab),'Radar'); else app.innerHTML=shell(tab); S.root=app.querySelector('.rd');
+  if(ctx&&ctx.set) ctx.set(shell(tab),T('Radar aéreo','Air radar')); else app.innerHTML=shell(tab); S.root=app.querySelector('.rd');
   if(tab==='dias') dias(); else live();
 };
 window.MAT_RADAR_DBG={S:S,info:info,iso:iso,select:function(h){ select(h,false); }};
