@@ -67,6 +67,10 @@ window.addEventListener('hashchange',function(){ if(location.hash.indexOf('#/gue
 // ---------- #/guerras ----------
 function n1(x){ var m=/\d[\d.]*/.exec(x||''); return m?parseInt(m[0].replace(/\./g,''),10):null; }
 function dlt(w){ var p=D.prev&&D.prev.y26&&D.prev.y26[w.id], a=n1(p), b=n1(w.f.y26); if(a==null||b==null||b<=a) return ''; return ' <span class="gwdl">(+'+nf(b-a)+' '+(EN()?'since ':'desde el ')+fd(D.prev.acc).replace(/ \d{4}$/,'')+')</span>'; }
+function timelineHTML(w){
+  if(!w||!w.tl||!w.tl.length) return '';
+  return '<details class="gwtl"><summary>'+(EN()?'Timeline':'Cronología')+' ('+w.tl.length+')</summary><ul>'+w.tl.map(function(x){ return '<li><b>'+fd(x.d)+'</b> '+e(T(x.t))+' <span class="gwsrc"><a href="'+e(x.s[1])+'" target="_blank" rel="noopener">'+e(x.s[0])+'</a></span></li>'; }).join('')+'</ul></details>';
+}
 function card(w){
   var hm=w.map||(window.MAT_GW2_IDS&&window.MAT_GW2_IDS.indexOf(w.id)>=0); var href=hm?'#/guerras/'+w.id:null, tag=hm?'<span class="gwtag on">'+(EN()?'Interactive map ›':'Mapa interactivo ›')+'</span>':'<span class="gwtag">'+(EN()?'Map coming soon':'Mapa próximamente')+'</span>';
   var h='<div class="gwhd"><div class="gwn">'+e(T(w.n))+'</div>'+tag+'</div>';
@@ -77,7 +81,7 @@ function card(w){
   h+='<div class="gwst">● '+(EN()?'Active':'Activa')+' · '+(EN()?'combat deaths 2026: ':'muertes en combate 2026: ')+'<b>'+e(numx(w.f.y26))+'</b>'+dlt(w)+' · 2025: <b>'+e(numx(w.f.y25))+'</b> · '+(EN()?'cumulative: ':'acumuladas: ')+e(numx(w.f.cum))+'</div>';
   h+='<div class="gwres">'+e(T(w.res))+'</div>';
   if(!href&&w.upd) h+='<div class="gwres gw2upd"><b>'+(EN()?'Update, ':'Actualización, ')+fd(w.upd.d)+'.</b> '+e(T(w.upd.t))+' <span class="gwsrc">'+(EN()?'Sources: ':'Fuentes: ')+w.upd.s.map(function(x){ return '<a href="'+e(x[1])+'" target="_blank" rel="noopener">'+e(x[0])+' ('+fd(x[2])+')</a>'; }).join(' · ')+'</span></div>';
-  if(!href&&w.tl) h+='<details class="gwtl"><summary>'+(EN()?'Timeline':'Cronología')+' ('+w.tl.length+')</summary><ul>'+w.tl.map(function(x){ return '<li><b>'+fd(x.d)+'</b> '+e(T(x.t))+' <span class="gwsrc"><a href="'+e(x.s[1])+'" target="_blank" rel="noopener">'+e(x.s[0])+'</a></span></li>'; }).join('')+'</ul></details>';
+  if(!href) h+=timelineHTML(w);
   var src='<div class="gwsrc">'+(EN()?'Source: ':'Fuente: ')+'Wikipedia (<a href="'+e(w.src.en)+'" target="_blank" rel="noopener">EN</a>'+(w.src.es?' · <a href="'+e(w.src.es)+'" target="_blank" rel="noopener">ES</a>':'')+')</div>';
   if(href) return '<a class="gwcard map" href="'+href+'">'+h+'<div class="gwsrc">'+(EN()?'Source: Wikipedia (see the war page)':'Fuente: Wikipedia (ver la página de la guerra)')+'</div></a>';
   return '<div class="gwcard">'+h+src+'</div>';
@@ -227,7 +231,7 @@ function route(app,X){
   if(!D){ X.set(X.crumbs([[EN()?'Home':'Inicio','#/'],[EN()?'Wars today':'Guerras en la actualidad']])+'<p class="sub" style="padding:24px 0">'+(EN()?'Loading…':'Cargando…')+'</p>',EN()?'Wars today':'Guerras en la actualidad');
     var h0=location.hash; load().then(function(){ if(location.hash===h0) route(app,X); }).catch(function(){ X.set('<p class="sub" style="padding:24px 0">'+(EN()?'Could not load the data.':'No se pudieron cargar los datos.')+'</p>'); }); return; }
   if(p[1]==='ucrania') return uaPage(app,X);
-  if(g2&&window.MAT_GW2_PAGE){ killMap(); var w2=D.wars.filter(function(x){return x.id===p[1];})[0]; return window.MAT_GW2_PAGE(app,X,p[1],w2,{loadLeaflet:loadLeaflet,killMap:killMap}); }
+  if(g2&&window.MAT_GW2_PAGE){ killMap(); var w2=D.wars.filter(function(x){return x.id===p[1];})[0]; return window.MAT_GW2_PAGE(app,X,p[1],w2,{loadLeaflet:loadLeaflet,killMap:killMap,timelineHTML:timelineHTML}); }
   killMap(); return listPage(app,X);
 }
 window.MAT_GUERRAS=route;
