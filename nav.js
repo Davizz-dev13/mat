@@ -52,7 +52,7 @@ function secHTML(){
     var th='<span class="ri"'+(s.img?' style="background-image:url('+s.img+')"':'')+'></span>';
     h+='<a class="rc" href="'+s.h+'">'+th+'<span class="rt">'+esc(s.t)+'</span></a>'; });
   var fe=f?featHTML(f.h,f.img,t('feat'),f.t,EN()?t('radd'):(f.d||t('radd')),t('open')):'';
-  return '<div class="ddh"><span>'+t('s')+'</span><a href="#/secciones">'+t('alls')+'</a></div><div class="mm">'+fe+'<div class="mmg">'+h+'</div></div><div class="ddf"><a href="#/noticias">'+ICO_NEWS+'<span>'+t('news')+'</span></a><a href="#/comparar">'+ICO_CMP+'<span>'+t('cmp')+'</span></a></div>';
+  return '<div class="ddh"><span>'+t('s')+'</span><a href="#/secciones">'+t('alls')+'</a></div><div class="mm">'+fe+'<div class="mmg">'+h+'</div></div><div class="ddf"><a href="#/noticias">'+ICO_NEWS+'<span>'+t('news')+'</span></a></div>';
 }
 /* Fila deslizable: arrastrar con el ratón (PC), flechas ‹ ›, y en el móvil el dedo (scroll-snap). */
 function railState(r){ var w=r.parentNode; if(!w||!w.classList||!w.classList.contains('railw')) return; var mx=r.scrollWidth-r.clientWidth-2; w.classList.toggle('at0',r.scrollLeft<=2); w.classList.toggle('atE',r.scrollLeft>=mx); }

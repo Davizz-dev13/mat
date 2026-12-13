@@ -20,9 +20,9 @@ function decorate(){
   var en=EN();
   if(!app.querySelector('#xhome')){
     var x=document.createElement('section'); x.id='xhome'; x.setAttribute('data-noi18n',''); x.setAttribute('aria-label',en?'Military encyclopedia':'Enciclopedia militar');
-    x.innerHTML='<div class="xk"><span><b>M.A.T</b> · '+(en?'Military encyclopedia':'Enciclopedia militar')+'</span><span>'+(en?'Weapons · Inventories · Geopolitics':'Armamento · Inventario · Geopolítica')+'</span></div>'+
-      '<h1><span><i>'+(en?'Every army<em>.</em>':'Todos los ejércitos<em>.</em>')+'</i></span><span><i>'+(en?'Every system<em>.</em>':'Todos los sistemas<em>.</em>')+'</i></span></h1>'+
-      '<div class="xb"><p class="xl">'+(en?'Aircraft, ships, armour and weapons of every country, with sources, maps and games.':'Aviones, buques, blindados y armamento de todos los países, con fuentes, mapas y juegos.')+'</p><a class="xs" href="#xcat">'+(en?'Scroll':'Desliza')+'</a></div>';
+    x.innerHTML='<div class="xk"><span><b>M.A.T</b> · '+(en?'Military encyclopedia':'Enciclopedia militar')+'</span><span>'+(en?'History · Units · Geopolitics':'Historia · Unidades · Geopolítica')+'</span></div>'+
+      '<h1><span><i>'+(en?'Military history<em>.</em>':'Historia militar<em>.</em>')+'</i></span><span><i>'+(en?'In context<em>.</em>':'En contexto<em>.</em>')+'</i></span></h1>'+
+      '<div class="xb"><p class="xl">'+(en?'Spanish units, uniforms and decorations, with maps, history and games.':'Unidades españolas, uniformes y condecoraciones, con mapas, historia y juegos.')+'</p><a class="xs" href="#xcat">'+(en?'Scroll':'Desliza')+'</a></div>';
     app.insertBefore(x,app.firstChild);
     x.querySelector('.xs').addEventListener('click',function(e){ e.preventDefault(); var t=document.querySelector('.frase')||document.querySelector('.cats'); if(t) t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.classList.add('in'); }); });

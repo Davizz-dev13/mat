@@ -16,7 +16,7 @@ window.MAT_FABRICANTES=function(app,X){
   var h;
   function tname(c,t){ var T=X.TIPOS||[], j; for(j=0;j<T.length;j++){ if(T[j].c===c&&T[j].id===t) return (EN&&window.MAT_T)?window.MAT_T(T[j].n):T[j].n; } return CATN[c][EN?1:0]; }
   if(!F){
-    h=X.crumbs([[L('Inicio','Home'),'#/'],[L('Fabricantes','Manufacturers')]])+'<div data-noi18n><h1>'+L('Fabricantes','Manufacturers')+'</h1><p class="sub">'+L('Qué ha fabricado cada empresa, en orden cronológico y por tipo, con enlace a cada ficha de M.A.T.','What each company has built, in chronological order and by type, linked to each M.A.T profile.')+'</p><div class="list">'+
+    h=X.crumbs([[L('Inicio','Home'),'#/'],[L('Fabricantes','Manufacturers')]])+'<div data-noi18n><h1>'+L('Fabricantes','Manufacturers')+'</h1><p class="sub">'+L('Referencias sobre lo que ha fabricado cada empresa, en orden cronológico y por tipo.','References on what each company has built, in chronological order and by type.')+'</p><div class="list">'+
     DATA.fab.map(function(f){ var n=f.i.filter(function(x){return BY[x[0]];}).length; return '<a class="row" href="#/fabricantes/'+f.k+'"><div class="m"><div class="nm">'+esc(f.n)+'</div><div class="ds">'+n+' '+(n===1?L('ficha','profile'):L('fichas','profiles'))+'</div></div><div class="ch">›</div></a>'; }).join('')+'</div></div>';
     return X.set(h);
   }
@@ -28,16 +28,16 @@ window.MAT_FABRICANTES=function(app,X){
   if(im) h+='<figure class="fabhd"><img src="'+esc(im.src)+'" alt="'+esc(F.n)+'" decoding="async"><figcaption>'+esc(im.art||'')+' · '+esc(im.lic)+' · <a href="'+esc(im.page)+'" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>';
   h+='<h1>'+esc(F.n)+'</h1>';
   var de=EN?F.den:F.de; if(de) h+='<p class="sub">'+esc(de)+'</p>';
-  h+='<p class="sub">'+L('Cronología de lo que ha fabricado, por secciones. Cada fila abre su ficha. Fuente de los datos: campo fabricante de cada ficha (y, aparte, sus menciones en otros campos);','Chronology of what it has built, by section. Each row opens its profile. Data source: the manufacturer field of each profile (and, separately, its mentions in other fields);')+' <a href="https://en.wikipedia.org/wiki/'+F.w+'" target="_blank" rel="noopener">Wikipedia: '+esc(F.n)+'</a>.</p>';
+  h+='<p class="sub">'+L('Cronología de lo que ha fabricado, por secciones. Fuente de los datos: campo fabricante de cada ficha (y, aparte, sus menciones en otros campos);','Chronology of what it has built, by section. Data source: the manufacturer field of each profile (and, separately, its mentions in other fields);')+' <a href="https://en.wikipedia.org/wiki/'+F.w+'" target="_blank" rel="noopener">Wikipedia: '+esc(F.n)+'</a>.</p>';
   h+='<div class="chips" role="group">'+keys.map(function(k,n){ var p=k.split('|'); return '<a class="chip" href="#fab-'+n+'" onclick="var e=document.getElementById(\'fab-'+n+'\');if(e){e.scrollIntoView({behavior:\'smooth\'});}return false;">'+esc(tname(p[0],p[1]))+' · '+by[k].length+'</a>'; }).join('')+'</div>';
   keys.forEach(function(k,n){ var p=k.split('|');
-    h+='<h2 id="fab-'+n+'">'+esc(tname(p[0],p[1]))+'</h2><div class="list">'+by[k].map(function(x){ var a=BY[x[0]]; return '<a class="row" href="#/a/'+a.id+'"><div class="th">'+X.thumb(a)+'</div><div class="m"><div class="nm">'+esc(a.n)+'</div><div class="ds">'+(x[3]?x[3]:'—')+' · '+esc(CATN[x[1]][EN?1:0])+'</div></div><div class="ch">›</div></a>'; }).join('')+'</div>';
+    h+='<h2 id="fab-'+n+'">'+esc(tname(p[0],p[1]))+'</h2><div class="list">'+by[k].map(function(x){ var a=BY[x[0]]; return '<div class="row"><div class="m"><div class="nm">'+esc(a.n)+'</div><div class="ds">'+(x[3]?x[3]:'—')+' · '+esc(CATN[x[1]][EN?1:0])+'</div></div></div>'; }).join('')+'</div>';
   });
   var P2=(F.p2||[]).filter(function(x){ return BY[x[0]]; });
   if(P2.length){
     h+='<h2 id="fab-p2">'+L('Sistemas y participación','Systems and involvement')+' · '+P2.length+'</h2>';
     h+='<p class="sub">'+L('Fichas donde la propia ficha menciona a la empresa fuera del campo fabricante (sensores, guerra electrónica, armamento, consorcios, modernizaciones). No implica que fabricara el vehículo, buque o avión completo. Debajo de cada fila, el texto citado de la ficha.','Profiles where the profile itself names the company outside the manufacturer field (sensors, electronic warfare, weapons, consortia, upgrades). It does not mean the company built the whole vehicle, ship or aircraft. Under each row, the text quoted from the profile.')+'</p>';
-    h+='<div class="list">'+P2.map(function(x){ var a=BY[x[0]]; return '<a class="row" href="#/a/'+a.id+'"><div class="th">'+X.thumb(a)+'</div><div class="m"><div class="nm">'+esc(a.n)+'</div><div class="ds">'+(x[3]?x[3]:'—')+' · '+esc(CATN[x[1]][EN?1:0])+'</div><div class="ds" style="font-style:italic;opacity:.85;white-space:normal">«'+esc(EN?x[5]:x[4])+'»</div></div><div class="ch">›</div></a>'; }).join('')+'</div>';
+    h+='<div class="list">'+P2.map(function(x){ var a=BY[x[0]]; return '<div class="row"><div class="m"><div class="nm">'+esc(a.n)+'</div><div class="ds">'+(x[3]?x[3]:'—')+' · '+esc(CATN[x[1]][EN?1:0])+'</div><div class="ds" style="font-style:italic;opacity:.85;white-space:normal">«'+esc(EN?x[5]:x[4])+'»</div></div></div>'; }).join('')+'</div>';
   }
   h+='</div>';
   X.set(h);
