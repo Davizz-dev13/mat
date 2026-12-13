@@ -547,6 +547,26 @@
     "agmEpocas9": [
       "Historia de la Academia · p. 9 (PDF)",
       "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/EjercitoTierra/Publicaciones/EJERCITO_libro_AGM_interior.pdf#page=11"
+    ],
+    "numFundacion": [
+      "Fundación Museo Naval · La fragata Numancia",
+      "https://fundacionmuseonaval.com/SEC/podernaval-fragatanumancia.html"
+    ],
+    "numMuseo": [
+      "Museo de Pontevedra · Colección Numancia",
+      "https://museo.depo.gal/en/coleccion/explora-a-coleccion/-/patrimonio/9908"
+    ],
+    "nauArquivo": [
+      "Arquivo de Galicia · La corbeta Nautilus",
+      "https://arquivosdegalicia.xunta.gal/es/arquivo-galicia/publicaciones/la-corbeta-nautilus"
+    ],
+    "nauLibro": [
+      "Consultar el registro de la Universidad de Alcalá",
+      "https://ebuah.uah.es/xmlui/handle/10017/9307?show=full"
+    ],
+    "nauHabana": [
+      "Revista de Marina · La visita de 1908",
+      "https://revistamarina.cl/es/articulo/la-corbeta-nautilus-y-su-viaje-cuba-en-1908-reencuentro-entre-dos-paises/es"
     ]
   },
   "units": [
@@ -3653,6 +3673,88 @@
       ],
       "exhibit": {},
       "identity": "ident-escuela-naval.png"
+    },
+    {
+      "id": "fragata-numancia-historica",
+      "branch": "armada",
+      "name": "Fragata Numancia (1863)",
+      "index": "32",
+      "date": "1863 · Botadura",
+      "type": "Buque histórico",
+      "intro": "La primera nave blindada que dio la vuelta al mundo, entre 1865 y 1867.",
+      "image": "hist-numancia-1868.jpg",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1863",
+          "Botadura en Tolón",
+          "La fragata que llevó el nombre de Numancia fue botada en Tolón en 1863.",
+          [
+            "numFundacion"
+          ]
+        ],
+        [
+          "1865–1867",
+          "Vuelta al mundo",
+          "Salió de Cádiz en 1865 y regresó en septiembre de 1867. Fue la primera nave blindada en completar una circunnavegación.",
+          [
+            "numFundacion",
+            "numMuseo"
+          ]
+        ],
+        [
+          "1916",
+          "Último viaje",
+          "Tras su venta para desguace, encalló frente a la costa portuguesa en diciembre de 1916.",
+          [
+            "numFundacion"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "corbeta-nautilus-historica",
+      "branch": "armada",
+      "name": "Corbeta Nautilus",
+      "index": "33",
+      "date": "1892–1894 · Vuelta al mundo",
+      "type": "Buque escuela histórico",
+      "intro": "El antiguo Carrick Castle se convirtió en buque escuela y dio la vuelta al mundo al mando de Fernando Villaamil.",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "Década de 1880",
+          "Del Carrick Castle al buque escuela",
+          "La Armada española adquirió el clíper escocés Carrick Castle y lo adaptó para la enseñanza de la navegación a vela.",
+          [
+            "nauArquivo"
+          ]
+        ],
+        [
+          "1892–1894",
+          "La vuelta al mundo de Villaamil",
+          "La Nautilus salió de Ferrol para una circunnavegación ligada al cuarto centenario de la llegada de Colón a América. Referencia bibliográfica: Fernando Villaamil, Viaje de circunnavegación de la corbeta Nautilus (Madrid, 1895).",
+          [
+            "nauArquivo",
+            "nauLibro"
+          ]
+        ],
+        [
+          "1908",
+          "Visita a La Habana",
+          "La escala de la corbeta en La Habana fue una visita de cortesía que tuvo amplia cobertura en la prensa cubana.",
+          [
+            "nauHabana"
+          ]
+        ]
+      ],
+      "exhibit": {}
     }
   ],
   "media": {
@@ -4097,6 +4199,14 @@
       "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Naval_Military_Academy.SVG",
       "lic": "CC BY-SA 3.0",
       "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "hist-numancia-1868.jpg": {
+      "alt": "Grabado de la fragata Numancia en Cartagena",
+      "caption": "La Numancia en Cartagena, grabado publicado el 21 de junio de 1868. Reproducción reducida.",
+      "by": "El Siglo Ilustrado · Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:La_fragata_Numancia_en_el_Dique_flotante_del_Arsenal_de_Cartagena_1868.png",
+      "lic": "Dominio público",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   },
   "staff": [
