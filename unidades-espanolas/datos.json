@@ -1330,7 +1330,7 @@
       "date": "1537 · Tradición del Cuerpo",
       "type": "Infantería de Marina",
       "intro": "Una ficha del Tercio de Armada y de las tradiciones que comparte con el resto de la Infantería de Marina.",
-      "image": "infanteria.jpg",
+      "image": "foto-tercio-armada-2015.jpg",
       "facts": [
         [
           "Historia",
@@ -1371,6 +1371,7 @@
         ]
       ],
       "extras": [
+        "infanteria.jpg",
         "infanteria-emblema.png"
       ],
       "songs": [
@@ -1566,7 +1567,7 @@
       "date": "1943 · Creación",
       "type": "Centro docente militar",
       "intro": "La formación de oficiales vista a través de su primera enseña, sus uniformes y sus aviones de escuela.",
-      "image": "academia.jpg",
+      "image": "foto-aga-cadetes-2013.jpg",
       "facts": [
         [
           "Historia",
@@ -1878,6 +1879,7 @@
     },
     {
       "id": "intervencion",
+      "image": "foto-intervencion-revista-2013.jpg",
       "branch": "comunes",
       "name": "Cuerpo Militar de Intervención",
       "index": "07",
@@ -3598,9 +3600,11 @@
       "date": "1882 · Fundación en Toledo",
       "type": "Centro docente militar",
       "intro": "La historia de la Academia en tres épocas: del Alcázar de Toledo a su reapertura en Zaragoza.",
-      "image": "hist-academia-general-alcazar.jpg",
+      "image": "foto-agm-jura-2024.jpg",
       "facts": [],
-      "extras": [],
+      "extras": [
+        "hist-academia-general-alcazar.jpg"
+      ],
       "songs": [],
       "story": [
         [
@@ -3758,6 +3762,39 @@
     }
   ],
   "media": {
+    "foto-agm-jura-2024.jpg": {
+      "alt": "Cadete de la Academia General Militar besando la bandera en una ceremonia",
+      "by": "Ministerio de Defensa · Ejército de Tierra · Academia General Militar",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Zaragoza/agm/Noticias/2024/21-Jura-de-Bandera-2024.html",
+      "caption": "Jura de bandera de los cadetes de nuevo ingreso en la Academia General Militar, Zaragoza, 5 de octubre de 2024."
+    },
+    "foto-intervencion-revista-2013.jpg": {
+      "alt": "Mesa de autoridades y militares en una revista de comisario",
+      "by": "Ministerio de Defensa · Ejército de Tierra · Regimiento Inmemorial del Rey n.º 1",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Madrid/rinf1/Noticias/2013/02.html",
+      "caption": "Revista de comisario del 1 de marzo de 2013, copresidida por el general interventor del Ejército de Tierra. El Cuerpo Militar de Intervención desempeña esta función histórica. Reseña del 4 de marzo de 2013."
+    },
+    "foto-aga-cadetes-2013.jpg": {
+      "alt": "Alféreces cadetes de la Academia General del Aire posan ante el monumento a los caídos de La Legión",
+      "by": "Cl. Siles · Brigada de La Legión · Ejército de Tierra",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Almeria/brileg/Noticias/2013/39.html",
+      "caption": "Alféreces cadetes de cuarto curso de la Academia General del Aire durante una visita a La Legión, 16 de mayo de 2013. Reseña del 17 de mayo de 2013."
+    },
+    "foto-tercio-armada-2015.jpg": {
+      "alt": "El teniente coronel Manuel García Ortiz muestra una maqueta en una sala histórica a un oficial estadounidense",
+      "by": "1st Lt. Danielle Phillips (Danielle Dixon en el pie original) · U.S. Marine Corps",
+      "lic": "Reutilización histórica · condiciones de DVIDS",
+      "license": "https://www.dvidshub.net/about/copyright",
+      "source": "https://www.dvidshub.net/image/1798524/brotherhood-spanish-marines-share-birthday-tradition-with-american-allies",
+      "caption": "El teniente coronel Manuel García Ortiz, jefe de Estado Mayor de la Brigada de Infantería de Marina, acompaña al coronel estadounidense Thomas Savage en una sala histórica del Tercio de Armada, 27 de febrero de 2015. Imagen reducida.",
+      "notice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement."
+    },
     "foto-escuela-naval-marin.jpg": {
       "alt": "Guardiamarinas formados ante la tribuna de la Escuela Naval Militar de Marín",
       "by": "Carronada",
