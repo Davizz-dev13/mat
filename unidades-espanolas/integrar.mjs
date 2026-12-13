@@ -1,4 +1,4 @@
-import {view,scope,followJump,changeMap} from './vista.mjs?v=juridico-r2-20261213';
+import {view,scope,followJump,changeMap} from './vista.mjs?v=buques-acceso-20261213';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
 const css=new URL('./vista.css?v=16',here).href;
 const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=25':name==='visual.json'?'?v=11':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
@@ -6,6 +6,7 @@ let pending;
 export function route(app,{set}){
  const current=location.hash,slug=current.split('?')[0].split('/')[2]||'',params=new URLSearchParams(current.split('?')[1]||''),filter=params.get('rama')||'';
  const branch=Object.hasOwn(scope,filter)?filter:'';
+ if(!slug&&branch==='armada'&&params.get('vista')==='armamento'&&!params.get('ficha')&&['vehiculos','buques'].includes(params.get('tipo'))){location.replace('#/buques');return;}
  if(!document.querySelector('link[data-unidades]')){const node=document.createElement('link');node.rel='stylesheet';node.href=css;node.dataset.unidades='';document.head.append(node);}
  pending||=Promise.all([read('datos.json'),read('mapa.json'),read('hitos.json').catch(()=>[]),read('visual.json')]).catch(e=>{pending=null;throw e;});
  pending.then(([data,map,hitos,visual])=>{if(location.hash!==current)return;
