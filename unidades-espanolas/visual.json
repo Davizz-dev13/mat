@@ -564,6 +564,70 @@
       "license": "https://www.boe.es/informacion/aviso_legal/",
       "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
       "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+    },
+    "mat-ficha-g36.jpg": {
+      "caption": "HK G36 de referencia · convertido y reducido.",
+      "by": "DomoK; edición de Auge=mit",
+      "source": "https://commons.wikimedia.org/wiki/File:Gewehr_G36_noBG.png",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "alt": "HK G36"
+    },
+    "mat-ficha-vamtac.jpg": {
+      "caption": "Versión ambulancia ST5 · reducida.",
+      "by": "Outisnn",
+      "source": "https://commons.wikimedia.org/wiki/File:VAMTAC_ST5_ambulancia_Ej%C3%A9rcito_espa%C3%B1ol.jpg",
+      "lic": "Uso con atribución",
+      "license": "https://commons.wikimedia.org/wiki/File:VAMTAC_ST5_ambulancia_Ej%C3%A9rcito_espa%C3%B1ol.jpg#Licensing",
+      "alt": "URO VAMTAC ambulancia"
+    },
+    "mat-ficha-typhoon.jpg": {
+      "caption": "Eurofighter del Ejército del Aire · reducida.",
+      "by": "Tomás Del Coro",
+      "source": "https://commons.wikimedia.org/wiki/File:Spanish_Air_Force_Eurofighter_Typhoon_11-20_C.16-54_(32456974743).jpg",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "alt": "Eurofighter Typhoon"
+    },
+    "mat-ficha-hornet.jpg": {
+      "caption": "EF-18B español en una exhibición aérea · reducida.",
+      "by": "Gian Marco Anzellotti",
+      "source": "https://commons.wikimedia.org/wiki/File:Spain_-_Air_Force_McDonnell_Douglas_EF-18B_Hornet_CE.15-08_-_12-71_(cn_461-B082)_and_Midnight_Hawks_formation_(21902842350).jpg",
+      "lic": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "alt": "McDonnell Douglas F/A-18 Hornet"
+    },
+    "mat-ficha-a400m.jpg": {
+      "caption": "A400M de la Fuerza Aérea Española · reducida.",
+      "by": "Gerard van der Schaaf",
+      "source": "https://commons.wikimedia.org/wiki/File:Fuerza_A%C3%A9rea_Espa%C3%B1ola_(Spanish_Air_Force)_Airbus_A400M-180_(T.23-01).jpg",
+      "lic": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "alt": "Airbus A400M Atlas"
+    },
+    "mat-ficha-c295.jpg": {
+      "caption": "Foto de referencia del modelo · ejemplar polaco, reducida.",
+      "by": "Gerard van der Schaaf",
+      "source": "https://commons.wikimedia.org/wiki/File:Polish_Air_Force_C-295_(cropped).jpg",
+      "lic": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "alt": "Airbus C295 (CASA C-295)"
+    },
+    "mat-ficha-falcon.jpg": {
+      "caption": "Falcon 900B del Ejército del Aire · reducida.",
+      "by": "Luc Verkuringen",
+      "source": "https://commons.wikimedia.org/wiki/File:Spanish_Air_Force_Dassault_Falcon_900B.jpg",
+      "lic": "CC BY 3.0",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "alt": "Dassault Falcon 900"
+    },
+    "mat-ficha-pc21.jpg": {
+      "caption": "Royal Australian Air Force (A54-032) Pilatus PC-21 taking off for the RAAF Roulettes display at the 2023 Australian International Airshow.jpg · ejemplar australiano, reducida.",
+      "by": "Robert Myers",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Australian_Air_Force_(A54-032)_Pilatus_PC-21_taking_off_for_the_RAAF_Roulettes_display_at_the_2023_Australian_International_Airshow.jpg",
+      "lic": "CC BY-SA 3.0 AU",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/au/",
+      "alt": "Pilatus PC-21"
     }
   },
   "uniformPlates": [
@@ -1160,6 +1224,96 @@
       "page": 110,
       "printed": 17235,
       "note": ""
+    }
+  ],
+  "equipment": [
+    {
+      "id": "g-heckler-koch-g36",
+      "title": "HK G36",
+      "branch": "tierra",
+      "kind": "fusiles",
+      "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-1999-4950",
+      "media": "mat-ficha-g36.jpg"
+    },
+    {
+      "id": "l-uro-vamtac-ambulancia",
+      "title": "URO VAMTAC ambulancia",
+      "branch": "tierra",
+      "kind": "terrestres",
+      "source": "https://commons.wikimedia.org/wiki/File:VAMTAC_ST5_ambulancia_Ej%C3%A9rcito_espa%C3%B1ol.jpg",
+      "type": "Ambulancia táctica",
+      "media": "mat-ficha-vamtac.jpg"
+    },
+    {
+      "id": "s-spanish-training-ship-juan-sebastian-de-elcano",
+      "title": "Juan Sebastián de Elcano",
+      "branch": "armada",
+      "kind": "buques",
+      "source": "https://commons.wikimedia.org/wiki/File:El_buque_escuela_Juan_Sebasti%C3%A1n_de_Elcano_en_Bayona_%289270746325%29.jpg",
+      "type": "Buque escuela a vela",
+      "media": "elcano.jpg"
+    },
+    {
+      "id": "eurofighter-typhoon",
+      "title": "Eurofighter Typhoon",
+      "branch": "aire",
+      "kind": "cazas",
+      "source": "https://commons.wikimedia.org/wiki/File:Spanish_Air_Force_Eurofighter_Typhoon_11-20_C.16-54_(32456974743).jpg",
+      "type": "Caza de superioridad aérea con capacidades polivalentes",
+      "media": "mat-ficha-typhoon.jpg"
+    },
+    {
+      "id": "mcdonnell-douglas-f-a-18-hornet",
+      "title": "McDonnell Douglas F/A-18 Hornet",
+      "branch": "aire",
+      "kind": "cazas",
+      "source": "https://commons.wikimedia.org/wiki/File:Spain_-_Air_Force_McDonnell_Douglas_EF-18B_Hornet_CE.15-08_-_12-71_(cn_461-B082)_and_Midnight_Hawks_formation_(21902842350).jpg",
+      "type": "Caza polivalente",
+      "media": "mat-ficha-hornet.jpg"
+    },
+    {
+      "id": "airbus-a400m-atlas",
+      "title": "Airbus A400M Atlas",
+      "branch": "aire",
+      "kind": "transporte",
+      "source": "https://commons.wikimedia.org/wiki/File:Fuerza_A%C3%A9rea_Espa%C3%B1ola_(Spanish_Air_Force)_Airbus_A400M-180_(T.23-01).jpg",
+      "type": "Avión de transporte militar",
+      "media": "mat-ficha-a400m.jpg"
+    },
+    {
+      "id": "airbus-c-295",
+      "title": "Airbus C295 (CASA C-295)",
+      "branch": "aire",
+      "kind": "transporte",
+      "source": "https://commons.wikimedia.org/wiki/File:Polish_Air_Force_C-295_(cropped).jpg",
+      "type": "Avión de transporte militar",
+      "media": "mat-ficha-c295.jpg"
+    },
+    {
+      "id": "dassault-falcon-900",
+      "title": "Dassault Falcon 900",
+      "branch": "aire",
+      "kind": "transporte",
+      "source": "https://commons.wikimedia.org/wiki/File:Spanish_Air_Force_Dassault_Falcon_900B.jpg",
+      "type": "Reactor ejecutivo",
+      "media": "mat-ficha-falcon.jpg"
+    },
+    {
+      "id": "pilatus-pc-21",
+      "title": "Pilatus PC-21",
+      "branch": "aire",
+      "kind": "ensenanza",
+      "source": "https://commons.wikimedia.org/wiki/File:Royal_Australian_Air_Force_(A54-032)_Pilatus_PC-21_taking_off_for_the_RAAF_Roulettes_display_at_the_2023_Australian_International_Airshow.jpg",
+      "type": "Entrenador avanzado",
+      "media": "mat-ficha-pc21.jpg"
+    },
+    {
+      "id": "nhindustries-nh90",
+      "title": "NHIndustries NH90",
+      "branch": "aire",
+      "kind": "helicopteros",
+      "source": "https://commons.wikimedia.org/wiki/File:NH90_-_RIAT_2018_(45206723701).jpg",
+      "type": "Helicóptero militar utilitario medio"
     }
   ]
 }

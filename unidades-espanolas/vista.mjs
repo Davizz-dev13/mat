@@ -1,14 +1,14 @@
 export const scope={tierra:'Tierra',armada:'Armada',aire:'Aire y Espacio',comunes:'Cuerpos Comunes'};
 const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(label,url,cls='')=>`<a class="${cls}" href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)} <span aria-hidden="true">↗</span></a>`;
-export function view(data,{selected='',branch='',img,route,review=false,map,point='',topic='',shelf='',kind=''}={}){
+export function view(data,{selected='',branch='',img,route,review=false,map,point='',topic='',shelf='',kind='',item=''}={}){
  const fig=(id,cls='')=>{const a=data.media[id];return a?`<figure class="un-figure ${cls}"><img src="${h(img(id))}" alt="${h(a.alt)}" decoding="async"><figcaption>${h(a.caption)}<small>${link(a.by,a.source)} · ${link(a.lic,a.license)}</small></figcaption></figure>`:'';};
  const refs=(keys)=>keys.map(k=>data.sources[k]).filter(Boolean).map(([name,url])=>url?link(name,url,'un-ref'):`<span class="un-ref">${h(name)}</span>`).join('');
  const root=(id='',b='',extras={})=>route(id,b,extras);
  const u=data.units.find(x=>x.id===selected);
  const index=()=>root('',branch);
  const hitos=(!branch||branch==='tierra')&&data.hitos?.length?`<section aria-labelledby="un-hitos"><h2 id="un-hitos">Hitos históricos</h2><div class="un-timeline">${data.hitos.map(x=>`<article class="un-event"><div class="un-kicker">${h(x.fecha)}</div><h3>${h(x.t)}</h3><p>${h(x.text)}</p><a class="un-link" href="#/batallas/${h(x.id)}">Ver la batalla paso a paso <span aria-hidden="true">›</span></a></article>`).join('')}</div></section>`:'';
- const shelfPath=(v='',k='')=>root('',branch,{vista:v,tipo:k});
+ const shelfPath=(v='',k='',f='')=>root('',branch,{vista:v,tipo:k,ficha:f});
  const unitTopic=(id,b,t)=>root(id,b,{tema:t});
  const selectedVisual=(items,cat)=>items.filter(x=>x.category===cat).sort((a,b)=>(a.year??9999)-(b.year??9999));
  const thumb=(image)=>{const a=data.media[image];return `<img src="${h(img(image))}" alt="${h(a.alt)}" loading="lazy" decoding="async">`;};
@@ -17,11 +17,16 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const photoCard=(x,withUnit)=>{const unit=data.units.find(u=>u.id===x.unit);return `<article class="un-photo-card">${thumb(x.media)}<div><p class="un-kicker">${h(x.period)}</p><h3>${h(x.title)}</h3>${x.note?`<p class="un-photo-context">${h(x.note)}</p>`:''}${imageCaption(x.media)}${withUnit?`<a class="un-link" href="${h(unitTopic(unit.id,branch||unit.branch,x.category==='vestimenta'?'uniformes':x.kind==='vehiculos'?'vehiculos':'armamento'))}">${h(unit.name)} <span aria-hidden="true">›</span></a>`:''}<small>${credit(x.media)}</small></div></article>`;};
  const photoGrid=(rows,withUnit)=>`<div class="un-photo-grid">${rows.map(x=>photoCard(x,withUnit)).join('')}</div>`;
  const chronology=(rows,withUnit)=>{const label=x=>x.group||(x.year==null?'Sin fecha verificada':x.period.startsWith('Siglo')?x.period:String(Math.floor(x.year/10)*10).replace(/^/,'Años '));return [...new Set(rows.map(label))].map(k=>`<section class="un-visual-group"><h2>${h(k)}</h2>${photoGrid(rows.filter(x=>label(x)===k),withUnit)}</section>`).join('');};
- const kinds=[['','Todo'],['vehiculos','Vehículos'],['armas-de-fuego','Armas de fuego'],['pistolas','Pistolas']];
+ const kinds=[['','Todo'],['fusiles','Fusiles'],['terrestres','Vehículos terrestres'],['buques','Buques'],['cazas','Cazas'],['transporte','Aeronaves de transporte'],['ensenanza','Aeronaves de enseñanza'],['helicopteros','Helicópteros']];
+ const modelLabel=k=>kinds.find(([id])=>id===k)?.[1]||'';
+ const equipment=data.equipment.filter(x=>!branch||x.branch===branch);
+ const modelCard=x=>`<a class="un-card un-model-card" href="${h(shelfPath('armamento',kind,x.id))}">${x.media?thumb(x.media):`<div class="un-drawing"><span>${h(modelLabel(x.kind))}</span></div>`}<span class="un-card-body"><span class="un-kicker">${h(scope[x.branch])} · ${h(modelLabel(x.kind))}</span><strong>${h(x.title)}</strong>${x.type?`<span class="un-sub">${h(x.type)}</span>`:''}<span class="un-card-go">Ver ficha <span aria-hidden="true">›</span></span></span></a>`;
+ const model=x=>`<div class="un-back"><a href="${h(shelfPath('armamento',kind))}">← Volver a Armamento</a></div><div class="un-model-detail"><div>${x.media?fig(x.media,'un-model-image'):''}</div><header class="un-detail-head"><p class="un-kicker">${h(scope[x.branch])} · ${h(modelLabel(x.kind))}</p><h1>${h(x.title)}</h1>${x.type?`<p>${h(x.type)}</p>`:''}<div class="un-refs">${link('Referencia del modelo',x.source,'un-ref')}</div></header></div>`;
+
  const branchPhotos=data.visual.filter(x=>!branch||data.units.some(u=>u.id===x.unit&&u.branch===branch));
  const branchMedals=data.decorations.filter(x=>!branch||!x.branch||x.branch===branch);
  const plates=data.uniformPlates.filter(x=>!branch||x.branch===branch);
- const stock=[['','Unidades',0],['vestimenta','Vestimenta',plates.length],['armamento','Armamento histórico',branchPhotos.filter(x=>x.category==='armamento').length],['medallas','Medallas y condecoraciones',branchMedals.length]];
+ const stock=[['','Unidades',0],['vestimenta','Vestimenta',plates.length],['armamento','Armamento',equipment.length],['medallas','Medallas y condecoraciones',branchMedals.length]];
  const BOEPDF='https://www.boe.es/boe/dias/2025/02/07/pdfs/BOE-A-2025-2291.pdf';
  const BOEORD='https://www.boe.es/buscar/act.php?id=BOE-A-2025-2291';
  const plateCard=p=>`<article class="un-plate"><a class="un-plate-show" href="${h(img(p.media))}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar lámina: ${h(p.title)}"><img src="${h(img(p.media))}" alt="Lámina oficial: ${h(p.title)}${p.family?' ('+h(p.family)+')':''}" loading="lazy" decoding="async"></a><div class="un-plate-text"><h3>${h(p.title)}</h3><a class="un-plate-enlarge" href="${h(img(p.media))}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar lámina: ${h(p.title)}">Ampliar ↗</a>${p.scope?`<p class="un-photo-context">${h(p.scope)}</p>`:''}${p.note?`<p>${h(p.note)}</p>`:''}<p class="un-media-caption">Lámina oficial recortada · BOE, p. ${p.printed}.</p><small>${link('Basado en datos de la Agencia Estatal Boletín Oficial del Estado','https://www.boe.es')} · ${link('Página de la orden',BOEPDF+'#page='+p.page)}</small></div></article>`;
@@ -55,7 +60,7 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
   const docs=prior||past.length?`<details class="un-published-material un-dress-history"><summary>Documentación histórica${prior?` (${prior} referencias)`:''}</summary><p class="un-exhibit-note">Material histórico de la unidad. No forma parte de las láminas de uniformidad de 2025.</p>${past.length?chronology(past,false):''}${prior?reference('uniformes'):''}</details>`:'';
   return `<h2>Vestimenta oficial de la rama</h2><p>Esta lámina corresponde a ${h(scope[u.branch])}; no representa necesariamente un uniforme propio de ${h(u.name)}.</p><div class="un-plates un-plates-sample">${plateCard(p)}</div><p><a class="un-link" href="${h(root('',u.branch,{vista:'vestimenta'}))}">Ver todas las láminas de ${h(scope[u.branch])} ›</a></p>${docs}`;
  };
- const head=`<div class="un-bar">${review?'<span>M.A.T. / Vista de revisión</span>':'<a href="#/secciones">← Secciones</a>'}<span>${shelf==='vestimenta'?'Uniformidad oficial':'Archivo histórico'}</span></div>`;
+ const head=`<div class="un-bar">${review?'<span>M.A.T. / Vista de revisión</span>':'<a href="#/secciones">← Secciones</a>'}<span>${shelf==='vestimenta'?'Uniformidad oficial':shelf==='armamento'?'Catálogo de material':'Archivo histórico'}</span></div>`;
  if(selected==='mapa'&&map){
   const places=map.places, active=places.find(p=>p.n===point);
   const opts=data.units.filter(u=>places.some(p=>p.units.includes(u.id))).map(u=>`<option value="${h(u.id)}">${h(u.name)}</option>`).join('');
@@ -70,12 +75,19 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
   const history=prior.length?`<details class="un-published-material un-dress-history"><summary>Documentación histórica (${prior.length} imágenes)</summary><p class="un-exhibit-note">Material de archivo con sus créditos, separado de las láminas oficiales.</p>${chronology(prior,true)}</details>`:'';
   return `${head}<header class="un-detail-head"><p class="un-kicker">Uniformidad oficial · ${h(scope[branch]||'Todas las ramas')}</p><h1>Vestimenta</h1><p>Láminas de composición de la Orden DEF/114/2025. Escoge una rama para ver sus uniformes por modalidad.</p></header>${branches()}${shelfNav()}<p class="un-counter">${link('Orden DEF/114/2025 en el BOE',BOEORD)} · ${link('Condiciones de reutilización','https://www.boe.es/informacion/aviso_legal/')}</p><p class="un-counter">${plates.length} láminas</p>${contents}${history}`;
  }
- if(!u&&shelf){
-  const isMed=shelf==='medallas', rows=isMed?[]:selectedVisual(branchPhotos,shelf), options=kinds.filter(([k])=>!k||rows.some(x=>x.kind===k)), chosen=options.some(([k])=>k===kind)?kind:'', visible=chosen?rows.filter(x=>x.kind===chosen):rows;
-  const sub=shelf==='armamento'?`<nav class="un-filters" aria-label="Tipo de material">${options.map(([k,l])=>`<a ${chosen===k?'aria-current="true" ':''}href="${h(shelfPath(shelf,k))}">${h(l)}</a>`).join('')}</nav>`:'';
+ if(!u&&shelf==='armamento'){
+  const row=equipment.find(x=>x.id===item); if(row)return head+model(row);
+  const requested=({'vehiculos':'terrestres','armas-de-fuego':'fusiles'})[kind]||kind;
+  const options=kinds.filter(([k])=>!k||equipment.some(x=>x.kind===k));
+  const chosen=options.some(([k])=>k===requested)?requested:'';
+  const sub=`<nav class="un-filters" aria-label="Tipo de material">${options.map(([k,l])=>`<a ${chosen===k?'aria-current="true" ':''}href="${h(shelfPath(shelf,k))}">${h(l)}</a>`).join('')}</nav>`;
+  const displayed=equipment.filter(x=>!chosen||chosen===x.kind);
+  const sections=Object.keys(scope).map(b=>{const rows=displayed.filter(x=>x.branch===b);if(!rows.length)return '';return `<section class="un-visual-group" aria-label="${h(scope[b])}">${branch?'':`<h2>${h(scope[b])}</h2>`}${kinds.filter(([k])=>k&&rows.some(x=>x.kind===k)).map(([k,t])=>`<div class="un-model-group"><h3>${h(t)}</h3><div class="un-grid">${rows.filter(x=>x.kind===k).map(modelCard).join('')}</div></div>`).join('')}</section>`;}).join('');
+  return `${head}<header class="un-detail-head"><p class="un-kicker">${h(scope[branch]||'Todas las ramas')}</p><h1>Armamento</h1></header>${branches()}${shelfNav()}${sub}<p class="un-counter">${displayed.length} fichas</p>${sections||'<p class="un-note">Sin fichas en esta rama.</p>'}`;
+ }
+ if(!u&&shelf==='medallas'){
   const med=()=>[...new Set(branchMedals.map(x=>x.group))].map(g=>`<section class="un-visual-group"><h2>${h(g)}</h2><div class="un-photo-grid un-med-grid">${branchMedals.filter(x=>x.group===g).map(x=>`<article class="un-photo-card">${thumb(x.media)}<div><h3>${h(x.title)}</h3><p>${h(x.detail)}</p>${imageCaption(x.media)}<small>${credit(x.media)}</small></div></article>`).join('')}</div></section>`).join('');
-  const note=isMed?'Condecoraciones reales: 21 reproducciones de láminas del BOE y una imagen de referencia de Wikimedia Commons. No son las medallas de los juegos.':shelf==='vestimenta'?'Fotografías fechadas por época cuando se puede verificar. Una fecha de fotografía no implica un cambio de uniforme.':'Piezas de museo y fotografías de archivo. No es un inventario en servicio.';
-  return `${head}<header class="un-detail-head"><p class="un-kicker">Archivo histórico · ${h(scope[branch]||'Todas las ramas')}</p><h1>${h(stock.find(([k])=>k===shelf)?.[1])}</h1><p>${note}</p></header>${branches()}${shelfNav()}${sub}<p class="un-counter">${isMed?branchMedals.length:visible.length} fichas</p>${isMed?med():visible.length?chronology(visible,true):'<p class="un-note">No hay fotografías verificadas en esta rama para este catálogo.</p>'}`;
+  return `${head}<header class="un-detail-head"><p class="un-kicker">Archivo histórico · ${h(scope[branch]||'Todas las ramas')}</p><h1>Medallas y condecoraciones</h1><p>Condecoraciones reales: 21 reproducciones de láminas del BOE y una imagen de referencia de Wikimedia Commons. No son las medallas de los juegos.</p></header>${branches()}${shelfNav()}<p class="un-counter">${branchMedals.length} fichas</p>${med()}`;
  }
  if(!u){const listed=data.units.filter(x=>!branch||x.branch===branch);return `${head}<header class="un-hero"><div class="un-hero-text"><p class="un-kicker">Historia militar · España</p><h1>Unidades españolas</h1><p>Las historias detrás de las banderas, los uniformes y las canciones de cada formación.</p></div><div class="un-stamp" aria-hidden="true"><b>ES</b><span>Archivo de unidades</span><i></i></div></header>${branches()}${shelfNav()}<div class="un-map-banner"><div><strong>Mapa histórico</strong><span>Siete ciudades: orígenes, museos y antiguas sedes.</span></div><a href="${h(mapUrl())}">Explorar mapa <span aria-hidden="true">›</span></a></div><p class="un-counter" aria-live="polite">${listed.length} ${listed.length===1?'ficha':'fichas'}</p><div class="un-grid">${listed.map(card).join('')}</div>${hitos}${totals}<p class="un-note">Las fichas se centran en historia, patrimonio y funciones públicas. Las canciones enlazan a las letras o grabaciones disponibles en su fuente.</p>`;}
  const history=`<h2>Historia</h2><div class="un-timeline">${dates}</div><h2>Patrimonio y contexto</h2>${u.facts.map(([label,text,keys])=>`<article class="un-fact"><h3>${h(label)}</h3><p>${h(text)}</p><div class="un-refs">${refs(keys)}</div></article>`).join('')}${u.image?`<div class="un-gallery un-history-gallery">${fig(u.image,u.id==='bripac'?'un-flag':'un-lead')}${(u.extras||[]).map(id=>fig(id,'un-extra')).join('')}</div>`:''}`;
