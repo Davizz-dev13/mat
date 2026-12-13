@@ -1716,6 +1716,7 @@
     },
     {
       "id": "juridico",
+      "image": "juridico-alfereces-2017.jpg",
       "branch": "comunes",
       "name": "Cuerpo Jurídico Militar",
       "index": "06",
@@ -3758,6 +3759,14 @@
     }
   ],
   "media": {
+    "juridico-alfereces-2017.jpg": {
+      "alt": "Grupo de alféreces alumnos del Cuerpo Jurídico Militar y sus anfitriones en el Tribunal Militar Central",
+      "by": "Ministerio de Defensa · Jurisdicción Militar",
+      "lic": "CC BY-SA (aviso del portal; sin versión indicada)",
+      "license": "https://www.defensa.gob.es/jurisdiccionmilitar/comun/avisolegal.html",
+      "source": "https://www.defensa.gob.es/jurisdiccionmilitar/noticias/2017/listado/Visita_alfereces.html",
+      "caption": "Alféreces alumnos del Cuerpo Jurídico Militar en una jornada docente del Tribunal Militar Central, 20 de enero de 2017."
+    },
     "legion.jpg": {
       "alt": "Formación de La Legión durante un desfile",
       "by": "Oscar en el medio",
