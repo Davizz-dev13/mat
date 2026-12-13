@@ -291,6 +291,118 @@
     "legMed": [
       "Exposición de La Legión · Museo del Ejército",
       "https://ejercito.defensa.gob.es/museo/Galerias/documentos/EXPOSICIONES/Folleto_exposicion_legion.pdf"
+    ],
+    "gran": [
+      "Ejército de Tierra · Historial del Primer Tercio",
+      "https://ejercito.defensa.gob.es/de/unidades/Melilla/tercio_gran_capitan1/Historial/index.html"
+    ],
+    "alba": [
+      "Ejército de Tierra · Historial del Segundo Tercio",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/tercio2/Historial/index.html"
+    ],
+    "expolegal": [
+      "Museo del Ejército · Centenario de La Legión",
+      "https://ejercito.defensa.gob.es/Galerias/Imagenes/EjercitoTierra/eventos/centenario_legion/NOTICIAS/ExpoVirtual_CentenarioLegion_09003a9980b649e5.pdf"
+    ],
+    "almeria": [
+      "Patrimonio Cultural de Defensa · Fondos de la colección de La Legión",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-legion-almeria/colecciones"
+    ],
+    "navMinerva": [
+      "Museo Naval de San Fernando · Mascarón de proa",
+      "https://armada.defensa.gob.es/archivo/museosanfernando/piezasdestacadas/Mascaron.pdf"
+    ],
+    "peralMuseo": [
+      "Museo Naval de Cartagena · Piezas destacadas",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/museo-naval-cartagena/piezas-destacadas"
+    ],
+    "peralSala": [
+      "Museo Naval de Cartagena · Sala Isaac Peral",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/museo-naval-cartagena/portada"
+    ],
+    "totals": [
+      "Ministerio de Defensa · Estadística de personal militar de carrera, edición 2025, tabla 1.1.1.1",
+      "https://publicaciones.defensa.gob.es/media/downloadable/files/links/e/s/estadistica-personal-militar-carrera-fas-2025.pdf"
+    ],
+    "cuarto": [
+      "Ejército de Tierra · Historial del IV Tercio",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/EjercitoTierra/desfiles_actos/dia_fiesta_nacional_2016/2016_historial_tercio_legion.pdf"
+    ],
+    "legBoegala": [
+      "BOE · Orden DEF/114/2025, norma 9.3",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-2291"
+    ],
+    "legUniformHistory": [
+      "El Faro de Ceuta · Historia documentada de la uniformidad",
+      "https://elfarodeceuta.es/uniformidad-legion/"
+    ],
+    "legUniformMuseum": [
+      "Instituto de Historia y Cultura Militar · Guía del Museo Histórico Militar de Sevilla",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/2015/20150706-guia-museo-cap-03.pdf"
+    ],
+    "legEnlisted": [
+      "Ejército de Tierra · Los primeros alistados (reseña de 2013)",
+      "https://ejercito.defensa.gob.es/unidades/Melilla/comgemel/Noticias/2013/065.html"
+    ],
+    "legParade": [
+      "Ejército de Tierra · Dossier del desfile de 2016",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/EjercitoTierra/desfiles_actos/dia_fiesta_nacional_2016/2016_historial_tercio_legion.pdf"
+    ],
+    "briExpo2014": [
+      "Evolución del equipo paracaidista (2014) · Dream Alcalá",
+      "https://www.dream-alcala.com/exposicion-evolucion-del-equipo-paracaidista/"
+    ],
+    "briAlcala": [
+      "Sala Museográfica de la BRIPAC · Turismo de Alcalá",
+      "https://www.turismoalcala.es/turismo/sala-museo-bripac/"
+    ],
+    "regOrigenMuseo": [
+      "Origen de la colección de Regulares · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-regulares/historia"
+    ],
+    "navSanFernando": [
+      "Colecciones · Museo Naval de San Fernando",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/museo-naval-san-fernando/colecciones"
+    ],
+    "agaArchivo": [
+      "Archivo fotográfico de la AGA · Ayuntamiento de San Javier",
+      "https://www.sanjavier.es/es/noticia-5631-la-historia-de-santiago-de-la-ribera-a-traves-de-los-archivos-fotograficos-de-la-aga"
+    ],
+    "jurArchivo": [
+      "Fondo del Consejo Supremo · Archivo General de la Administración",
+      "https://www.cultura.gob.es/cultura/areas/archivos/mc/archivos/aga/consultas-e-investigacion/consultas-frecuentes/consejo-supremo-justicia-militar.html"
+    ],
+    "jurDigital": [
+      "Expedientes de justicia militar · Biblioteca Virtual de Defensa",
+      "https://bibliotecavirtual.defensa.gob.es/BVMDefensa/exp_justicia_militar/es/micrositios/inicio.do"
+    ],
+    "intLibro": [
+      "La Hacienda Militar · Ministerio de Defensa",
+      "https://publicaciones.defensa.gob.es/hacienda-militar-500-a-os-de-intervencion-en-las-fuerzas-armadas-la.html"
+    ],
+    "sanMuseo": [
+      "Fondos históricos de Sanidad Militar · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-museo-sanidad/colecciones"
+    ],
+    "sanBotica": [
+      "Colección de Farmacia Militar · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-museo-farmacia/colecciones"
+    ],
+    "musBaviera": [
+      "Partitura de Baviera · Biblioteca Nacional de España",
+      "https://bdh.bne.es/bnesearch/detalle/bdh0000155699"
+    ],
+    "montHistoriaMuseo": [
+      "Historia de la escuela y su colección · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-emmoe/historia"
+    ],
+    "aguilaExpo": [
+      "40 años de la Patrulla Águila: Volar en equipo · Ejército del Aire y del Espacio",
+      "https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/Actualidad/Noticias/Noticia/0a15dd84-2fd5-11f0-af88-005056a2cb59/?path=%2Fsites%2Finternet.es%2F.content%2FnoticiaEA%2FnoticiaEA_01331.xml&resourceId=0a15dd84-2fd5-11f0-af88-005056a2cb59"
+    ],
+    "aspaAniv": [
+      "Veinte años de acrobacias · Revista Española de Defensa, junio de 2024",
+      "https://www.defensa.gob.es/Galerias/gabinete/red/2024/06/p-38-41-red-417-aspa.pdf"
     ]
   },
   "units": [
@@ -301,7 +413,7 @@
       "index": "01",
       "date": "1920",
       "type": "Formación del Ejército de Tierra",
-      "intro": "Del Tercio de Extranjeros a una tradición musical con un himno oficial y una marcha que muchos confunden con él.",
+      "intro": "Cómo se formaron sus primeras Banderas, qué distingue la gala del desfile y qué uniformes, armas y vehículos se conservan en los museos.",
       "image": "legion.jpg",
       "facts": [
         [
@@ -389,6 +501,14 @@
           ]
         ],
         [
+          "1920",
+          "Los primeros 200 alistados",
+          "Una reseña del Ejército de Tierra señala que los 200 primeros alistados procedían de Barcelona. Es un dato sobre el inicio del reclutamiento, no un censo de la unidad.",
+          [
+            "legEnlisted"
+          ]
+        ],
+        [
           "1921–1927",
           "Una unidad nacida en la guerra del Rif",
           "Las primeras Banderas crecieron durante la guerra del Rif. Tras la derrota española de Annual de 1921, el Tercio participó en el socorro de Melilla. El desembarco de Alhucemas de 1925 fue otro episodio de esa guerra colonial. La primera enseña se entregó en Dar Riffien en 1927.",
@@ -398,11 +518,55 @@
           ]
         ],
         [
+          "1925–1936",
+          "Tres guiones que permiten fechar a sus Banderas",
+          "La colección de Almería conserva los primeros guiones de la VII Bandera «Valenzuela» (1925) y la VIII «Colón» (1926), además de uno de la IX fechado en 1936. Son identificadores de Banderas concretas, no variantes de la enseña nacional concedida a La Legión. Los libros de bajas de la colección, conservados hasta finales de 1938, son otro tipo de testimonio de esa primera etapa.",
+          [
+            "almeria",
+            "expolegal"
+          ]
+        ],
+        [
           "1940–1979",
           "Del antiguo cuartel a una colección pública",
           "En Dar Riffien se empezaron a reunir banderas, guiones, uniformes y armas hacia 1940. Tras la independencia de Marruecos, el fondo pasó a Ceuta. La colección abrió en su museo en 1979: objetos antes dispersos se reunieron allí para contar la historia del Tercio.",
           [
             "legCol"
+          ]
+        ],
+        [
+          "1941–1943",
+          "Primer Tercio: una enseña propia y un nombre",
+          "El Primer Tercio recibió su propia Enseña Nacional en 1941. Su historial precisa que la bandera de 1927 se había entregado al Tercio de Extranjeros. En 1943 recibió el nombre «Gran Capitán». Las dos banderas corresponden a destinatarios distintos.",
+          [
+            "gran",
+            "legBandera"
+          ]
+        ],
+        [
+          "Siglo XX",
+          "Segundo Tercio y la memoria de la IV Bandera",
+          "El historial del Tercio «Duque de Alba» dedica espacio a la IV Bandera «Cristo de Lepanto», creada en octubre de 1921, y separa su trayectoria de la entrega de la Enseña Nacional al Tercio. Esa distinción ayuda a leer las inscripciones de las piezas.",
+          [
+            "alba",
+            "legIV"
+          ]
+        ],
+        [
+          "1950–1975",
+          "IV Tercio «Alejandro Farnesio»",
+          "El historial sitúa su creación en 1950 y su etapa como Tercio Sahariano entre el traslado de 1958 y la disolución de 1975. El museo conserva vehículos retirados que ayudan a documentar esa etapa.",
+          [
+            "cuarto",
+            "almeria"
+          ]
+        ],
+        [
+          "Décadas de 1960 y 1970",
+          "El III y el IV Tercios Saharianos en el museo",
+          "Dos piezas identificadas por el museo permiten seguir esta etapa: el AML-60 de los Grupos Ligeros Saharianos, presentes históricamente en los dos Tercios, y el AMX-30 asociado en el catálogo a la Compañía «Bakali» del III Tercio en 1973. Se tratan como objetos retirados y documentados en esa colección.",
+          [
+            "almeria"
           ]
         ],
         [
@@ -417,12 +581,51 @@
       "exhibit": {
         "uniformes": [
           [
-            "Indumentaria de desfile",
-            "2008 · Testimonio fotográfico",
-            "El desfile permite ver el uniforme verde y la prenda de cabeza característica. La Sala de España de la colección de Ceuta permite comparar esa imagen con prendas de distintas épocas.",
+            "Uniforme de gala",
+            "Actos solemnes · Norma publicada en 2025",
+            "El BOE distingue la gala de la etiqueta y del uniforme para actos de especial relevancia. La gala se prevé, entre otros actos, para juras de bandera y entregas de la Enseña Nacional. No hay foto verificada y reutilizable de la modalidad de gala legionaria en esta ficha. La imagen del desfile que sigue no se presenta como tal.",
+            "",
+            [
+              "legBoegala",
+              "legUniformHistory"
+            ]
+          ],
+          [
+            "Uniforme de campaña del primer legionario",
+            "1920 · Pieza de museo",
+            "La guía del Museo Histórico Militar de Sevilla recoge un uniforme de campaña de soldado legionario de 1920. Lo distingue el chambergo, una prenda de cabeza, y no corresponde a la indumentaria del desfile que se ve más abajo.",
+            "",
+            [
+              "legUniformMuseum",
+              "legUniformHistory"
+            ]
+          ],
+          [
+            "El gorrillo y la guerrera de los años veinte",
+            "Años veinte · Uniformidad del Tercio",
+            "En los primeros años del Tercio se documentan la teresiana y el gorrillo isabelino como prendas de cabeza, junto con una guerrera de cuello vuelto y bolsillos. La reseña histórica recoge una orden de noviembre de 1922 que distinguía las prendas reglamentarias de los usos de paseo de jefes y oficiales. No es la uniformidad de gala actual.",
+            null,
+            [
+              "legUniformHistory"
+            ]
+          ],
+          [
+            "Uniforme de paseo de los mandos",
+            "Décadas de 1940 y 1950 · Uso fuera de formación",
+            "La reseña histórica describe para paseo la teresiana, la guerrera y el pantalón recto de los mandos. Para las formaciones de aquella época describe una composición distinta. No se presenta como uniformidad vigente.",
+            "",
+            [
+              "legUniformHistory"
+            ]
+          ],
+          [
+            "Uniforme de desfile y gorrillo legionario",
+            "1 de junio de 2008 · Foto de desfile",
+            "Se ve una formación en camisa verde con el gorrillo legionario. El Ejército de Tierra recoge el nombre coloquial chapiri y su relación con el antiguo gorro isabelino. La foto acredita un desfile concreto, no una modalidad reglamentaria de gala.",
             "legion.jpg",
             [
-              "legColSalas"
+              "legParade",
+              "legUniformHistory"
             ]
           ]
         ],
@@ -434,6 +637,24 @@
             "legion-museo.jpg",
             [
               "legColSalas"
+            ]
+          ],
+          [
+            "Cañón antiaéreo alemán FLAK 30",
+            "1938 · Pieza del catálogo museográfico",
+            "Patrimonio Cultural de Defensa lo incluye entre las piezas históricas del patio de la colección y lo vincula a la antigua Compañía Antitanque de La Legión. No se atribuye una fotografía sin identificar al ejemplar.",
+            "",
+            [
+              "almeria"
+            ]
+          ],
+          [
+            "Obús de montaña Schneider 105/11",
+            "1958–1964 · Pieza del catálogo museográfico",
+            "La colección atribuye este modelo a las Baterías Saharianas históricas de los dos Tercios. La fecha describe la atribución del catálogo, no su situación en servicio hoy.",
+            "",
+            [
+              "almeria"
             ]
           ]
         ],
@@ -456,6 +677,85 @@
             [
               "legMed",
               "medBoe"
+            ]
+          ]
+        ],
+        "vehiculos": [
+          [
+            "AMX-30 de la Compañía «Bakali»",
+            "1973 · Referencia del catálogo del museo",
+            "La colección identifica su ejemplar con la Compañía «Bakali» del III Tercio Sahariano en 1973. El catálogo documenta qué vehículo conserva el museo.",
+            "",
+            [
+              "almeria"
+            ]
+          ],
+          [
+            "Panhard AML-60 sahariano",
+            "1964 · Referencia del catálogo del museo",
+            "El inventario atribuye los AML-60 expuestos a la historia de los Grupos Ligeros Saharianos de los Tercios III y IV. No se muestra una foto del vehículo sin permisos que correspondan al ejemplar.",
+            "",
+            [
+              "almeria"
+            ]
+          ],
+          [
+            "La familia AMX-30 en otra colección",
+            "2007 · Referencia visual de otra variante",
+            "El AMX-30EM1 de la fotografía pertenece a otra colección y no corresponde al ejemplar sahariano. Sirve para distinguir una imagen de la familia AMX-30 de una foto del objeto concreto.",
+            "amx-30.jpg",
+            [
+              "almeria"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Enseña de época de Alfonso XIII",
+            "Década de 1920 · Testimonio material",
+            "La bandera fotografiada se conserva en Barcelona y es de época de Alfonso XIII. No se identifica como la enseña de 1927 entregada en Dar Riffien sin una atribución de catálogo para esta misma pieza.",
+            "legion-bandera.jpg",
+            [
+              "legBandera",
+              "expolegal"
+            ]
+          ],
+          [
+            "Guiones de las Banderas VII, VIII y IX",
+            "1925, 1926 y 1936 · Catálogo",
+            "La sala principal reúne los guiones «Valenzuela», «Colón» y el de la IX Bandera. El guion identifica una Bandera concreta, a diferencia de la Enseña Nacional.",
+            "",
+            [
+              "almeria"
+            ]
+          ],
+          [
+            "Objeto histórico de la colección",
+            "Siglo XX · Colección expuesta",
+            "Pieza de museo documentada en Almería. Se presenta por su procedencia museística, no por su uso ni como material en servicio.",
+            "legion-museo.jpg",
+            [
+              "almeria"
+            ]
+          ]
+        ],
+        "personal": [
+          [
+            "200 primeros alistados",
+            "1920 · Primera etapa de reclutamiento",
+            "El Ejército de Tierra indica que los 200 primeros alistados procedían de Barcelona. Es el tamaño del primer grupo histórico que cita la fuente, no el total de La Legión en 1920 ni una cifra de efectivos actuales.",
+            "",
+            [
+              "legEnlisted"
+            ]
+          ],
+          [
+            "29.757 militares de carrera en activo en Tierra",
+            "31 de diciembre de 2024 · Total de todo el Ejército de Tierra",
+            "La tabla 1.1.1.1 del Ministerio de Defensa cuenta personal militar de carrera en servicio activo de todo el Ejército de Tierra. No es el total de su personal ni permite saber cuántos pertenecen a La Legión.",
+            "",
+            [
+              "totals"
             ]
           ]
         ]
@@ -551,12 +851,29 @@
           ]
         ],
         [
+          "1974–1989",
+          "De una sala de recuerdos a una colección oficial",
+          "La colección se inició en 1974. El Ejército le dio carácter oficial en 1986 y la trasladó en 1989 al antiguo cuartel Primo de Rivera. La muestra cuenta la historia de la brigada a través de prendas, enseñas y recuerdos personales.",
+          [
+            "briMuseo",
+            "briAlcala"
+          ]
+        ],
+        [
           "2005–2006",
           "Reconstrucción tras el terremoto de Cachemira",
           "En «Respuesta Solidaria II», miembros de la BRIPAC se integraron en la ayuda tras el seísmo. La misión concluida colaboró con la recuperación de infraestructuras y refugios temporales para civiles. Las fuentes separan la labor histórica del contingente del historial de la brigada.",
           [
             "briMis",
             "briPak"
+          ]
+        ],
+        [
+          "2014",
+          "Seis décadas vistas a través de sus uniformes",
+          "La exposición de la Casa de la Entrevista, en Alcalá de Henares, reunió fotografías y equipos de seis décadas. Enfrentaba prendas de paseo con equipos de salto para mostrar dos aspectos diferentes de la vida paracaidista.",
+          [
+            "briExpo2014"
           ]
         ]
       ],
@@ -568,6 +885,16 @@
             "El museo conserva prendas de distintas épocas. La ficha institucional documenta la incorporación en 1961 de un uniforme mimetizado; sus imágenes permanecen enlazadas a la colección.",
             null,
             [
+              "briMuseo"
+            ]
+          ],
+          [
+            "Paseo y salto: dos conjuntos distintos",
+            "Muestra de 2014 · Alcalá",
+            "Las prendas de paseo y los equipos de salto se presentaron como conjuntos separados en la retrospectiva. El catálogo de la sala documenta por separado una prenda mimetizada en uso desde 1961.",
+            "",
+            [
+              "briExpo2014",
               "briMuseo"
             ]
           ]
@@ -592,6 +919,18 @@
             [
               "briMuseo",
               "medBoe"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Paracaídas históricos",
+            "Siglo XX · Sala Paracaidista",
+            "La colección conserva ejemplares de distintas épocas. En la retrospectiva de 2014 se expusieron tanto principales como de reserva, como testimonio material de la historia de la brigada.",
+            null,
+            [
+              "briMuseo",
+              "briExpo2014"
             ]
           ]
         ]
@@ -706,6 +1045,14 @@
             "reg52",
             "regHistoria"
           ]
+        ],
+        [
+          "1989–1992",
+          "La exposición que dio origen al museo",
+          "Una exposición temporal en Ceuta reunió fondos prestados por el Museo del Ejército y objetos conservados por los grupos de Tetuán y Ceuta. De aquella muestra salió la colección específica, inaugurada en noviembre de 1992.",
+          [
+            "regOrigenMuseo"
+          ]
         ]
       ],
       "exhibit": {
@@ -749,6 +1096,26 @@
             [
               "regMed",
               "medBoe"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Primeras listas de revista y libros de firmas",
+            "Archivo histórico · Colección de Regulares",
+            "Las listas de Melilla y los libros de firmas de Tetuán y Ceuta son fondos distintos de las fotografías. Las primeras permiten estudiar cómo se registraba a la unidad en aquella época; los segundos documentan actos y visitas.",
+            null,
+            [
+              "regColeccion"
+            ]
+          ],
+          [
+            "Instrumentos y galas de las nubas",
+            "Patrimonio musical · Colección de Regulares",
+            "El catálogo dedica un rincón a las bandas y nubas, con sus instrumentos y prendas ceremoniales. La foto muestra una banda de Regulares en desfile, no esa vitrina.",
+            "regulares-banda.jpg",
+            [
+              "regColeccion"
             ]
           ]
         ]
@@ -861,6 +1228,14 @@
           ]
         ],
         [
+          "1862",
+          "Dos uniformes en una lámina del siglo XIX",
+          "La lámina conservada por la Biblioteca Pública de Nueva York reúne dos figuras de Infantería de Marina. Es un testimonio de 1862 y se muestra aparte de las láminas reglamentarias españolas de 2016.",
+          [
+            "navSanFernando"
+          ]
+        ],
+        [
           "1996 en adelante",
           "Infantes de Marina en Bosnia",
           "La Revista General de Marina sitúa en julio de 1996 el inicio de la participación en tierra de Infantería de Marina en aquella operación internacional concluida. Se incluye como un episodio de la historia del Cuerpo, no como descripción de una misión o dotación actual.",
@@ -925,6 +1300,15 @@
             [
               "boeUse"
             ]
+          ],
+          [
+            "Dos figuras de Infantería de Marina",
+            "1862 · Lámina histórica",
+            "La imagen pertenece a una colección de estampas. Sirve para comparar la silueta y los detalles de aquella época con las láminas reglamentarias de 2016, que documentan otra etapa.",
+            "infanteria.jpg",
+            [
+              "navSanFernando"
+            ]
           ]
         ],
         "vehiculos": [
@@ -957,6 +1341,17 @@
             [
               "marHistoria",
               "lepanto"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Uniformes, banderas y vida en la Armada",
+            "Colección temática · Museo Naval de San Fernando",
+            "El museo separa su recorrido cronológico de las salas dedicadas a los oficios, los uniformes y la formación. La sala sobre Infantería de Marina sitúa la historia del Cuerpo dentro de esa segunda lectura, centrada en los objetos.",
+            null,
+            [
+              "navSanFernando"
             ]
           ]
         ]
@@ -1023,6 +1418,14 @@
       "extras": [],
       "story": [
         [
+          "1929–1932",
+          "Antes de la Academia: la etapa aeronaval",
+          "El archivo fotográfico permite distinguir la etapa aeronaval de la Academia fundada después. En la exposición municipal se mostró una foto de la primera promoción de aquella etapa, de 1932.",
+          [
+            "agaArchivo"
+          ]
+        ],
+        [
           "1943–1945",
           "Una nueva academia de oficiales",
           "El decreto de 1943 creó una academia para la formación militar, aeronáutica y cultural de los oficiales. La primera promoción ingresó en septiembre de 1945. En diciembre recibió el estandarte que se conserva en el Museo del Aire.",
@@ -1036,6 +1439,14 @@
           "El T-6 Texan se incorporó en el curso 1962–1963. La ficha institucional lo sigue hasta el curso 1981–1982, cuando lo sustituyó el CASA C-101. Dos fotografías de museo muestran ese cambio generacional sin presentar un inventario actual.",
           [
             "aga"
+          ]
+        ],
+        [
+          "1980–2022",
+          "La etapa del Aviojet en la enseñanza",
+          "Los primeros C-101 de serie llegaron a la Academia en enero de 1980. La retirada de la enseñanza en 2022 cerró esa etapa, no toda la vida pública del modelo. El museo conserva el prototipo que precedió a aquellos aviones de serie.",
+          [
+            "c101Museo"
           ]
         ],
         [
@@ -1087,6 +1498,17 @@
             [
               "airUniform",
               "aga"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Fotografías de Santiago de la Ribera",
+            "Archivo iniciado en 1929 · Exposición municipal de 2013",
+            "El Ayuntamiento digitalizó fotografías de la Academia. La exposición comparó vistas aéreas, aeronaves de distintas épocas y escenas cotidianas para contar cómo cambió la localidad junto a la institución. No era una colección de aeronaves.",
+            "",
+            [
+              "agaArchivo"
             ]
           ]
         ]
@@ -1158,6 +1580,14 @@
             "cc1988",
             "cc"
           ]
+        ],
+        [
+          "1988",
+          "La transición de los escalafones",
+          "La ley no fusionó las carreras de golpe: respetó antigüedad y empleo y dispuso promociones integradas. Definió reglas transitorias para ordenar a quienes habían ingresado en cuerpos distintos.",
+          [
+            "cc1988"
+          ]
         ]
       ],
       "exhibit": {
@@ -1170,6 +1600,26 @@
             [
               "ccUniforme",
               "ccSimb"
+            ]
+          ]
+        ],
+        "archivo": [
+          [
+            "Dictámenes sobre solicitudes de retorno",
+            "1945–1956 · Fondo del Consejo Supremo",
+            "El Archivo General de la Administración conserva dictámenes sobre el retorno de exiliados republicanos que solicitaron acogerse a los indultos de 1945 y 1946. La serie no está completa y es anterior a la unificación del Cuerpo Jurídico Militar.",
+            null,
+            [
+              "jurArchivo"
+            ]
+          ],
+          [
+            "Expedientes de justicia militar digitalizados",
+            "Fondo histórico · Biblioteca Virtual de Defensa",
+            "La biblioteca ofrece reproducciones de expedientes originales; el año de cada ficha corresponde al documento. Es una colección documental, no un inventario de órganos judiciales actuales.",
+            null,
+            [
+              "jurDigital"
             ]
           ]
         ]
@@ -1227,6 +1677,22 @@
       "missing": "No se ha verificado una canción propia del cuerpo en las fuentes consultadas.",
       "story": [
         [
+          "Siglo XVI",
+          "Contar lo que costaba armar una galera",
+          "La historia de la Hacienda Militar también se lee en los contratos. La edición de Defensa pone como ejemplo los que registraban los contadores de las galeras de don Juan de Austria: una historia de proveedores y cuentas que complementa la del combate naval.",
+          [
+            "intLibro"
+          ]
+        ],
+        [
+          "1977–1985",
+          "De tres presupuestos a una intervención unificada",
+          "El nuevo Ministerio de Defensa integró los antiguos departamentos de Ejército, Marina y Aire. La ley de 1985 vinculó ese cambio presupuestario a la unificación de sus cuerpos de intervención y preservó el empleo y la antigüedad del personal de origen.",
+          [
+            "cc1985"
+          ]
+        ],
+        [
           "1985",
           "Tres tradiciones de control económico",
           "Las intervenciones de Tierra, Armada y Aire pasaron a un cuerpo común. Ley y escuela ayudan a explicar que el cometido sea revisar, fiscalizar y dar fe, no dirigir la gestión del gasto que se controla.",
@@ -1255,6 +1721,17 @@
             [
               "ccUniforme",
               "ccSimb"
+            ]
+          ]
+        ],
+        "archivo": [
+          [
+            "Repertorio histórico de interventores",
+            "1701–2001 · Apéndice de La Hacienda Militar",
+            "La edición de Defensa reúne dos volúmenes sobre la historia de la Hacienda Militar y un apéndice con una relación histórica de interventores de esos tres siglos. No es un censo del cuerpo actual.",
+            null,
+            [
+              "intLibro"
             ]
           ]
         ]
@@ -1312,6 +1789,14 @@
       "image": "sanidad-pages.jpg",
       "story": [
         [
+          "1796–1831",
+          "Del uniforme de farmacia a su primer reglamento",
+          "La colección de Farmacia Militar conserva memoria del uniforme concedido en 1796, durante el reinado de Carlos IV. En 1831 se publicó su primer reglamento propio. Es un antecedente histórico de la especialidad, no el uniforme del Cuerpo actual.",
+          [
+            "sanBotica"
+          ]
+        ],
+        [
           "1909–1921",
           "De la experiencia de campaña a la investigación",
           "Fidel Pagés adquirió experiencia como cirujano militar en el entorno de Melilla. En 1921 publicó «Anestesia metamérica», trabajo que describe la técnica precursora de la anestesia epidural. El caso ilustra el papel de la investigación en la historia de la sanidad militar.",
@@ -1327,6 +1812,14 @@
             "enfermeria",
             "cc1989"
           ]
+        ],
+        [
+          "1928",
+          "Un laboratorio para otra escala de producción",
+          "El Laboratorio Central pasó de la calle Amaniel a un edificio nuevo en Embajadores. La colección conserva vidrieras originales, acuarelas y una maqueta que documentan aquella etapa de la fabricación de medicamentos.",
+          [
+            "sanBotica"
+          ]
         ]
       ],
       "exhibit": {
@@ -1339,6 +1832,26 @@
             [
               "ccUniforme",
               "ccSimb"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Botiquín de Manila",
+            "Siglo XIX · Colección de Farmacia Militar",
+            "El catálogo lo destaca dentro de los fondos de farmacia de campaña. Es una pieza histórica de conservación y transporte; ni el contenido ni los preparados antiguos se presentan como recomendaciones sanitarias.",
+            "botiquin-manila.jpg",
+            [
+              "sanBotica"
+            ]
+          ],
+          [
+            "Instrumentos y archivo de Sanidad Militar",
+            "Colección en un pabellón de 1890",
+            "El conjunto conserva instrumental de cirugía, laboratorio y radiología, junto con fondos bibliográficos y documentales. El año 1890 fecha el pabellón de la exposición y no la totalidad de las piezas.",
+            null,
+            [
+              "sanMuseo"
             ]
           ]
         ]
@@ -1420,6 +1933,14 @@
           ]
         ],
         [
+          "1911",
+          "Una marcha impresa para banda",
+          "La Biblioteca Nacional fecha hacia 1911 la edición madrileña de Baviera, de Mariano San Miguel. La partitura dedicada al infante Fernando de Baviera ilustra cómo circulaba este repertorio antes de las grabaciones modernas.",
+          [
+            "musBaviera"
+          ]
+        ],
+        [
           "1989",
           "Un cuerpo común para el oficio musical",
           "La legislación de personal encuadró la música militar como Cuerpo Común. Sus agrupaciones mantienen tradiciones distintas en los tres ejércitos, con repertorios para conciertos y ceremonias.",
@@ -1439,6 +1960,18 @@
             [
               "ccUniforme",
               "ccSimb"
+            ]
+          ]
+        ],
+        "archivo": [
+          [
+            "Baviera, marcha militar para banda",
+            "Hacia 1911 · Partitura de la BNE",
+            "La ficha identifica al autor, el editor Ildefonso Alier y un guion impreso de cuatro páginas. Es una obra instrumental: no debe confundirse con una letra ni con el himno de una unidad.",
+            null,
+            [
+              "musBaviera",
+              "ccMusic"
             ]
           ]
         ]
@@ -1482,6 +2015,15 @@
           ]
         ],
         [
+          "1945",
+          "Dos historias de montaña que no conviene mezclar",
+          "La Escuela Militar de Montaña creó una compañía de esquiadores escaladores en Candanchú en 1945. La ficha de Viella trata otra trayectoria, iniciada en 1961. El museo de la escuela aporta contexto sobre la especialidad sin atribuir todos sus fondos a la compañía de Viella.",
+          [
+            "montHistoriaMuseo",
+            "v1961"
+          ]
+        ],
+        [
           "1961",
           "El origen de la compañía de Viella",
           "La compañía se constituye en Bellver de Cerdanya. Es un caso de la especialidad, no su primer antecedente en España.",
@@ -1496,9 +2038,40 @@
           [
             "v1961"
           ]
+        ],
+        [
+          "1960–2020",
+          "De la primera exposición a la Ciudadela",
+          "La escuela empezó a exponer sus fondos en 1960. La selección trasladada a la Ciudadela de Jaca se inauguró en 2018 y se abrió al público en 2020.",
+          [
+            "montHistoriaMuseo"
+          ]
         ]
       ],
-      "exhibit": {}
+      "exhibit": {
+        "uniformes": [
+          [
+            "Vestimenta de invierno y de verano",
+            "Colección de la Escuela de Montaña",
+            "La colección distingue las prendas de las dos estaciones, con ejemplos de jerséis marcados EMM y EMMOE. Las siglas corresponden a la escuela; no identifican una prenda concreta de Viella.",
+            null,
+            [
+              "montM"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Esquís, bastones y material de rescate",
+            "Colección histórica · Jaca",
+            "La colección permite comparar esquís, botas y bastones de distintas épocas. Una camilla trineo y una maqueta de refugio muestran otra parte de la historia de la especialidad: el rescate y el abrigo.",
+            null,
+            [
+              "montM"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "moe",
@@ -1564,9 +2137,25 @@
           ]
         ],
         [
+          "1979",
+          "El primer Grupo de Operaciones Especiales",
+          "El historial institucional fecha en mayo de 1979 la creación del GOE I, anterior a la reorganización de los años ochenta. Se distingue así la etapa de compañías de la posterior creación de grupos.",
+          [
+            "moeH"
+          ]
+        ],
+        [
           "Década de 1980",
           "De compañías a grupos",
           "Varias antiguas COE se integran en grupos, una etapa anterior a la estructura del Mando.",
+          [
+            "moeH"
+          ]
+        ],
+        [
+          "1997–1998",
+          "De los grupos al Mando",
+          "La orden de creación del Mando de Operaciones Especiales se publicó en 1997; se activó el 1 de julio de 1998. La fecha de la orden y la de la activación no son lo mismo.",
           [
             "moeH"
           ]
@@ -1581,6 +2170,17 @@
             "moe.jpg",
             [
               "moeH"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "La boina del coronel Carbonell",
+            "Recuerdo de la especialidad · Colección de la Escuela",
+            "El catálogo de Jaca identifica esta boina como pieza personal del coronel Carbonell. La colección es de la Escuela y documenta los antecedentes de la especialidad, no la uniformidad ni la dotación actuales del Mando.",
+            null,
+            [
+              "montM"
             ]
           ]
         ]
@@ -1641,6 +2241,14 @@
           ]
         ],
         [
+          "1947–1977",
+          "El guion de seda que reapareció",
+          "La pieza se presentó públicamente en abril de 1947. El Museo de Aeronáutica y Astronáutica documenta que, tras años sin localizarla, ingresó en su colección el 10 de junio de 1977. No es el emblema posterior del Escuadrón.",
+          [
+            "ezMus"
+          ]
+        ],
+        [
           "1997",
           "De la boina negra a la verde",
           "El historial recoge el cambio de color de la boina, con elementos negros conservados.",
@@ -1657,7 +2265,31 @@
           ]
         ]
       ],
-      "exhibit": {}
+      "exhibit": {
+        "museo": [
+          [
+            "Guion de la Primera Bandera de Paracaidistas",
+            "1947 · Pieza de vexilia del Museo del Aire",
+            "El guion de seda verde tiene bordado un paracaídas en una cara y el emblema paracaidista de Aviación en la otra. El museo atribuye el diseño al teniente Antonio Linares Mohedano. Su ficha contiene la imagen del original.",
+            null,
+            [
+              "ezMus"
+            ]
+          ]
+        ],
+        "uniformes": [
+          [
+            "Del uniforme gris a los cambios de boina",
+            "1947 y 1997 · Dos etapas distintas",
+            "El museo documenta el uniforme gris del acto de 1947; el historial del Escuadrón fecha el cambio de boina negra a verde en 1997. Son testimonios de momentos distintos, no una guía de uniformidad actual.",
+            null,
+            [
+              "ezMus",
+              "ezH"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "elcano",
@@ -1710,9 +2342,31 @@
           [
             "elcanoH"
           ]
+        ],
+        [
+          "Siglo XX",
+          "La Minerva del mascarón de proa",
+          "El nombre del barco honra al marino de la primera circunnavegación. El primer mascarón representa a Minerva o una alegoría de Hispania, según el Museo Naval de San Fernando. Se retiró del buque en 1940. Es una pieza distinta del segundo mascarón, conservado en el Museo Naval de Madrid.",
+          [
+            "elcanoH",
+            "navMinerva"
+          ]
         ]
       ],
-      "exhibit": {}
+      "exhibit": {
+        "museo": [
+          [
+            "La Minerva y el buque escuela",
+            "Siglo XX · Patrimonio naval",
+            "El mascarón se estudia por su iconografía naval. La imagen muestra el buque y no es un primer plano de la pieza original.",
+            "elcano.jpg",
+            [
+              "navMinerva",
+              "elcanoH"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "peral",
@@ -1751,6 +2405,15 @@
           [
             "peralI"
           ]
+        ],
+        [
+          "2013",
+          "El casco se incorpora a la Sala Isaac Peral",
+          "El Museo Naval de Cartagena abrió una sala dedicada al inventor y su submarino en un antiguo taller de calderería del siglo XIX. La fotografía histórica muestra el casco a flote, no su presentación museística de 2013.",
+          [
+            "peralMuseo",
+            "peralSala"
+          ]
         ]
       ],
       "exhibit": {
@@ -1762,6 +2425,18 @@
             "peral.jpg",
             [
               "peralM"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Un prototipo conservado",
+            "1888–2013 · Del agua a la sala",
+            "El Museo Naval de Cartagena cataloga el submarino de 1888 con el número MNC-84. La fotografía muestra el casco histórico a flote; el museo permite ver el objeto conservado.",
+            "peral.jpg",
+            [
+              "peralMuseo",
+              "peralSala"
             ]
           ]
         ]
@@ -1804,11 +2479,27 @@
           ]
         ],
         [
+          "2019",
+          "Un Aviojet pasa al museo",
+          "El 11 de marzo de 2019 se entregó al Museo del Aire el C-101 E.25-23. Conserva la decoración con la que voló como Águila 3. No es el primer prototipo del modelo, aunque ambos se exponen en el mismo museo.",
+          [
+            "c101Museo"
+          ]
+        ],
+        [
           "2025",
           "Cuarenta años",
           "RTVE repasa cuarenta años de exhibiciones y la relación de la patrulla con el C-101.",
           [
             "aguila40"
+          ]
+        ],
+        [
+          "2025",
+          "Volar en equipo, la exposición",
+          "La exposición del 40.º aniversario reunió prendas de vuelo, maquetas, vídeo y fotografías en la Real Casa de Correos. Es una muestra histórica celebrada en 2025, no un anuncio de visita vigente.",
+          [
+            "aguilaExpo"
           ]
         ]
       ],
@@ -1821,6 +2512,17 @@
             "aguila-vuelo.jpg",
             [
               "aguila40"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Águila 3: el C-101 E.25-23",
+            "2014 en la imagen · Museo desde 2019",
+            "La foto de archivo muestra el avión exacto cuando llevaba el distintivo del 75.º aniversario del Ejército del Aire. La ficha del museo identifica el mismo número de serie y documenta su entrega en 2019.",
+            "aguila-e2523.jpg",
+            [
+              "c101Museo"
             ]
           ]
         ]
@@ -1863,6 +2565,22 @@
           [
             "aspaH"
           ]
+        ],
+        [
+          "2009–2015",
+          "De su primer lustro a los festivales europeos",
+          "El historial de la Patrulla recoge la celebración de los cinco años y posteriores actuaciones públicas en Francia, Portugal y Malta. En agosto de 2015 actuó en un festival en Radom, Polonia.",
+          [
+            "aspaH"
+          ]
+        ],
+        [
+          "2024",
+          "Veinte años desde el debut público",
+          "La celebración del vigésimo aniversario reunió una exposición estática y exhibiciones aéreas. La cita se cuenta como un acontecimiento público ya celebrado, sin convertir modelos exhibidos en inventario de la patrulla.",
+          [
+            "aspaAniv"
+          ]
         ]
       ],
       "exhibit": {
@@ -1874,6 +2592,17 @@
             "aspa.jpg",
             [
               "aspaH"
+            ]
+          ]
+        ],
+        "archivo": [
+          [
+            "El Colibrí en las fotografías del aniversario",
+            "2014 y 2024 · Archivo y revista",
+            "La foto corresponde a una exhibición de 2014. La Revista Española de Defensa documenta, diez años después, la jornada del vigésimo aniversario. Son dos registros de distinta fecha, no fotos de una aeronave de museo.",
+            "aspa.jpg",
+            [
+              "aspaAniv"
             ]
           ]
         ]
@@ -2194,6 +2923,52 @@
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:FV101_Scorpion_Light_Tank.jpg",
       "caption": "FV101 Scorpion · ejemplar del Museo del Ejército de Filipinas, no un vehículo de la Infantería de Marina española. Imagen reducida."
+    },
+    "amx-30.jpg": {
+      "alt": "AMX-30 de museo visto de frente y de lado",
+      "caption": "AMX-30EM1 de otra colección, fotografiado en 2007. Es una imagen de la familia AMX-30, no la del ejemplar sahariano ni de su misma variante.",
+      "by": "Catalan (JonCatalan), edición de Rama · Wikimedia Commons",
+      "lic": "CC BY 3.0 · imagen reducida",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:AMX30_afar.jpg"
+    },
+    "botiquin-manila.jpg": {
+      "alt": "Estuche histórico del Botiquín de Manila expuesto en la colección",
+      "caption": "Botiquín de Manila del siglo XIX · Colección de Farmacia Militar. Fotografía de 2011, reducida.",
+      "by": "Smortega22",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Botiqu%C3%ADn_de_Manila_Siglo_XIX.jpg"
+    },
+    "aguila-e2523.jpg": {
+      "alt": "Aviojet Águila 3 con el distintivo del 75.º aniversario en el fuselaje",
+      "caption": "C-101 E.25-23, Águila 3, fotografiado en 2014 antes de ingresar en el museo. Imagen reducida.",
+      "by": "Contando Estrelas (Elentir)",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:CASA_C-101EB_Aviojet_%28E.25-23_-_79-23_-_%C3%81guila_3%29_de_la_Patrulla_%C3%81guila%2C_con_el_logotipo_del_75%C2%BA_aniversario_del_Ej%C3%A9rcito_del_Aire_%2815353035510%29.jpg"
     }
-  }
+  },
+  "staff": [
+    [
+      "Ejército de Tierra",
+      "29.757"
+    ],
+    [
+      "Armada",
+      "10.099"
+    ],
+    [
+      "Ejército del Aire y del Espacio",
+      "11.676"
+    ],
+    [
+      "Cuerpos Comunes",
+      "2.985"
+    ],
+    [
+      "Total",
+      "54.517"
+    ]
+  ]
 }

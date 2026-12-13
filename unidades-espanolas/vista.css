@@ -43,3 +43,5 @@
 .un-medal-image img{background:#f9f8f4;max-height:290px;object-fit:contain}.un-topic-content .un-medal-image.un-figure{background:#232723}
 
 .un-topic-content{overflow-anchor:none}
+
+.un-staff{margin:22px 0 0;padding:10px 12px;background:var(--un-panel);border:1px solid var(--un-line);border-radius:7px}.un-staff summary{cursor:pointer;font-weight:650;min-height:36px;align-content:center}.un-staff p{color:var(--un-sub);font-size:.85rem}.un-staff dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;max-width:440px;font-size:.85rem}.un-staff dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
