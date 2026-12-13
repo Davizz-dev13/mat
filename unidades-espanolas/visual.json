@@ -192,6 +192,16 @@
       "media": "regulares.jpg",
       "category": "vestimenta",
       "kind": ""
+    },
+    {
+      "unit": "legion",
+      "category": "vestimenta",
+      "kind": "",
+      "year": 2025,
+      "period": "2025 · Fecha de la fotografía",
+      "title": "Gala con chaqueta y chapiri",
+      "media": "archivo-legion-gala-2025.jpg",
+      "note": "Corpus Christi de La Puebla del Río, 19 de junio. La fecha corresponde al acto, no a una reforma del uniforme."
     }
   ],
   "decorations": [
@@ -564,6 +574,14 @@
       "license": "https://www.boe.es/informacion/aviso_legal/",
       "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
       "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+    },
+    "archivo-legion-gala-2025.jpg": {
+      "alt": "Legionaria con chaqueta verde, corbata y chapiri durante la procesión",
+      "caption": "Uniforme de gala en el Corpus Christi de La Puebla del Río, 19 de junio de 2025. Fotografía recortada y reducida.",
+      "by": "Cofrades 2020 sevilla",
+      "lic": "CC BY-SA 4.0 · recorte y reducción",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Miembros_de_la_Legi%C3%B3n_Espa%C3%B1ola_y_la_Guardia_Civil_en_el_Corpus_Christi_de_La_Puebla_del_R%C3%ADo.jpg"
     }
   }
 }
