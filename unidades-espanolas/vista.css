@@ -45,3 +45,5 @@
 .un-topic-content{overflow-anchor:none}
 
 .un-staff{margin:22px 0 0;padding:10px 12px;background:var(--un-panel);border:1px solid var(--un-line);border-radius:7px}.un-staff summary{cursor:pointer;font-weight:650;min-height:36px;align-content:center}.un-staff p{color:var(--un-sub);font-size:.85rem}.un-staff dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;max-width:440px;font-size:.85rem}.un-staff dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+
+.un-page [data-map-item][hidden]{display:none!important}.un-map-controls{display:grid;max-width:410px;margin:0 0 12px;gap:5px}.un-map-controls label{font-weight:650;font-size:.87rem}.un-map-controls select{width:100%;min-height:46px;border-radius:7px;background:var(--un-panel);border:1px solid var(--un-line);color:var(--un-ink);font:inherit;padding:7px 9px}.un-map-controls p{font-size:.78rem;color:var(--un-sub);margin:0}.un-map-controls select:focus-visible{outline:2px solid var(--un-accent);outline-offset:2px}

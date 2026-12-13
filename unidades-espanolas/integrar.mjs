@@ -1,7 +1,7 @@
-import {view,scope,followJump} from './vista.mjs?v=archivo-16-historico-1';
+import {view,scope,followJump,changeMap} from './vista.mjs?v=archivo-16-mapa-historico-3';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
-const css=new URL('./vista.css?v=6',here).href;
-const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=8':'?v=2'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
+const css=new URL('./vista.css?v=7',here).href;
+const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=8':name==='mapa.json'?'?v=3':'?v=2'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
 let pending;
 export function route(app,{set}){
  const current=location.hash,slug=current.split('?')[0].split('/')[2]||'',params=new URLSearchParams(current.split('?')[1]||''),filter=params.get('rama')||'';
@@ -13,6 +13,15 @@ export function route(app,{set}){
   const loc=(id,b)=>PREFIX+(id?'/'+id:'')+(b?(id==='mapa'?'?punto=':'?rama=')+encodeURIComponent(b):'');
   set(`<section class="un-page" lang="es" data-noi18n>${view({...data,hitos},{map,selected:slug,branch,point:params.get('punto')||'',img:i=>new URL('img/'+i,here).href,route:loc})}</section>`,(data.units.find(x=>x.id===slug)?.name||(slug==='mapa'?'Mapa histórico':'Unidades españolas')));
   const wrapper=app.querySelector('.un-page');wrapper.addEventListener('click',e=>followJump(e,wrapper));
+  if(slug==='mapa'){
+   wrapper.addEventListener('change',e=>changeMap(e,wrapper));
+   wrapper.addEventListener('click',e=>{
+    const pin=e.target.closest('[data-map-pin]');if(!pin||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();const n=pin.dataset.mapPin;history.replaceState(history.state,'',loc('mapa',n));
+    for(const item of wrapper.querySelectorAll('.un-map-pin,.un-place'))item.classList.toggle('is-selected',item===pin||item.id==='lugar-'+n);
+    const place=wrapper.querySelector('#lugar-'+n);place?.setAttribute('tabindex','-1');place?.focus({preventScroll:true});if(innerWidth<=720)place?.scrollIntoView({block:'nearest'});
+   });
+  }
   if(slug==='mapa'&&map.places.some(p=>p.n===params.get('punto'))){const place=wrapper.querySelector('.un-place.is-selected');place?.setAttribute('tabindex','-1');place?.focus({preventScroll:true});if(window.innerWidth<=720)place?.scrollIntoView({block:'center'});}else if(document.activeElement===document.body||app.contains(document.activeElement))app.focus({preventScroll:true});
  },()=>{if(location.hash===current)set('<p lang="es" data-noi18n>No se pudieron cargar las fichas. <a href="#/secciones">Volver a Secciones</a>.</p>','Unidades españolas');});
 }
