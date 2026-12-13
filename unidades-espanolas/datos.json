@@ -527,6 +527,26 @@
     "inmemorialEscudo": [
       "Ejército de Tierra · Escudo del Inmemorial del Rey",
       "https://ejercito.defensa.gob.es/personal/Escudos/regimiento_inmemorial_rey.html"
+    ],
+    "enmHistoria": [
+      "Armada · Historia de la Escuela Naval Militar",
+      "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/personalenm/prefLang-es/01bienvenida--02historia--01historiasm"
+    ],
+    "enm300": [
+      "Ministerio de Defensa · Tres siglos de enseñanza naval",
+      "https://publicaciones.defensa.gob.es/la-escuela-naval-militar-formando-a-los-oficiales-de-la-armada-desde-1717.html"
+    ],
+    "agmMuseo": [
+      "Museo del Ejército · Efeméride de la creación de la Academia",
+      "https://ejercito.defensa.gob.es/museo/HECHOS_HISTORICOS/HECHOS_HISTORICOS/02.20_febrero_CREACION_ACADEMIA_GENERAL_MILITAR_EN_ALCAZAR_DE_TOLEDO.html"
+    ],
+    "agmEpocas8": [
+      "Historia de la Academia · p. 8 (PDF)",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/EjercitoTierra/Publicaciones/EJERCITO_libro_AGM_interior.pdf#page=10"
+    ],
+    "agmEpocas9": [
+      "Historia de la Academia · p. 9 (PDF)",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/EjercitoTierra/Publicaciones/EJERCITO_libro_AGM_interior.pdf#page=11"
     ]
   },
   "units": [
@@ -3549,6 +3569,90 @@
       ],
       "exhibit": {},
       "identity": "ident-inmemorial.png"
+    },
+    {
+      "id": "academia-general-militar",
+      "branch": "tierra",
+      "name": "Academia General Militar",
+      "index": "30",
+      "date": "1882 · Fundación en Toledo",
+      "type": "Centro docente militar",
+      "intro": "La historia de la Academia en tres épocas: del Alcázar de Toledo a su reapertura en Zaragoza.",
+      "image": "hist-academia-general-alcazar.jpg",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1882",
+          "Fundación en el Alcázar de Toledo",
+          "El Real Decreto del 20 de febrero creó la Academia General Militar. La primera etapa de formación era común; la segunda se cursaba en las academias de aplicación.",
+          [
+            "agmMuseo",
+            "agmEpocas8"
+          ]
+        ],
+        [
+          "1927",
+          "Segunda época en Zaragoza",
+          "Se restableció la Academia y se eligió Zaragoza como sede. Esta segunda etapa concluyó en 1931.",
+          [
+            "agmEpocas8",
+            "agmEpocas9"
+          ]
+        ],
+        [
+          "1940–1942",
+          "Tercera época",
+          "Una ley restableció la Academia en Zaragoza en 1940. Su tercera época comenzó en 1942.",
+          [
+            "agmEpocas9"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "escuela-naval-militar",
+      "branch": "armada",
+      "name": "Escuela Naval Militar",
+      "index": "31",
+      "date": "1717 · Origen de la enseñanza",
+      "type": "Centro docente militar",
+      "intro": "De la Academia de Guardias Marinas de Cádiz a la inauguración de la Escuela Naval Militar en Marín.",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1717",
+          "Guardias Marinas en Cádiz",
+          "José Patiño fundó la Academia de Guardias Marinas en Cádiz. En ella se sitúa el origen histórico de la Escuela Naval Militar.",
+          [
+            "enmHistoria",
+            "enm300"
+          ]
+        ],
+        [
+          "1913",
+          "Reapertura en San Fernando",
+          "La Ley de Escuadra de 1908 dispuso el regreso de la Escuela Naval a San Fernando, donde se inauguró en 1913.",
+          [
+            "enmHistoria"
+          ]
+        ],
+        [
+          "1943",
+          "Inauguración en Marín",
+          "La Escuela Naval Militar se inauguró en Marín el 15 de agosto de 1943.",
+          [
+            "enmHistoria"
+          ]
+        ]
+      ],
+      "exhibit": {},
+      "identity": "ident-escuela-naval.png"
     }
   ],
   "media": {
@@ -3975,6 +4079,22 @@
       "caption": "Escudo de Regimiento de Infantería «Inmemorial del Rey» n.º 1 · versión ilustrada, miniatura PNG.",
       "by": "Heralder",
       "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_1st_King%27s_Immemorial_Infantry_Regiment_of_AHQ.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "hist-academia-general-alcazar.jpg": {
+      "alt": "Alcázar de Toledo, primera sede de la Academia General Militar",
+      "caption": "Alcázar de Toledo, primera sede de la Academia General Militar. Fotografía posterior, reducida para esta ficha.",
+      "by": "Carlos Delgado",
+      "source": "https://commons.wikimedia.org/wiki/File:Alc%C3%A1zar_de_Toledo_-_03.jpg",
+      "lic": "CC BY-SA 3.0 España",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/es/"
+    },
+    "ident-escuela-naval.png": {
+      "alt": "Escudo de la Escuela Naval Militar",
+      "caption": "Escudo de la Escuela Naval Militar · versión ilustrada, miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Naval_Military_Academy.SVG",
       "lic": "CC BY-SA 3.0",
       "license": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
