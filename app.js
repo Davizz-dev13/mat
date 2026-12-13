@@ -955,7 +955,7 @@ function loadMachineTime(){
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='maquina-del-tiempo/assets/mat-section.dcee084f719f.css';
   var style=new Promise(function(resolve,reject){css.onload=resolve;css.onerror=reject;});
   document.head.appendChild(css);
-  TIME_LOAD=Promise.all([style,import('./maquina-del-tiempo/assets/mat-section.5b3824186c72.js')]).then(function(z){return z[1];},function(e){css.remove();TIME_LOAD=null;throw e;});
+  TIME_LOAD=Promise.all([style,import('./maquina-del-tiempo/assets/mat-section.c552dcb16e66.js')]).then(function(z){return z[1];},function(e){css.remove();TIME_LOAD=null;throw e;});
   return TIME_LOAD;
 }
 function machineTime(){
