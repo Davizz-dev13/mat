@@ -946,7 +946,35 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 var NAVK=null,NAVS={};
 function navMark(){ var y=window.scrollY||0; if(NAVK) NAVS[NAVK]=y; var s=history.state, rev=!!(s&&s.matk), k=rev?s.matk:('k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)); if(!rev){ try{ history.replaceState({matk:k},''); }catch(e){} } NAVK=k; return rev&&NAVS[k]>0?NAVS[k]:0; }
 function navRestore(y){ if(!y) return; var n=0; (function f(){ if(n>0&&window.scrollY>4) return; var mx=document.documentElement.scrollHeight-window.innerHeight; if(mx>=y-2||n>=14){ window.scrollTo(0,Math.max(0,Math.min(y,mx))); return; } n++; setTimeout(f,80); })(); }
-function route(){ var y=navMark(); route0(); navRestore(y); }
+// Timeline mounts on its own route, with the normal MAT shell and history.
+var TIME_STATE=null, TIME_LOAD=null;
+function isMachineTime(){return /^#\/maquina-del-tiempo(?:\/)?(?:\?|$)/.test(location.hash);}
+function stopMachineTime(){if(TIME_STATE){if(TIME_STATE.unmount) TIME_STATE.unmount(); TIME_STATE=null;}}
+function loadMachineTime(){
+  if(TIME_LOAD) return TIME_LOAD;
+  var css=document.createElement('link'); css.rel='stylesheet'; css.href='maquina-del-tiempo/assets/mat-section.9ef7450b0488.css';
+  var style=new Promise(function(resolve,reject){css.onload=resolve;css.onerror=reject;});
+  document.head.appendChild(css);
+  TIME_LOAD=Promise.all([style,import('./maquina-del-tiempo/assets/mat-section.39c99ce2a2b4.js')]).then(function(z){return z[1];},function(e){css.remove();TIME_LOAD=null;throw e;});
+  return TIME_LOAD;
+}
+function machineTime(){
+  if(TIME_STATE&&TIME_STATE.node.isConnected) return;
+  var url=new URL(location.href);
+  if(url.searchParams.has('mat-time')){url.searchParams.delete('mat-time');history.replaceState(history.state,'',url);}
+  var en=window.MAT_LANG==='en';
+  set('<div class="mat-time"><a class="mt-back" data-noi18n href="#/secciones"><span aria-hidden="true">←</span> '+(en?'Back to Sections':'Volver a Secciones')+'</a><div class="mt-mount" data-noi18n lang="es"><p>Cargando la Máquina del tiempo…</p></div></div>',en?'Time Machine':'Máquina del tiempo');
+  var t={node:app.querySelector('.mt-mount'),unmount:null}; TIME_STATE=t;
+  loadMachineTime().then(function(mod){
+    if(t!==TIME_STATE||!t.node.isConnected||!isMachineTime()) return;
+    t.unmount=mod.mountMachineTime(t.node);
+    if(document.activeElement===document.body||app.contains(document.activeElement)) app.focus({preventScroll:true});
+  },function(){
+    if(t!==TIME_STATE||!t.node.isConnected||!isMachineTime()) return;
+    t.node.textContent='No se pudo cargar la Máquina del tiempo. Vuelve a Secciones e inténtalo de nuevo.';
+  });
+}
+function route(){ var y=navMark(); if(isMachineTime()) return machineTime(); stopMachineTime(); route0(); navRestore(y); }
 function AX(p){return {p:p,I:I,BY:BY,P:P,set:set,crumbs:crumbs,isFav:isFav,notfound:notfound};}
 function route0(){
   var h=location.hash.replace(/^#\/?/,''),path=h.split('?')[0],p=path.split('/').filter(Boolean);
