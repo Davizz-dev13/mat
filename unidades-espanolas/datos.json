@@ -959,7 +959,7 @@
       "date": "1954 · Primer salto",
       "type": "Brigada «Almogávares» VI de Paracaidistas",
       "intro": "La historia de las primeras Banderas Paracaidistas y de la brigada que heredó sus tradiciones.",
-      "image": "bripac-guion.png",
+      "image": "foto-bripac-2022.jpg",
       "facts": [
         [
           "Historia",
@@ -1012,6 +1012,7 @@
         ]
       ],
       "extras": [
+        "bripac-guion.png",
         "cuartel-alcala.png"
       ],
       "story": [
@@ -3016,7 +3017,7 @@
       "date": "1649 · Origen histórico",
       "type": "Regimiento de Caballería",
       "intro": "Una historia que arranca con el Tercio de Caballería de Flandes y se reconoce hoy en la colección museográfica Farnesio.",
-      "image": "",
+      "image": "foto-caballeria-farnesio.jpg",
       "facts": [
         [
           "Una colección, no un inventario",
@@ -3400,7 +3401,7 @@
       "date": "1711 · Antigüedad oficial",
       "type": "Arma del Ejército de Tierra",
       "intro": "Historia del Arma de Ingenieros y de su patrimonio. No es la ficha de un regimiento concreto.",
-      "image": "",
+      "image": "foto-ingenieros-academia-1909.jpg",
       "facts": [
         [
           "Arma, Academia y regimiento",
@@ -3496,7 +3497,7 @@
       "date": "1509 · Antecedentes históricos",
       "type": "Regimiento de Infantería",
       "intro": "Las distintas denominaciones del regimiento y las distinciones documentadas de su historia.",
-      "image": "",
+      "image": "foto-soria-9.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3550,7 +3551,7 @@
       "date": "1632 · Antecedente histórico",
       "type": "Regimiento de Infantería",
       "intro": "De la Coronelía de Guardas del Rey al nombre de Inmemorial, a través de su historial y enseñas.",
-      "image": "",
+      "image": "foto-inmemorial-guion-2018.jpg",
       "facts": [
         [
           "Escudo",
@@ -3641,7 +3642,7 @@
       "date": "1717 · Origen de la enseñanza",
       "type": "Centro docente militar",
       "intro": "De la Academia de Guardias Marinas de Cádiz a la inauguración de la Escuela Naval Militar en Marín.",
-      "image": "",
+      "image": "foto-escuela-naval-marin.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3759,6 +3760,54 @@
     }
   ],
   "media": {
+    "foto-escuela-naval-marin.jpg": {
+      "alt": "Guardiamarinas formados ante la tribuna de la Escuela Naval Militar de Marín",
+      "by": "Carronada",
+      "lic": "CC BY-SA 2.5 España",
+      "license": "https://creativecommons.org/licenses/by-sa/2.5/es/",
+      "source": "https://commons.wikimedia.org/wiki/File:Xura_de_bandeira_e_entrega_de_reais_despachos_na_Escola_Naval_Militar_de_Mar%C3%ADn.jpg",
+      "caption": "Jura de bandera y entrega de Reales Despachos en la Escuela Naval Militar de Marín. Imagen reducida."
+    },
+    "foto-inmemorial-guion-2018.jpg": {
+      "alt": "Entrega del guion del Regimiento Inmemorial del Rey a su asociación de veteranos",
+      "by": "Ministerio de Defensa · Ejército de Tierra · Regimiento Inmemorial del Rey n.º 1",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Madrid/rinf1/Noticias/2018/87.html?__locale=es",
+      "caption": "El coronel José Javier Fabón Zurita entrega el guion del Regimiento de Infantería «Inmemorial del Rey» n.º 1 a Santiago Santos, presidente de su asociación de veteranos, durante el Día de la Unidad. Reseña publicada el 23 de octubre de 2018."
+    },
+    "foto-soria-9.jpg": {
+      "alt": "Integrantes del Regimiento Soria en formación con guiones y banderines",
+      "by": "Ministerio de Defensa · Ejército de Tierra · Regimiento Soria",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Las_Palmas/ril9/Noticias/2021/512_Aniversario_Regimiento_Soria_9.html?__locale=es",
+      "caption": "Guiones y banderines en la formación del Regimiento de Infantería «Soria» n.º 9 durante su 512.º aniversario, 19 de mayo de 2021."
+    },
+    "foto-ingenieros-academia-1909.jpg": {
+      "alt": "Retrato de grupo de la Academia de Ingenieros en Guadalajara",
+      "by": "Jules David",
+      "lic": "Dominio público",
+      "license": "https://commons.wikimedia.org/wiki/File:Guadalajara%2C_Academia_de_Ingenieros_(J_David%2C_1909).jpg#Licensing",
+      "source": "https://commons.wikimedia.org/wiki/File:Guadalajara%2C_Academia_de_Ingenieros_(J_David%2C_1909).jpg",
+      "caption": "Retrato de grupo en la Academia de Ingenieros de Guadalajara, 1909. Imagen reducida."
+    },
+    "foto-caballeria-farnesio.jpg": {
+      "alt": "Escolta del estandarte del Regimiento de Caballería Farnesio durante la parada militar",
+      "by": "Javier Lazagabaster · Ministerio de Defensa · Ejército de Tierra · Regimiento Farnesio",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Valladolid/farnesio12/Noticias/2016/aniversario2016.html",
+      "caption": "Entrada del estandarte del Regimiento de Caballería «Farnesio» n.º 12 en la parada de su 367.º aniversario, 7 de marzo de 2016."
+    },
+    "foto-bripac-2022.jpg": {
+      "alt": "Compañía paracaidista desfilando a pie por Madrid",
+      "by": "Ministerio de Defensa · Ejército de Tierra · BRIPAC",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Madrid/bripacii/Noticias/2022/2022_17_Desfile_DFN_22.html",
+      "caption": "Compañía del Grupo Logístico VI de Paracaidistas, de la BRIPAC, en el desfile del 12 de octubre de 2022 en Madrid. Reseña publicada el 19 de octubre de 2022."
+    },
     "foto-ingenieros-7-2024.jpg": {
       "alt": "Compañía de Apoyo del Regimiento de Ingenieros n.º 7 en formación durante una ceremonia",
       "by": "Ministerio de Defensa · Ejército de Tierra · Regimiento de Ingenieros n.º 7",
