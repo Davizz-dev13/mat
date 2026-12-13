@@ -1,7 +1,7 @@
-import {view,scope,followJump,changeMap} from './vista.mjs?v=topic-release-20261213';
+import {view,scope,followJump,changeMap} from './vista.mjs?v=ingenieros-release-20261213';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
 const css=new URL('./vista.css?v=15',here).href;
-const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=13':name==='visual.json'?'?v=10':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
+const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=16':name==='visual.json'?'?v=11':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
 let pending;
 export function route(app,{set}){
  const current=location.hash,slug=current.split('?')[0].split('/')[2]||'',params=new URLSearchParams(current.split('?')[1]||''),filter=params.get('rama')||'';

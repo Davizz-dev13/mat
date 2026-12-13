@@ -499,6 +499,22 @@
     "farnesio-memorial-distinciones": [
       "Memorial de Infantería n.º 91 · 75.º aniversario del 4.º Tercio",
       "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Toledo/acinf/Memorial_Infanteria/Memorial_Infanteria_91/2_Herencia_Articulo_Institucional.pdf"
+    ],
+    "ingenieros1711": [
+      "Ejército de Tierra · Antigüedad del Arma y Cuerpo de Ingenieros",
+      "https://ejercito.defensa.gob.es/unidades/Madrid/acing/Noticias/2020/08_17ani.html"
+    ],
+    "ingenierosR7": [
+      "Ejército de Tierra · Aniversario del Regimiento de Ingenieros n.º 7",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/ring7/Noticias/2023/006_Aniversario.html"
+    ],
+    "ingenierosAcademiaHist": [
+      "Ejército de Tierra · Historial de la Academia de Ingenieros",
+      "https://ejercito.defensa.gob.es/unidades/Madrid/acing/Historial/index.html"
+    ],
+    "ingenierosR7-2022": [
+      "Ejército de Tierra · Reseña histórica del Regimiento de Ingenieros n.º 7",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/ring7/Noticias/2022/005_Aniversario.html"
     ]
   },
   "units": [
@@ -3283,6 +3299,102 @@
         ]
       },
       "identity": "ident-regulares-compartido.png"
+    },
+    {
+      "id": "ingenieros",
+      "branch": "tierra",
+      "name": "Arma de Ingenieros",
+      "index": "20",
+      "date": "1711 · Antigüedad oficial",
+      "type": "Arma del Ejército de Tierra",
+      "intro": "Historia del Arma de Ingenieros y de su patrimonio. No es la ficha de un regimiento concreto.",
+      "image": "",
+      "facts": [
+        [
+          "Arma, Academia y regimiento",
+          "La historia del Arma empieza en 1711. La Academia, fundada en 1803, y el Regimiento de Ingenieros n.º 7 tienen sus propios historiales.",
+          [
+            "ingenieros1711",
+            "ingenierosAcademiaHist",
+            "ingenierosR7"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1711",
+          "El Cuerpo de Ingenieros",
+          "Felipe V aprobó el proyecto de organización del Cuerpo propuesto por Jorge Próspero de Verboom. El Ejército de Tierra considera el 17 de abril de 1711 como su fecha de antigüedad.",
+          [
+            "ingenieros1711"
+          ]
+        ],
+        [
+          "1803",
+          "Primera Academia en Alcalá de Henares",
+          "La Academia abrió sus puertas el 1 de septiembre de 1803 en Alcalá de Henares.",
+          [
+            "ingenierosAcademiaHist"
+          ]
+        ],
+        [
+          "1833",
+          "Traslado a Guadalajara",
+          "La Academia se instaló en la antigua fábrica de Paños de Guadalajara por Real Orden de 13 de septiembre de 1833.",
+          [
+            "ingenierosAcademiaHist"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "ingenieros-7",
+      "branch": "tierra",
+      "name": "Regimiento de Ingenieros n.º 7",
+      "index": "21",
+      "date": "1802 · Referencia histórica",
+      "type": "Regimiento de Ingenieros",
+      "intro": "Recorrido por los orígenes, los traslados y las condecoraciones documentadas del regimiento.",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1802",
+          "Regimiento Real de Zapadores Minadores",
+          "El historial conmemorativo sitúa su origen en el Regimiento Real de Zapadores Minadores, cuya creación aprobó Carlos IV el 5 de septiembre de 1802.",
+          [
+            "ingenierosR7"
+          ]
+        ],
+        [
+          "1910",
+          "De Logroño a Ceuta",
+          "La reseña del regimiento fecha en 1910 su traslado de Logroño a Ceuta.",
+          [
+            "ingenierosR7-2022"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Dos Laureadas Colectivas",
+            "Reseña del Ejército de Tierra · 2023",
+            "La reseña conmemorativa de 2023 recuerda las dos Laureadas Colectivas concedidas al regimiento. No identifica aquí las fechas de las concesiones.",
+            "laureada-colectiva.jpg",
+            [
+              "ingenierosR7",
+              "medBoe"
+            ]
+          ]
+        ]
+      },
+      "parent": "ingenieros"
     }
   ],
   "media": {
@@ -3574,7 +3686,7 @@
       "lic": "Disposición oficial · art. 13",
       "license": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
       "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
-      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). Diseño reglamentario; no representa una medalla concedida a una persona concreta."
     },
     "laureada-colectiva.jpg": {
       "alt": "Lámina del BOE de la corbata de la Laureada Colectiva sobre una enseña",

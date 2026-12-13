@@ -563,7 +563,7 @@
       "lic": "Condiciones de reutilización del BOE",
       "license": "https://www.boe.es/informacion/aviso_legal/",
       "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
-      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). Diseño reglamentario; no representa una medalla concedida a una persona concreta."
     },
     "mat-ficha-g36.jpg": {
       "caption": "HK G36 de referencia · convertido y reducido.",
@@ -628,6 +628,30 @@
       "lic": "CC BY-SA 3.0 AU",
       "license": "https://creativecommons.org/licenses/by-sa/3.0/au/",
       "alt": "Pilatus PC-21"
+    },
+    "reuse-mat-vamtac.jpg": {
+      "alt": "URO VAMTAC",
+      "caption": "Variante ST5 blindada como referencia visual de la familia VAMTAC · versión JPEG reducida.",
+      "by": "MNC NE Public Affairs Office",
+      "source": "https://commons.wikimedia.org/wiki/File:VAMTAC_ST5_blindado_Ej%C3%A9rcito_espa%C3%B1ol.jpg",
+      "lic": "CC BY 2.0",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    "reuse-mat-leopard2e.jpg": {
+      "alt": "Leopard 2E",
+      "caption": "Imagen de la ficha de MAT · versión JPEG reducida.",
+      "by": "Oscar in the middle",
+      "source": "https://commons.wikimedia.org/wiki/File:Leopardo_2E._zaragoza_1.jpg",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "reuse-mat-vec-m1.jpg": {
+      "alt": "VEC-M1",
+      "caption": "Imagen de la ficha de MAT · versión JPEG reducida.",
+      "by": "Javier Perez Montes",
+      "source": "https://commons.wikimedia.org/wiki/File:Desfile_terrestre_del_12_de_octubre_2022_5.jpg",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
     }
   },
   "uniformPlates": [
@@ -1314,6 +1338,33 @@
       "kind": "helicopteros",
       "source": "https://commons.wikimedia.org/wiki/File:NH90_-_RIAT_2018_(45206723701).jpg",
       "type": "Helicóptero militar utilitario medio"
+    },
+    {
+      "id": "l-uro-vamtac",
+      "title": "URO VAMTAC",
+      "branch": "tierra",
+      "kind": "terrestres",
+      "type": "Vehículo ligero",
+      "media": "reuse-mat-vamtac.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VAMTAC_ST5_blindado_Ej%C3%A9rcito_espa%C3%B1ol.jpg"
+    },
+    {
+      "id": "t-leopard-2e",
+      "title": "Leopard 2E",
+      "branch": "tierra",
+      "kind": "terrestres",
+      "type": "Carro de combate",
+      "media": "reuse-mat-leopard2e.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Leopardo_2E._zaragoza_1.jpg"
+    },
+    {
+      "id": "b-vec-m1",
+      "title": "VEC-M1",
+      "branch": "tierra",
+      "kind": "terrestres",
+      "type": "Vehículo de exploración",
+      "media": "reuse-mat-vec-m1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Desfile_terrestre_del_12_de_octubre_2022_5.jpg"
     }
   ]
 }
