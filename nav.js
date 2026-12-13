@@ -40,6 +40,7 @@ function secItems(){
   else ORDER.forEach(function(k){ by[k]=null; });
   by['#/debate']=EN()?'Debate & feedback':'Debate y feedback';
   if(by['#/radar']==='Radar aéreo'||by['#/radar']==null) by['#/radar']='Radar aéreo';
+  by['/maquina-del-tiempo/']=EN()?'Time Machine':'Máquina del tiempo';
   var keys=ORDER.filter(function(k){ return k in by; }).concat(Object.keys(by).filter(function(k){ return ORDER.indexOf(k)<0; }));
   if(window.MAT_FUERZAS!==false){ keys.splice(Math.min(1,keys.length),0,'#/fuerzas'); by['#/fuerzas']=t('fz'); }
   return keys.map(function(k){ var tt=by[k]; if(EN()&&SEN[k]) tt=SEN[k]; if(!tt) tt=k.slice(2);
