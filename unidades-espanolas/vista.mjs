@@ -47,7 +47,7 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const unitVisual=data.visual.filter(x=>x.unit===u?.id);
  const shown={uniformes:selectedVisual(unitVisual,'vestimenta'),vehiculos:selectedVisual(unitVisual,'armamento').filter(x=>x.kind==='vehiculos'),armamento:selectedVisual(unitVisual,'armamento').filter(x=>x.kind!=='vehiculos')};
  const categories=[['uniformes','Uniforme'],['armamento','Armamento'],['medallas','Medallas'],['personal','Personal'],['museo','Museo'],['archivo','Archivo']];
- const tabs=[['historia','Historia'],...(children.length?[['formaciones',childLabel]]:[]),...categories.filter(([key])=>(['uniformes','armamento','medallas'].includes(key)||u?.exhibit?.[key]?.length)),...(reading?[['canciones','Cánticos']]:[])];
+ const tabs=[['historia','Historia'],...(u?.study?[['estudios','Estudios y acceso']]:[]),...(children.length?[['formaciones',childLabel]]:[]),...categories.filter(([key])=>(['uniformes','armamento','medallas'].includes(key)||u?.exhibit?.[key]?.length)),...(reading?[['canciones','Cánticos']]:[])];
  const active=topic==='vehiculos'?'armamento':tabs.some(([key])=>key===topic)?topic:'historia';
  const panel=(key,label,content)=>`<section class="un-topic-panel" id="un-topic-${key}" aria-label="${label}">${content}</section>`;
  const reference=(key,rows=u.exhibit?.[key]||[])=>`<div class="un-exhibit-items">${[...rows].sort((a,b)=>Number(!!b[3])-Number(!!a[3])).map(([title,period,body,media,keys])=>`<article class="un-exhibit${media?'':' un-exhibit-text'}">${media?fig(media,'un-exhibit-image'+(key==='medallas'?' un-medal-image':'')):''}<div class="un-exhibit-content"><p class="un-kicker">${h(period)}</p><h3>${h(title)}</h3><p>${h(body)}</p><div class="un-refs">${refs(keys)}</div></div></article>`).join('')}</div>`;
@@ -69,7 +69,9 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
   const [i,t,f]=cat,[key,docs,photos]=entries(f);const selected=docs.filter(x=>classify(x[0],f)===i), images=photos.filter(x=>classify(x.title,f)===i);
   return prefix+back(f,f==='armas'?'Armas':'Vehículos')+`<h3>${h(t)}</h3>`+(images.length?photoGrid(images,false):'')+(selected.length?reference(key,selected):'')+(!selected.length&&!images.length?'<p class="un-note">No hay documentación verificada de esta categoría en la ficha.</p>':'');
  };
+ const study=()=>{const x=u.study;return `<div class="un-study"><p class="un-kicker">${h(x.school)}</p><h2>${h(x.title)}</h2><p>${h(x.summary)}</p><div class="un-refs un-study-links">${link('Abrir o descargar el folleto oficial (PDF)',x.pdf,'un-ref')}${link('Ver el plan completo y los créditos',x.plan,'un-ref')}</div><h3>Asignaturas por curso · ${h(x.term)}</h3><p>Selección de asignaturas. En el plan oficial están todas, con sus créditos y carácter.</p><div class="un-study-courses">${x.courses.map((rows,i)=>`<details class="un-published-material"${i===0?' open':''}><summary>${i+1}.º curso</summary><ul>${rows.map(n=>`<li>${h(n)}</li>`).join('')}</ul></details>`).join('')}</div><h3>Ingreso en el Cuerpo Jurídico Militar</h3><p>${h(x.access)}</p><p>${h(x.scope)}</p><div class="un-refs">${link('BOE · Normas para los procesos de 2027',x.rules,'un-ref')}${link('BOE · Convocatoria de 2026 (referencia histórica)',x.call,'un-ref')}</div></div>`;};
  const exhibit=(key,label)=>{
+  if(key==='estudios')return study();
   if(key==='armamento')return unitKit();
   if(key==='medallas')return unitMedals();
   if(key!=='uniformes')return `<h2>${label}</h2>${reference(key)}`;

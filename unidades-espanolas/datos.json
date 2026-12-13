@@ -1781,6 +1781,45 @@
             ]
           ]
         ]
+      },
+      "study": {
+        "title": "Doble Grado en Derecho - Estudios Jurídico Militares",
+        "school": "Universidad Complutense de Madrid · Facultad de Derecho",
+        "term": "2026/2027",
+        "summary": "El doble grado combina la formación en Derecho con asignaturas jurídico-militares. La UCM cita el Cuerpo Jurídico Militar entre sus posibles salidas, sujeto a los requisitos de acceso correspondientes.",
+        "access": "El doble grado no da acceso automático al Cuerpo Jurídico Militar. Para ingresar en su Escala de Oficiales hay un proceso selectivo por concurso-oposición convocado por Defensa. Consulta las bases y los requisitos de la convocatoria que corresponda.",
+        "scope": "La Orden DEF/1585/2025 entra en vigor el 1 de enero de 2027 y se aplica a los procesos selectivos de 2027. Ese día queda derogada la Orden DEF/2454/2011, que es la que cita la convocatoria de 2026.",
+        "pdf": "https://derecho.ucm.es/data/cont/docs/titulaciones/2524.pdf",
+        "plan": "https://www.ucm.es/estudios/2026-27/grado-derechoyestudiosjuridicomilitares-plan",
+        "rules": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-575",
+        "call": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8619",
+        "courses": [
+          [
+            "Historia del Derecho Militar",
+            "Organización de las Fuerzas Armadas",
+            "Derecho Romano"
+          ],
+          [
+            "Derechos Fundamentales y Función Militar",
+            "Presupuesto y Fuerzas Armadas",
+            "Derecho Penal: Parte Especial"
+          ],
+          [
+            "Derecho Penal Militar",
+            "Derecho Disciplinario Militar",
+            "Derecho Internacional Humanitario"
+          ],
+          [
+            "Derecho Procesal Militar",
+            "Derecho Marítimo Militar",
+            "Contratación y Fuerzas Armadas"
+          ],
+          [
+            "Derecho Aeronáutico Militar",
+            "Derecho Notarial Militar",
+            "Seguridad Social de las Fuerzas Armadas"
+          ]
+        ]
       }
     },
     {
