@@ -8,7 +8,6 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const u=data.units.find(x=>x.id===selected);
  const index=()=>root('',branch);
  const hitos=(!branch||branch==='tierra')&&data.hitos?.length?`<section aria-labelledby="un-hitos"><h2 id="un-hitos">Hitos históricos</h2><div class="un-timeline">${data.hitos.map(x=>`<article class="un-event"><div class="un-kicker">${h(x.fecha)}</div><h3>${h(x.t)}</h3><p>${h(x.text)}</p><a class="un-link" href="#/batallas/${h(x.id)}">Ver la batalla paso a paso <span aria-hidden="true">›</span></a></article>`).join('')}</div></section>`:'';
- const photoOnly=new Set(['uniformes','vehiculos','armamento']);
  const shelfPath=(v='',k='')=>root('',branch,{vista:v,tipo:k});
  const unitTopic=(id,b,t)=>root(id,b,{tema:t});
  const selectedVisual=(items,cat)=>items.filter(x=>x.category===cat).sort((a,b)=>(a.year??9999)-(b.year??9999));
@@ -21,7 +20,13 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const kinds=[['','Todo'],['vehiculos','Vehículos'],['armas-de-fuego','Armas de fuego'],['pistolas','Pistolas']];
  const branchPhotos=data.visual.filter(x=>!branch||data.units.some(u=>u.id===x.unit&&u.branch===branch));
  const branchMedals=data.decorations.filter(x=>!branch||!x.branch||x.branch===branch);
- const stock=[['','Unidades',0],['vestimenta','Vestimenta',branchPhotos.filter(x=>x.category==='vestimenta').length],['armamento','Armamento histórico',branchPhotos.filter(x=>x.category==='armamento').length],['medallas','Medallas y condecoraciones',branchMedals.length]];
+ const plates=data.uniformPlates.filter(x=>!branch||x.branch===branch);
+ const stock=[['','Unidades',0],['vestimenta','Vestimenta',plates.length],['armamento','Armamento histórico',branchPhotos.filter(x=>x.category==='armamento').length],['medallas','Medallas y condecoraciones',branchMedals.length]];
+ const BOEPDF='https://www.boe.es/boe/dias/2025/02/07/pdfs/BOE-A-2025-2291.pdf';
+ const BOEORD='https://www.boe.es/buscar/act.php?id=BOE-A-2025-2291';
+ const plateCard=p=>`<article class="un-plate"><a class="un-plate-show" href="${h(img(p.media))}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar lámina: ${h(p.title)}"><img src="${h(img(p.media))}" alt="Lámina oficial: ${h(p.title)}${p.family?' ('+h(p.family)+')':''}" loading="lazy" decoding="async"></a><div class="un-plate-text"><h3>${h(p.title)}</h3><a class="un-plate-enlarge" href="${h(img(p.media))}" target="_blank" rel="noopener noreferrer" aria-label="Ampliar lámina: ${h(p.title)}">Ampliar ↗</a>${p.scope?`<p class="un-photo-context">${h(p.scope)}</p>`:''}${p.note?`<p>${h(p.note)}</p>`:''}<p class="un-media-caption">Lámina oficial recortada · BOE, p. ${p.printed}.</p><small>${link('Basado en datos de la Agencia Estatal Boletín Oficial del Estado','https://www.boe.es')} · ${link('Página de la orden',BOEPDF+'#page='+p.page)}</small></div></article>`;
+ const plateGroups=rows=>[...new Set(rows.map(p=>p.family))].map(f=>`<section class="un-visual-group" aria-label="${h(f||scope[branch])}">${f?`<h2 class="un-plate-family">${h(f)}</h2>`:''}<div class="un-plates">${rows.filter(p=>p.family===f).map(plateCard).join('')}</div></section>`).join('');
+ const overview=(b)=>{const rows=data.uniformPlates.filter(p=>p.branch===b); const top=({tierra:30,armada:52,aire:83,comunes:101})[b]; const sample=rows.find(p=>p.page===top);return `<a class="un-card un-boe-overview" href="${h(root('',b,{vista:'vestimenta'}))}"><img src="${h(img(sample.media))}" alt="" loading="lazy" decoding="async"><span class="un-card-body"><strong>${h(scope[b])}</strong><span class="un-sub">${rows.length} láminas oficiales</span><span class="un-card-go">Ver vestimenta <span aria-hidden="true">›</span></span></span></a>`;};
  const shelfNav=()=>`<nav class="un-filters un-shelf" aria-label="Catálogos">${stock.filter(([k,,n])=>!k||n).map(([k,l,n])=>`<a ${shelf===k?'aria-current="true" ':''}href="${h(shelfPath(k))}">${h(l)}${k?` <small>${n}</small>`:''}</a>`).join('')}</nav>`;
  const branches=()=>`<nav class="un-filters" aria-label="Ramas">${[['','Todas'],...Object.entries(scope)].map(([k,label])=>`<a ${branch===k?'aria-current="true" ':''}href="${h(root('',k,{vista:shelf,tipo:kind}))}">${h(label)}</a>`).join('')}</nav>`;
  const mapUrl=(n='')=>root('mapa',n);
@@ -33,17 +38,24 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const unitVisual=data.visual.filter(x=>x.unit===u?.id);
  const shown={uniformes:selectedVisual(unitVisual,'vestimenta'),vehiculos:selectedVisual(unitVisual,'armamento').filter(x=>x.kind==='vehiculos'),armamento:selectedVisual(unitVisual,'armamento').filter(x=>x.kind!=='vehiculos')};
  const categories=[['uniformes','Vestimenta'],['vehiculos','Vehículos'],['armamento','Armamento histórico'],['personal','Personal'],['museo','Museo'],['archivo','Archivo'],['medallas','Medallas']];
- const tabs=[['historia','Historia'],...categories.filter(([key])=>(shown[key]?.length||u?.exhibit?.[key]?.length)),...(reading?[['canciones','Cánticos']]:[])];
+ const tabs=[['historia','Historia'],...categories.filter(([key])=>(key==='uniformes'||shown[key]?.length||u?.exhibit?.[key]?.length)),...(reading?[['canciones','Cánticos']]:[])];
  const active=tabs.some(([key])=>key===topic)?topic:'historia';
  const panel=(key,label,content)=>`<section class="un-topic-panel" id="un-topic-${key}" aria-label="${label}"${key===active?'':' hidden'}>${content}</section>`;
  const reference=(key)=>`<div class="un-exhibit-items">${[...(u.exhibit?.[key]||[])].sort((a,b)=>Number(!!b[3])-Number(!!a[3])).map(([title,period,body,media,keys])=>`<article class="un-exhibit${media?'':' un-exhibit-text'}">${media?fig(media,'un-exhibit-image'+(key==='medallas'?' un-medal-image':'')):''}<div class="un-exhibit-content"><p class="un-kicker">${h(period)}</p><h3>${h(title)}</h3><p>${h(body)}</p><div class="un-refs">${refs(keys)}</div></div></article>`).join('')}</div>`;
  const exhibit=(key,label)=>{
-  const archive=photoOnly.has(key), photos=shown[key]?.length, prior=u.exhibit?.[key]?.length;
-  const priorNote=key==='uniformes'&&u.id==='tercio-armada'?'<p class="un-exhibit-note">Láminas de la Orden de 2016 para comparar tipos de uniforme y una estampa de 1862. No es una guía de uniformidad vigente.</p>':'';
-  if(!archive)return `<h2>${label}</h2>${reference(key)}`;
-  return `<h2>${label}</h2>${photos?chronology(shown[key],false):''}${prior?`<details class="un-published-material"${photos?'':' open'}><summary>Documentación de la ficha (${prior})</summary>${priorNote}${reference(key)}</details>`:''}`;
+  if(key!=='uniformes'){
+   if(!['vehiculos','armamento'].includes(key))return `<h2>${label}</h2>${reference(key)}`;
+   const photos=shown[key]?.length, prior=u.exhibit?.[key]?.length;
+   return `<h2>${label}</h2>${photos?chronology(shown[key],false):''}${prior?`<details class="un-published-material"${photos?'':' open'}><summary>Documentación de la ficha (${prior})</summary>${reference(key)}</details>`:''}`;
+  }
+  const sampleKey=u.branch==='armada'?(u.id==='tercio-armada'?67:52):({tierra:30,aire:83,comunes:101})[u.branch];
+  const p=data.uniformPlates.find(x=>x.page===sampleKey);
+  const prior=u.exhibit?.uniformes?.length;
+  const past=shown.uniformes;
+  const docs=prior||past.length?`<details class="un-published-material un-dress-history"><summary>Documentación histórica${prior?` (${prior} referencias)`:''}</summary><p class="un-exhibit-note">Material histórico de la unidad. No forma parte de las láminas de uniformidad de 2025.</p>${past.length?chronology(past,false):''}${prior?reference('uniformes'):''}</details>`:'';
+  return `<h2>Vestimenta oficial de la rama</h2><p>Esta lámina corresponde a ${h(scope[u.branch])}; no representa necesariamente un uniforme propio de ${h(u.name)}.</p><div class="un-plates un-plates-sample">${plateCard(p)}</div><p><a class="un-link" href="${h(root('',u.branch,{vista:'vestimenta'}))}">Ver todas las láminas de ${h(scope[u.branch])} ›</a></p>${docs}`;
  };
- const head=`<div class="un-bar">${review?'<span>M.A.T. / Vista de revisión</span>':'<a href="#/secciones">← Secciones</a>'}<span>Archivo histórico</span></div>`;
+ const head=`<div class="un-bar">${review?'<span>M.A.T. / Vista de revisión</span>':'<a href="#/secciones">← Secciones</a>'}<span>${shelf==='vestimenta'?'Uniformidad oficial':'Archivo histórico'}</span></div>`;
  if(selected==='mapa'&&map){
   const places=map.places, active=places.find(p=>p.n===point);
   const opts=data.units.filter(u=>places.some(p=>p.units.includes(u.id))).map(u=>`<option value="${h(u.id)}">${h(u.name)}</option>`).join('');
@@ -51,6 +63,12 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
   const markers=places.map(p=>{const [x,y]=p.xy,[dx,dy,align]=p.label;return `<a class="un-map-pin${active?.n===p.n?' is-selected':''}" href="${h(mapUrl(p.n))}" data-map-item="${h(p.units.join(' '))}" data-map-pin="${h(p.n)}" aria-label="${h(p.name+', '+p.date)}"><circle cx="${x}" cy="${y}" r="19"/><text x="${x}" y="${y+5}" text-anchor="middle">${h(p.n)}</text><text class="un-pin-name" x="${x+dx+(dx>0?9:-9)}" y="${y+dy}" text-anchor="${align}">${h(p.name)}</text></a>`;}).join('');
   const list=places.map(p=>{const key=(map.sources||{})[p.source]||data.sources[p.source];return `<article class="un-place${active?.n===p.n?' is-selected':''}" id="lugar-${h(p.n)}" data-map-item="${h(p.units.join(' '))}"><span class="un-place-n">${h(p.n)}</span><div><p class="un-kicker">${h(p.kind)} · ${h(p.date)}</p><h3>${h(p.name)}</h3><p>${h(p.summary)}</p><div class="un-place-links">${p.units.map(id=>`<a class="un-link" href="${h(root(id,''))}">${h(data.units.find(u=>u.id===id)?.name)} <span aria-hidden="true">›</span></a>`).join('')}${link(key[0],key[1],'un-ref')}</div></div></article>`;}).join('');
   return `${head}<div class="un-back"><a href="${h(index())}">← Volver a las fichas</a></div><header class="un-detail-head"><p class="un-kicker">España · Lugares con historia</p><h1>Mapa histórico</h1><p>Hitos fechados, antiguas sedes y museos. Cada punto señala un municipio, no una instalación militar.</p></header><div class="un-map-controls"><label for="un-map-unidad">Filtrar por unidad</label><select id="un-map-unidad"><option value="">Todas las fichas con hitos</option>${opts}</select><p role="status" data-map-count>${places.length} lugares históricos</p></div><div class="un-map-layout"><figure class="un-map-figure"><svg class="un-map" viewBox="70 20 460 375" role="group" aria-label="Mapa histórico de España, con siete lugares a escala municipal"><defs><clipPath id="un-map-clip"><rect x="70" y="20" width="460" height="375" rx="8"/></clipPath></defs><g clip-path="url(#un-map-clip)"><rect class="un-map-sea" x="70" y="20" width="460" height="375"/>${mapPaths}<rect class="un-map-inset" x="450" y="308" width="70" height="57" rx="4"/><path class="un-land-spain" d="${h(map.canarias)}"/><text class="un-inset-label" x="485" y="356" text-anchor="middle">Canarias</text>${markers}</g></svg><figcaption>Contornos actuales simplificados, no fronteras históricas. ${link('Natural Earth','https://www.naturalearthdata.com/about/terms-of-use/')} · Centro municipal: GeoNames.</figcaption></figure><section class="un-places" aria-label="Lugares del mapa">${list}</section></div>`;
+ }
+ if(!u&&shelf==='vestimenta'){
+  const contents=branch?plateGroups(plates):`<div class="un-grid un-uniform-overview">${Object.keys(scope).map(overview).join('')}</div>`;
+  const prior=selectedVisual(branchPhotos,'vestimenta');
+  const history=prior.length?`<details class="un-published-material un-dress-history"><summary>Documentación histórica (${prior.length} imágenes)</summary><p class="un-exhibit-note">Material de archivo con sus créditos, separado de las láminas oficiales.</p>${chronology(prior,true)}</details>`:'';
+  return `${head}<header class="un-detail-head"><p class="un-kicker">Uniformidad oficial · ${h(scope[branch]||'Todas las ramas')}</p><h1>Vestimenta</h1><p>Láminas de composición de la Orden DEF/114/2025. Escoge una rama para ver sus uniformes por modalidad.</p></header>${branches()}${shelfNav()}<p class="un-counter">${link('Orden DEF/114/2025 en el BOE',BOEORD)} · ${link('Condiciones de reutilización','https://www.boe.es/informacion/aviso_legal/')}</p><p class="un-counter">${plates.length} láminas</p>${contents}${history}`;
  }
  if(!u&&shelf){
   const isMed=shelf==='medallas', rows=isMed?[]:selectedVisual(branchPhotos,shelf), options=kinds.filter(([k])=>!k||rows.some(x=>x.kind===k)), chosen=options.some(([k])=>k===kind)?kind:'', visible=chosen?rows.filter(x=>x.kind===chosen):rows;

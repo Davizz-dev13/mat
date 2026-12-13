@@ -50,6 +50,44 @@
       },
       "show": [
         "flood"
+      ],
+      "mk": [
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            39,
+            40
+          ],
+          "n": "Flotilla neerlandesa",
+          "rot": 0,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            52,
+            39
+          ],
+          "n": "",
+          "rot": -5,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            61,
+            39
+          ],
+          "n": "",
+          "rot": 6,
+          "ly": 22,
+          "fs": 10
+        }
       ]
     },
     {
@@ -65,6 +103,44 @@
       "view": "aislamiento",
       "show": [
         "flood"
+      ],
+      "mk": [
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            39,
+            40
+          ],
+          "n": "Flotilla neerlandesa",
+          "rot": 0,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            52,
+            39
+          ],
+          "n": "",
+          "rot": -5,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            61,
+            39
+          ],
+          "n": "",
+          "rot": 6,
+          "ly": 22,
+          "fs": 10
+        }
       ]
     },
     {
@@ -95,20 +171,107 @@
       "show": [
         "flood"
       ],
-      "tema": "nieve"
+      "tema": "nieve",
+      "mk": [
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            50,
+            37
+          ],
+          "n": "Flotilla neerlandesa",
+          "rot": 0,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            62,
+            36
+          ],
+          "n": "",
+          "rot": 4,
+          "ly": 22,
+          "fs": 10
+        }
+      ]
     },
     {
       "id": "salida",
       "t": "Quién hizo posible la salida",
       "h": "Diciembre de 1585",
-      "txt": "La síntesis de Leiden describe la retirada de embarcaciones ante el riesgo de quedar atrapadas y el paso de los soldados por el hielo. La ficha del Rijksmuseum atribuye el salvamento al conde de Mansfeld. La crónica española presta más atención a la helada y a la lectura religiosa. No hace falta elegir un único protagonista para explicar por qué se recuerdan versiones distintas.",
+      "txt": "La síntesis de Leiden describe la retirada de embarcaciones ante el riesgo de quedar atrapadas y el paso de los soldados por el hielo. La ficha del Rijksmuseum atribuye el salvamento al conde de Mansfeld. La crónica española presta más atención a la helada y a la lectura religiosa. No hace falta elegir un único protagonista para explicar por qué se recuerdan versiones distintas. La flecha representa la retirada río abajo, sin reconstruir la derrota exacta de cada barco. En los relatos citados no se confirma que ardieran embarcaciones.",
       "src": [
         "leiden",
         "coloma",
         "rijks"
       ],
       "view": "auxilio",
-      "show": []
+      "show": [
+        "flood"
+      ],
+      "tema": "nieve",
+      "mk": [
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            41,
+            36
+          ],
+          "n": "",
+          "rot": 0,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            52,
+            36
+          ],
+          "n": "",
+          "rot": 5,
+          "ly": 22,
+          "fs": 10
+        },
+        {
+          "k": "vela1585",
+          "c": "estados",
+          "ll": [
+            62,
+            35
+          ],
+          "n": "",
+          "rot": -5,
+          "ly": 22,
+          "fs": 10
+        }
+      ],
+      "ar": [
+        {
+          "s": "estados",
+          "k": "sea",
+          "p": [
+            [
+              39,
+              38
+            ],
+            [
+              34,
+              39
+            ],
+            [
+              28,
+              38
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "memoria",
@@ -234,10 +397,10 @@
       "det"
     ],
     "auxilio": [
-      49,
-      6,
-      91,
-      48,
+      23,
+      12,
+      80,
+      55,
       "det"
     ],
     "recuerdo": [
@@ -473,9 +636,17 @@
     [
       "<rect x=\"-11\" y=\"-6\" width=\"22\" height=\"12\" fill=\"#c9d3d6\" stroke=\"#5c7794\"/>",
       "Agua o hielo (representación simbólica)"
+    ],
+    [
+      "<path d=\"M-10,2 Q0,5 10,1 L7,5 H-7 Z M0,1 V-8 M-5,-6 H4 L3,0 H-4 Z\" fill=\"#e4d9b6\" stroke=\"#314e6a\" stroke-width=\"1.2\"/>",
+      "Miniatura: embarcación de época, sin identificar"
+    ],
+    [
+      "<path d=\"M10,0 H-10 M-5,-4 L-11,0 L-5,4\" fill=\"none\" stroke=\"#314e6a\" stroke-width=\"2\"/>",
+      "Retirada de la flotilla (dirección esquemática)"
     ]
   ],
-  "credito": "Esquema de contexto. El agua y el hielo son simbólicos; no se representan posiciones ni itinerarios de tropas.",
+  "credito": "Esquema de contexto. Agua, hielo y miniaturas son simbólicos. No se conoce la posición o trayectoria de cada embarcación, ni las miniaturas indican cuántas había.",
   "caps": [
     {
       "s": 0,
@@ -493,11 +664,11 @@
   "vnote": {
     "region": "Mosa y Waal",
     "polder": "El pólder entre los ríos",
-    "inundacion": "Inundación simbólica",
-    "aislamiento": "Empel y la comarca",
+    "inundacion": "Cerco fluvial · Posiciones aproximadas",
+    "aislamiento": "Embarcaciones simbólicas · Sin recuento",
     "iglesia": "Empel: lugar de la tradición",
-    "hielo": "Helada simbólica",
-    "auxilio": "Bolduque y el auxilio",
+    "hielo": "El hielo amenaza a la flotilla",
+    "auxilio": "Retirada neerlandesa · Esquema sin escala",
     "recuerdo": "Empel y su memoria"
   },
   "fuerzas": {
@@ -543,6 +714,16 @@
           "La inundación del pólder está documentada; no se fija aquí el número de buques."
         ]
       ]
+    }
+  },
+  "lados": {
+    "estados": {
+      "c": "#314e6a",
+      "f": "#e4d9b6"
+    },
+    "flandes": {
+      "c": "#704b34",
+      "f": "#edddb5"
     }
   }
 }
