@@ -1006,7 +1006,7 @@ function route0(){
   if(p[0]==='unidades-espanolas'){
     var unHash=location.hash;
     set('<p class="sub" lang="es" data-noi18n>Cargando las fichas…</p>','Unidades españolas');
-    import('./unidades-espanolas/integrar.mjs?v=mat-fotos-fichas-r2-20261213').then(function(mod){if(location.hash===unHash)mod.route(app,{set:set});},function(){if(location.hash===unHash)set('<p lang="es" data-noi18n>No se pudo cargar la sección. <a href="#/secciones">Volver a Secciones</a>.</p>','Unidades españolas');});
+    import('./unidades-espanolas/integrar.mjs?v=mat-unidades-vistas-historicas-20261213').then(function(mod){if(location.hash===unHash)mod.route(app,{set:set});},function(){if(location.hash===unHash)set('<p lang="es" data-noi18n>No se pudo cargar la sección. <a href="#/secciones">Volver a Secciones</a>.</p>','Unidades españolas');});
     return;
   }
   if(p[0]==='modelos-3d') return m3d(p);
