@@ -403,6 +403,10 @@
     "aspaAniv": [
       "Veinte años de acrobacias · Revista Española de Defensa, junio de 2024",
       "https://www.defensa.gob.es/Galerias/gabinete/red/2024/06/p-38-41-red-417-aspa.pdf"
+    ],
+    "alcalaPrimeraBandera": [
+      "Historial de la Primera Bandera «Roger de Flor» · Ejército de Tierra",
+      "https://ejercito.defensa.gob.es/unidades/Madrid/bripacii/Organizacion/Bandera_Roger_de_Flor.html"
     ]
   },
   "units": [
@@ -828,9 +832,10 @@
         [
           "1954",
           "De un curso de salto a las primeras Banderas",
-          "El primer salto de las fuerzas paracaidistas de Tierra tuvo lugar el 23 de febrero de 1954. La Primera Bandera «Roger de Flor» se instaló ese año en el antiguo Cuartel del Príncipe de Alcalá de Henares. La Universidad de Alcalá conserva la historia del inmueble, hoy de uso universitario. La postal es anterior al periodo paracaidista.",
+          "El primer salto de las fuerzas paracaidistas de Tierra tuvo lugar el 23 de febrero de 1954. Ese año, la Primera Bandera «Roger de Flor» se instaló en el antiguo cuartel de Lepanto, en Alcalá de Henares, según el historial de la unidad. La postal del Cuartel del Príncipe muestra otro edificio de Alcalá antes de la etapa paracaidista, no el cuartel de Lepanto.",
           [
             "briHistoria",
+            "alcalaPrimeraBandera",
             "alcala"
           ]
         ],
