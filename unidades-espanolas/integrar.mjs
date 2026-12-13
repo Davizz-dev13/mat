@@ -1,7 +1,7 @@
-import {view,scope,followJump,changeMap} from './vista.mjs?v=mat-fotos-fichas-r2-20261213';
+import {view,scope,followJump,changeMap} from './vista.mjs?v=mat-fotos-aviacion-personas-20261213';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
-const css=new URL('./vista.css?v=16',here).href;
-const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=mat-fotos-fichas-r2-20261213':name==='visual.json'?'?v=11':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
+const css=new URL('./vista.css?v=17',here).href;
+const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=mat-fotos-aviacion-personas-20261213':name==='visual.json'?'?v=11':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
 // Presentation-only rule for Unidades; keep underlying records and historical map pins.
 const hiddenVesselIds=new Set(['elcano','peral','fragata-numancia-historica','corbeta-nautilus-historica']);
 let pending;

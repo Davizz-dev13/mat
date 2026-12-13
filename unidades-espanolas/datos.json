@@ -2710,7 +2710,7 @@
       "date": "1985 · Origen",
       "type": "Patrulla de exhibición",
       "intro": "La historia pública de la patrulla acrobática de ala fija del Ejército del Aire y del Espacio.",
-      "image": "aguila-vuelo.jpg",
+      "image": "foto-patrulla-aguila-equipo-2016.jpg",
       "facts": [
         [
           "Nacimiento y vínculo con la enseñanza",
@@ -2720,11 +2720,9 @@
           ]
         ],
         [
-          "Una imagen de archivo",
-          "La fotografía documenta una exhibición pública. No representa una composición actual ni tiene carácter operativo.",
-          [
-            "aguila40"
-          ]
+          "Una imagen de época",
+          "La fotografía reúne a la tripulación de pilotos de 2016 en la plataforma. No representa una composición actual ni tiene carácter operativo.",
+          []
         ]
       ],
       "extras": [],
@@ -2796,7 +2794,7 @@
       "date": "2003 · Creación",
       "type": "Patrulla de exhibición",
       "intro": "Una formación de exhibición en helicóptero. Su archivo público explica su origen y sus primeras presentaciones.",
-      "image": "aspa.jpg",
+      "image": "foto-patrulla-aspa-piloto-2013.jpg",
       "facts": [
         [
           "En qué se distingue",
@@ -3855,6 +3853,22 @@
       "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
       "source": "https://ejercito.defensa.gob.es/unidades/Melilla/tercio_gran_capitan1/Noticias/2024/013_CIVANIVERSARIO.html",
       "caption": "Desfile a pie del Tercio «Gran Capitán», 1.º de La Legión, en el 104.º aniversario fundacional. Reseña publicada el 30 de septiembre de 2024."
+    },
+    "foto-patrulla-aguila-equipo-2016.jpg": {
+      "alt": "Los ocho pilotos de la Patrulla Águila, con sus cascos, en la plataforma de su base en 2016",
+      "by": "Peng Chen",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Patrulla_Aguila_Pilot_Crew_(26664419636).jpg",
+      "caption": "La tripulación de pilotos de la Patrulla Águila en 2016. Imagen reducida que conserva la firma del autor."
+    },
+    "foto-patrulla-aspa-piloto-2013.jpg": {
+      "alt": "Un piloto de la Patrulla Aspa en la cabina de un helicóptero, con el parche de la patrulla en el hombro, en 2013",
+      "by": "Ejército del Aire · Ministerio de Defensa",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrulla_Aspa_(9543669855).jpg",
+      "caption": "Un piloto de la Patrulla Aspa en cabina, fotografía oficial de 2013. Imagen reducida que conserva el marco institucional original."
     },
     "juridico-alfereces-2017.jpg": {
       "alt": "Grupo de alféreces alumnos del Cuerpo Jurídico Militar y sus anfitriones en el Tribunal Militar Central",
