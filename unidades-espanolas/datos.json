@@ -451,6 +451,54 @@
     "jurBicornio": [
       "Bicornio de oficial, Reglamento de 1909 · Wallace CT, Wikimedia Commons",
       "https://commons.wikimedia.org/wiki/File:Sombrero_apuntado_oficial_cuerpo_Jur%C3%ADdico_de_la_Armada.png"
+    ],
+    "hist-gran-capitan": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/unidades/Melilla/tercio_gran_capitan1/Historial/index.html"
+    ],
+    "hist-duque-de-alba": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/tercio2/Historial/index.html"
+    ],
+    "hist-don-juan-de-austria": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/desfiles_actos/desfile_fiesta_nal_2014/Unidades_Participantes_2014/tercio_tercero_legion.html"
+    ],
+    "hist-alejandro-farnesio": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Toledo/acinf/Memorial_Infanteria/Memorial_Infanteria_91/2_Herencia_Articulo_Institucional.pdf"
+    ],
+    "hist-regulares-ceuta-54": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Historial/index.html"
+    ],
+    "hist-regulares-melilla-52": [
+      "Ejército de Tierra · Reseña histórica",
+      "https://ejercito.defensa.gob.es/unidades/Melilla/grm52/Historial/index.html"
+    ],
+    "expo-farnesio": [
+      "Diario Ronda · Exposición del 105 aniversario de La Legión",
+      "https://www.diarioronda.es/2025/09/16/ronda/la-legion-de-ronda-celebra-su-105-aniversario-con-una-exposicion-sobre-su-historia"
+    ],
+    "reg-col": [
+      "Ejército de Tierra · Colección histórica de la Sala-Museo de Regulares",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Sala_Museo_Especifico/index.html?__locale=es"
+    ],
+    "reg-mel-sala": [
+      "Ejército de Tierra · Uniformidad tradicional de los Regulares de Melilla",
+      "https://ejercito.defensa.gob.es/desfiles_actos/desfile_fiesta_nal_2013/Unidades_Participantes_2013/grupo_regulares_de_melilla.html"
+    ],
+    "escudo-ceuta54": [
+      "Ejército de Tierra · Descripción oficial del escudo",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Historial/escudo.html"
+    ],
+    "duque-condecoraciones": [
+      "Ejército de Tierra · Distinciones del 2.º Tercio",
+      "https://ejercito.defensa.gob.es/desfiles_actos/desfile_fiesta_nal_2010/unidades_participantes/tercio2.html"
+    ],
+    "farnesio-memorial-distinciones": [
+      "Memorial de Infantería n.º 91 · 75.º aniversario del 4.º Tercio",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Toledo/acinf/Memorial_Infanteria/Memorial_Infanteria_91/2_Herencia_Articulo_Institucional.pdf"
     ]
   },
   "units": [
@@ -500,6 +548,16 @@
           "La colección de Almería conserva la pistola Mauser de la fotografía. Aparece como objeto de época: permite comparar lo que queda en una vitrina con las banderas y uniformes que cuentan la historia de sus propietarios.",
           [
             "legCol"
+          ]
+        ],
+        [
+          "Los cuatro Tercios",
+          "Los Tercios «Gran Capitán», «Duque de Alba», «Don Juan de Austria» y «Alejandro Farnesio» tienen reseñas históricas propias.",
+          [
+            "hist-gran-capitan",
+            "hist-duque-de-alba",
+            "hist-don-juan-de-austria",
+            "hist-alejandro-farnesio"
           ]
         ]
       ],
@@ -1050,6 +1108,14 @@
             "regMuseo",
             "regHistoria"
           ]
+        ],
+        [
+          "Dos grupos e historiales distintos",
+          "Ceuta n.º 54 y Melilla n.º 52 conservan historiales y enseñas distintos. Sus distinciones se detallan por separado.",
+          [
+            "hist-regulares-ceuta-54",
+            "hist-regulares-melilla-52"
+          ]
         ]
       ],
       "extras": [
@@ -1157,7 +1223,7 @@
           [
             "Laureada Colectiva",
             "Condecoración colectiva",
-            "El historial de Regulares registra Laureadas Colectivas. La imagen muestra la corbata sobre una enseña según el reglamento, no la medalla individual ni un objeto atribuido al Grupo.",
+            "El historial de Regulares registra Laureadas Colectivas. La lámina muestra el diseño reglamentario de la corbata. No reproduce un ejemplar atribuido a la unidad.",
             "laureada-colectiva.jpg",
             [
               "regMed",
@@ -2903,6 +2969,320 @@
           ]
         ]
       }
+    },
+    {
+      "id": "gran-capitan",
+      "parent": "legion",
+      "branch": "tierra",
+      "name": "Tercio «Gran Capitán», 1.º de La Legión",
+      "index": "24",
+      "date": "1943 · Referencia histórica",
+      "type": "Tercio",
+      "intro": "",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1941",
+          "Primera enseña del 1.º Tercio",
+          "La entrega de la primera Enseña Nacional al 1.º Tercio tuvo lugar el 20 de junio de 1941. El historial la distingue de la del Tercio de Extranjeros.",
+          [
+            "hist-gran-capitan"
+          ]
+        ],
+        [
+          "1943",
+          "Nombre histórico",
+          "El historial del Tercio indica que el primero recibió el nombre «Gran Capitán» en 1943.",
+          [
+            "hist-gran-capitan"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Laureada a la I Bandera",
+            "1938 · Distinción colectiva",
+            "El historial cita la Cruz Laureada de San Fernando colectiva concedida a la I Bandera, publicada en el BOE del 11 de junio de 1938.",
+            "",
+            [
+              "hist-gran-capitan"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-gran-capitan.png"
+    },
+    {
+      "id": "duque-de-alba",
+      "parent": "legion",
+      "branch": "tierra",
+      "name": "Tercio «Duque de Alba», 2.º de La Legión",
+      "index": "25",
+      "date": "2017 · Referencia histórica",
+      "type": "Tercio",
+      "intro": "",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1970",
+          "Cuarta Enseña Nacional",
+          "El historial atribuye la donación de la cuarta enseña, entregada el 20 de septiembre de 1970, a la Cofradía del Cristo de la Buena Muerte.",
+          [
+            "hist-duque-de-alba"
+          ]
+        ],
+        [
+          "2017",
+          "Enseña Nacional",
+          "El historial recoge la entrega de una nueva Enseña Nacional donada por la Ciudad de Ceuta en 2017.",
+          [
+            "hist-duque-de-alba"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Distinciones colectivas del 2.º Tercio",
+            "Reseña del Ejército de Tierra · 2010",
+            "El historial del 2.º Tercio recoge cinco Cruces Laureadas de San Fernando y once Medallas Militares colectivas. La fuente enumera por separado los reconocimientos a título individual.",
+            "laureada-colectiva.jpg",
+            [
+              "duque-condecoraciones",
+              "medBoe"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-duque-de-alba.png"
+    },
+    {
+      "id": "don-juan-de-austria",
+      "parent": "legion",
+      "branch": "tierra",
+      "name": "Tercio «Don Juan de Austria», 3.º de La Legión",
+      "index": "26",
+      "date": "1939 · Referencia histórica",
+      "type": "Tercio",
+      "intro": "",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1939",
+          "Creación del tercer Tercio",
+          "La reseña histórica del Ejército de Tierra fecha la creación del tercer Tercio en diciembre de 1939.",
+          [
+            "hist-don-juan-de-austria"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Corbatas del guion del 3.º Tercio",
+            "Reseña histórica · 2014",
+            "La reseña del Ejército de Tierra recoge una Cruz Laureada de San Fernando y dos Medallas Militares colectivas entre las corbatas del guion.",
+            "",
+            [
+              "hist-don-juan-de-austria"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-don-juan-de-austria.png"
+    },
+    {
+      "id": "alejandro-farnesio",
+      "parent": "legion",
+      "branch": "tierra",
+      "name": "Tercio «Alejandro Farnesio», 4.º de La Legión",
+      "index": "27",
+      "date": "1950 · Referencia histórica",
+      "type": "Tercio",
+      "intro": "",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1950",
+          "Creación del cuarto Tercio",
+          "El Memorial de Infantería fecha su creación el 19 de octubre de 1950 en Villa Sanjurjo, Alhucemas.",
+          [
+            "hist-alejandro-farnesio"
+          ]
+        ],
+        [
+          "1958",
+          "Cambio de denominación",
+          "El Memorial de Infantería fecha el cambio a Tercio Sahariano «Alejandro Farnesio» el 1 de octubre de 1958.",
+          [
+            "hist-alejandro-farnesio"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Uniformes de la Sala Histórica Carazo",
+            "Fondos expuestos en 2025",
+            "La exposición de aniversario reunió uniformes de la Sala Histórica Carazo. La reseña no identifica las prendas de cada época.",
+            "",
+            [
+              "expo-farnesio"
+            ]
+          ]
+        ],
+        "museo": [
+          [
+            "Fondos históricos expuestos en Ronda",
+            "2025 · Exposición conmemorativa",
+            "La reseña menciona armas de museo, estandartes, medallas y uniformes. No identifica modelos ni atribuye una dotación al Tercio.",
+            "",
+            [
+              "expo-farnesio"
+            ]
+          ]
+        ],
+        "medallas": [
+          [
+            "Medallas de oro de Málaga y Ronda",
+            "Reconocimientos civiles · 2016 y 2021",
+            "El Memorial de Infantería documenta la Medalla de Oro de la Diputación de Málaga (2016) y la Medalla de Oro de Ronda (2021). Son reconocimientos civiles, no Medallas Militares.",
+            "",
+            [
+              "farnesio-memorial-distinciones"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-alejandro-farnesio.png"
+    },
+    {
+      "id": "regulares-ceuta-54",
+      "parent": "regulares",
+      "branch": "tierra",
+      "name": "Grupo de Regulares de Ceuta n.º 54",
+      "index": "28",
+      "date": "1985 · Referencia histórica",
+      "type": "Grupo de Regulares",
+      "intro": "",
+      "image": "",
+      "facts": [
+        [
+          "Escudo propio",
+          "El escudo del Grupo fue aprobado en 2007. Su campo azul alude al color de la faja y las dos lanzas recuerdan a las primeras unidades de Caballería de los Regulares.",
+          [
+            "escudo-ceuta54"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1985",
+          "El numeral 54",
+          "El historial de Ceuta documenta que el Grupo adoptó el número 54 en 1985 en memoria del Regimiento de Infantería Ceuta n.º 54.",
+          [
+            "hist-regulares-ceuta-54"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Uniformes de la colección histórica",
+            "Colección de Regulares",
+            "La Sala-Museo de Regulares de Ceuta expone uniformes representativos de distintas épocas.",
+            "",
+            [
+              "reg-col",
+              "hist-regulares-ceuta-54"
+            ]
+          ]
+        ],
+        "medallas": [
+          [
+            "Distinciones documentadas en la enseña",
+            "Recompensas colectivas de grupos históricos",
+            "El historial de Ceuta atribuye diez Cruces Laureadas y treinta y tres Medallas Militares colectivas a los grupos históricos de Tetuán n.º 1, Ceuta n.º 3 y Larache n.º 4.",
+            "",
+            [
+              "hist-regulares-ceuta-54"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-escudo-regulares-ceuta-54.png"
+    },
+    {
+      "id": "regulares-melilla-52",
+      "parent": "regulares",
+      "branch": "tierra",
+      "name": "Grupo de Regulares de Melilla n.º 52",
+      "index": "29",
+      "date": "2002 · Referencia histórica",
+      "type": "Grupo de Regulares",
+      "intro": "",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "2002",
+          "Nueva Enseña Nacional",
+          "El historial de Melilla recoge la entrega de la nueva Enseña Nacional en un acto celebrado en el parque Hernández en 2002.",
+          [
+            "hist-regulares-melilla-52"
+          ]
+        ],
+        [
+          "2011",
+          "Centenario del origen de Regulares",
+          "Los grupos de Melilla n.º 52 y Ceuta n.º 54 conmemoraron juntos el centenario de las primeras Fuerzas Regulares de Melilla.",
+          [
+            "hist-regulares-melilla-52"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Distinciones documentadas en la enseña",
+            "Distinciones colectivas",
+            "Su historial registra nueve Cruces Laureadas y treinta y tres Medallas Militares colectivas en la bandera de Melilla. No se suman a los datos de Ceuta en esta ficha.",
+            "",
+            [
+              "hist-regulares-melilla-52"
+            ]
+          ]
+        ],
+        "uniformes": [
+          [
+            "El sulham rojo y el uniforme de la Nuba",
+            "Uniformidad tradicional · reseña de 2013",
+            "La reseña documenta el sulham y la faja rojos de Melilla, el alquicel blanco y prendas de la Nuba como el tarbuch y la skara.",
+            "",
+            [
+              "reg-mel-sala"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-regulares-compartido.png"
     }
   ],
   "media": {
@@ -3202,7 +3582,7 @@
       "lic": "Disposición oficial · art. 13",
       "license": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
       "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=28",
-      "caption": "Corbata de la Laureada Colectiva · lámina del BOE de 2001, pág. 30544 (recorte). No reproduce una corbata concreta de Regulares."
+      "caption": "Corbata de la Laureada Colectiva · lámina del BOE de 2001, pág. 30544 (recorte). No reproduce una corbata de una unidad concreta."
     },
     "laureada1.jpg": {
       "alt": "Cruz Laureada de San Fernando con cuatro brazos rojos sobre una corona de laurel",
@@ -3267,6 +3647,54 @@
       "lic": "CC BY-SA 4.0",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Contenido_del_Botiqu%C3%ADn_de_Manila.JPG"
+    },
+    "ident-gran-capitan.png": {
+      "alt": "Emblema del Tercio «Gran Capitán» · miniatura PNG.",
+      "caption": "Emblema del Tercio «Gran Capitán» · miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_1st_Spanish_Legion_Tercio_Gran_Capitan.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-duque-de-alba.png": {
+      "alt": "Emblema del Tercio «Duque de Alba» · miniatura PNG.",
+      "caption": "Emblema del Tercio «Duque de Alba» · miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_2nd_Spanish_Legion_Tercio_Duke_of_Alba.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-don-juan-de-austria.png": {
+      "alt": "Emblema del Tercio «Don Juan de Austria» · miniatura PNG.",
+      "caption": "Emblema del Tercio «Don Juan de Austria» · miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_3rd_Spanish_Legion_Tercio_Don_Juan_de_Austria.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-alejandro-farnesio.png": {
+      "alt": "Emblema del Tercio «Alejandro Farnesio» · miniatura PNG.",
+      "caption": "Emblema del Tercio «Alejandro Farnesio» · miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_4th_Spanish_Legion_Tercio_Alexander_Farnese.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-regulares-compartido.png": {
+      "alt": "Emblema histórico común de Regulares; no es un escudo propio del Grupo de Melilla. Miniatura PNG.",
+      "caption": "Emblema histórico común de Regulares; no es un escudo propio del Grupo de Melilla. Miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Indigenous_Regular_Forces.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-escudo-regulares-ceuta-54.png": {
+      "alt": "Escudo del Grupo de Regulares de Ceuta n.º 54",
+      "caption": "Escudo del Grupo de Regulares de Ceuta n.º 54 · versión ilustrada, miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_of_the_54th_Regulares_Light_Infantry_Group.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
   },
   "staff": [
