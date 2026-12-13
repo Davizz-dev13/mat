@@ -1,0 +1,569 @@
+{
+  "visual": [
+    {
+      "unit": "legion",
+      "category": "vestimenta",
+      "kind": "",
+      "year": 2008,
+      "period": "2008 · Fecha del desfile",
+      "title": "Desfile: uniforme y gorrillo",
+      "media": "legion.jpg"
+    },
+    {
+      "unit": "regulares",
+      "category": "vestimenta",
+      "kind": "",
+      "year": 2014,
+      "period": "2014 · Fecha del desfile",
+      "title": "Desfile: tarbush y capa",
+      "media": "regulares-banda.jpg"
+    },
+    {
+      "unit": "regulares",
+      "category": "vestimenta",
+      "kind": "",
+      "year": null,
+      "period": "Época de la prenda sin identificar",
+      "title": "Gorra de plato de oficial conservada en museo",
+      "media": "regulares-prenda.jpg"
+    },
+    {
+      "unit": "academia-aire",
+      "category": "vestimenta",
+      "kind": "",
+      "year": 2013,
+      "period": "2013 · Fecha del desfile",
+      "title": "Uniforme de la rama aérea en desfile (no se identifica a la Academia)",
+      "media": "aire-uniforme.jpg"
+    },
+    {
+      "unit": "tercio-armada",
+      "category": "armamento",
+      "kind": "armas-de-fuego",
+      "year": 1500,
+      "period": "Siglo XVI",
+      "title": "Arcabuz: pieza de época de otra colección",
+      "media": "arcabuz.jpg"
+    },
+    {
+      "unit": "legion",
+      "category": "armamento",
+      "kind": "pistolas",
+      "year": 1928,
+      "period": "1928",
+      "title": "Astra modelo 900 · cartela de Almería",
+      "media": "legion-museo.jpg"
+    },
+    {
+      "unit": "legion",
+      "category": "armamento",
+      "kind": "armas-de-fuego",
+      "year": 1936,
+      "period": "1936 · Fecha de la cartela",
+      "title": "Mosquetón Mauser modelo 1916 · cartela de Almería",
+      "media": "legion-mauser.jpg"
+    },
+    {
+      "unit": "legion",
+      "category": "armamento",
+      "kind": "armas-de-fuego",
+      "year": 1964,
+      "period": "1964",
+      "title": "CETME C · cartela de Almería",
+      "media": "cetme-museo.jpg"
+    },
+    {
+      "unit": "legion",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 2007,
+      "period": "2007 · Fecha de la foto",
+      "title": "AMX-30EM1 de otra colección; no es el vehículo de La Legión",
+      "media": "amx-30.jpg"
+    },
+    {
+      "unit": "tercio-armada",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1571,
+      "period": "1571 · Referencia histórica",
+      "title": "Galera Real: fotografía de una réplica",
+      "media": "galera.jpg"
+    },
+    {
+      "unit": "tercio-armada",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1980,
+      "period": "Década de 1980–2007 · Período histórico",
+      "title": "Scorpion: ejemplar de otro país y otra colección",
+      "media": "scorpion.jpg"
+    },
+    {
+      "unit": "peral",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1888,
+      "period": "Siglo XIX",
+      "title": "Submarino Peral · foto histórica",
+      "media": "peral.jpg"
+    },
+    {
+      "unit": "aviacion-naval",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1988,
+      "period": "1988",
+      "title": "Segundo Dédalo (R-01) · foto de archivo",
+      "media": "dedalo-1988.jpg"
+    },
+    {
+      "unit": "patrulla-ascua",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1985,
+      "period": "1985 · Decoración conmemorativa",
+      "title": "Sabre de museo: no voló con Ascua",
+      "media": "ascua-sabre.jpg"
+    },
+    {
+      "unit": "academia-aire",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1900,
+      "period": "Siglo XX",
+      "title": "Jungmann · ejemplar de la familia en otro museo",
+      "media": "jungmann.jpg"
+    },
+    {
+      "unit": "academia-aire",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1962,
+      "period": "1962–1982 · Período histórico",
+      "title": "T-6 Texan",
+      "media": "academia.jpg"
+    },
+    {
+      "unit": "academia-aire",
+      "category": "armamento",
+      "kind": "vehiculos",
+      "year": 1980,
+      "period": "1980–2022 · Período histórico",
+      "title": "CASA C-101 Aviojet · prototipo conservado",
+      "media": "aviojet.jpg"
+    },
+    {
+      "unit": "juridico",
+      "year": 1909,
+      "period": "1909 · Reglamento",
+      "title": "Bicornio del antiguo Cuerpo Jurídico de la Armada",
+      "media": "archivo-uniforme-bicornio.jpg",
+      "category": "vestimenta",
+      "kind": "",
+      "note": "Antecedente naval. No es el uniforme de los Cuerpos Comunes unificados."
+    },
+    {
+      "unit": "sanidad",
+      "year": 1902,
+      "period": "Reinado de Alfonso XIII · Sin fecha exacta de la prenda",
+      "title": "Uniforme de teniente médico de la Armada",
+      "media": "archivo-uniforme-sanidad.jpg",
+      "category": "vestimenta",
+      "kind": "",
+      "note": "Antecedente naval. No es el uniforme de los Cuerpos Comunes unificados.",
+      "group": "Época de Alfonso XIII"
+    },
+    {
+      "unit": "juridico",
+      "year": 1931,
+      "period": "1931–1939 · Segunda República",
+      "title": "Casaca del antiguo Cuerpo Jurídico de la Armada",
+      "media": "archivo-uniforme-juridico.jpg",
+      "category": "vestimenta",
+      "kind": "",
+      "note": "Antecedente naval. No es el uniforme de los Cuerpos Comunes unificados."
+    },
+    {
+      "unit": "regulares",
+      "year": 1913,
+      "period": "1913 · Fotografía de archivo",
+      "title": "Regulares junto a Dámaso Berenguer",
+      "media": "regulares.jpg",
+      "category": "vestimenta",
+      "kind": ""
+    }
+  ],
+  "decorations": [
+    {
+      "title": "Laureada Colectiva: corbata",
+      "branch": "",
+      "group": "Distinciones comunes",
+      "media": "laureada-colectiva.jpg",
+      "detail": "Lámina de la corbata; no identifica un ejemplar concreto.",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=28"
+    },
+    {
+      "title": "Medalla Militar Individual",
+      "branch": "",
+      "group": "Distinciones comunes",
+      "media": "medalla-individual.jpg",
+      "detail": "Lámina oficial: anverso y reverso.",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32"
+    },
+    {
+      "title": "Cruz Laureada de San Fernando",
+      "branch": "",
+      "group": "Distinciones comunes",
+      "media": "laureada1.jpg",
+      "detail": "Imagen de referencia; no se atribuye este ejemplar a una persona.",
+      "source": "https://commons.wikimedia.org/wiki/File:LaureadaSanFernando.jpg"
+    },
+    {
+      "title": "Cruz de Guerra",
+      "branch": "",
+      "group": "Distinciones comunes",
+      "media": "boe-recompensa-20.jpg",
+      "detail": "Lámina del reglamento de 2003: anverso, reverso y pasador.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=20"
+    },
+    {
+      "title": "Medalla del Ejército individual",
+      "branch": "tierra",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-21.jpg",
+      "detail": "Se muestra el diseño reglamentario individual. No corresponde a una concesión identificada.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=21"
+    },
+    {
+      "title": "Medalla del Ejército colectiva: corbata",
+      "branch": "tierra",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-24.jpg",
+      "detail": "Corbata de la modalidad colectiva. No es la insignia individual ni una concesión de una unidad concreta.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=24"
+    },
+    {
+      "title": "Medalla Naval individual",
+      "branch": "armada",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-22.jpg",
+      "detail": "Se muestra el diseño reglamentario individual. No corresponde a una concesión identificada.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=22"
+    },
+    {
+      "title": "Medalla Naval colectiva: corbata",
+      "branch": "armada",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-25.jpg",
+      "detail": "Corbata de la modalidad colectiva. No es la insignia individual ni una concesión de una unidad concreta.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=25"
+    },
+    {
+      "title": "Medalla Aérea individual",
+      "branch": "aire",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-23.jpg",
+      "detail": "Se muestra el diseño reglamentario individual. No corresponde a una concesión identificada.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=23"
+    },
+    {
+      "title": "Medalla Aérea colectiva: corbata",
+      "branch": "aire",
+      "group": "Medallas de rama",
+      "media": "boe-recompensa-26.jpg",
+      "detail": "Corbata de la modalidad colectiva. No es la insignia individual ni una concesión de una unidad concreta.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=26"
+    },
+    {
+      "title": "Cruz del Mérito Militar · distintivo rojo",
+      "branch": "tierra",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-35.jpg",
+      "detail": "Modalidad de Cruz con distintivo rojo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=35"
+    },
+    {
+      "title": "Cruz del Mérito Militar · distintivo azul",
+      "branch": "tierra",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-37.jpg",
+      "detail": "Modalidad de Cruz con distintivo azul. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=37"
+    },
+    {
+      "title": "Cruz del Mérito Militar · distintivo amarillo",
+      "branch": "tierra",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-39.jpg",
+      "detail": "Modalidad de Cruz con distintivo amarillo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=39"
+    },
+    {
+      "title": "Cruz del Mérito Militar · distintivo blanco",
+      "branch": "tierra",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-41.jpg",
+      "detail": "Modalidad de Cruz con distintivo blanco. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=41"
+    },
+    {
+      "title": "Cruz del Mérito Naval · distintivo rojo",
+      "branch": "armada",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-43.jpg",
+      "detail": "Modalidad de Cruz con distintivo rojo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=43"
+    },
+    {
+      "title": "Cruz del Mérito Naval · distintivo azul",
+      "branch": "armada",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-45.jpg",
+      "detail": "Modalidad de Cruz con distintivo azul. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=45"
+    },
+    {
+      "title": "Cruz del Mérito Naval · distintivo amarillo",
+      "branch": "armada",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-47.jpg",
+      "detail": "Modalidad de Cruz con distintivo amarillo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=47"
+    },
+    {
+      "title": "Cruz del Mérito Naval · distintivo blanco",
+      "branch": "armada",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-49.jpg",
+      "detail": "Modalidad de Cruz con distintivo blanco. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=49"
+    },
+    {
+      "title": "Cruz del Mérito Aeronáutico · distintivo rojo",
+      "branch": "aire",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-51.jpg",
+      "detail": "Modalidad de Cruz con distintivo rojo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=51"
+    },
+    {
+      "title": "Cruz del Mérito Aeronáutico · distintivo azul",
+      "branch": "aire",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-53.jpg",
+      "detail": "Modalidad de Cruz con distintivo azul. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=53"
+    },
+    {
+      "title": "Cruz del Mérito Aeronáutico · distintivo amarillo",
+      "branch": "aire",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-55.jpg",
+      "detail": "Modalidad de Cruz con distintivo amarillo. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=55"
+    },
+    {
+      "title": "Cruz del Mérito Aeronáutico · distintivo blanco",
+      "branch": "aire",
+      "group": "Cruces del mérito",
+      "media": "boe-recompensa-57.jpg",
+      "detail": "Modalidad de Cruz con distintivo blanco. La lámina muestra el modelo oficial; no documenta una concesión.",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=57"
+    }
+  ],
+  "media": {
+    "boe-recompensa-20.jpg": {
+      "alt": "Cruz de Guerra",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33472. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=20"
+    },
+    "boe-recompensa-21.jpg": {
+      "alt": "Medalla del Ejército individual",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33473. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=21"
+    },
+    "boe-recompensa-24.jpg": {
+      "alt": "Medalla del Ejército colectiva: corbata",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33476. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=24"
+    },
+    "boe-recompensa-22.jpg": {
+      "alt": "Medalla Naval individual",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33474. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=22"
+    },
+    "boe-recompensa-25.jpg": {
+      "alt": "Medalla Naval colectiva: corbata",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33477. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=25"
+    },
+    "boe-recompensa-23.jpg": {
+      "alt": "Medalla Aérea individual",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33475. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=23"
+    },
+    "boe-recompensa-26.jpg": {
+      "alt": "Medalla Aérea colectiva: corbata",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33478. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=26"
+    },
+    "boe-recompensa-35.jpg": {
+      "alt": "Cruz del Mérito Militar · distintivo rojo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33487. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=35"
+    },
+    "boe-recompensa-37.jpg": {
+      "alt": "Cruz del Mérito Militar · distintivo azul",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33489. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=37"
+    },
+    "boe-recompensa-39.jpg": {
+      "alt": "Cruz del Mérito Militar · distintivo amarillo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33491. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=39"
+    },
+    "boe-recompensa-41.jpg": {
+      "alt": "Cruz del Mérito Militar · distintivo blanco",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33493. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=41"
+    },
+    "boe-recompensa-43.jpg": {
+      "alt": "Cruz del Mérito Naval · distintivo rojo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33495. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=43"
+    },
+    "boe-recompensa-45.jpg": {
+      "alt": "Cruz del Mérito Naval · distintivo azul",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33497. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=45"
+    },
+    "boe-recompensa-47.jpg": {
+      "alt": "Cruz del Mérito Naval · distintivo amarillo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33499. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=47"
+    },
+    "boe-recompensa-49.jpg": {
+      "alt": "Cruz del Mérito Naval · distintivo blanco",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33501. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=49"
+    },
+    "boe-recompensa-51.jpg": {
+      "alt": "Cruz del Mérito Aeronáutico · distintivo rojo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33503. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=51"
+    },
+    "boe-recompensa-53.jpg": {
+      "alt": "Cruz del Mérito Aeronáutico · distintivo azul",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33505. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=53"
+    },
+    "boe-recompensa-55.jpg": {
+      "alt": "Cruz del Mérito Aeronáutico · distintivo amarillo",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33507. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=55"
+    },
+    "boe-recompensa-57.jpg": {
+      "alt": "Cruz del Mérito Aeronáutico · distintivo blanco",
+      "caption": "Lámina oficial, no fotografía · BOE, pág. 33509. Recorte.",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://boe.es/boe/dias/2003/09/05/pdfs/A33453-33509.pdf#page=57"
+    },
+    "archivo-uniforme-bicornio.jpg": {
+      "alt": "Fotografía de un bicornio azul oscuro con escarapela y galón dorado",
+      "caption": "Bicornio del antiguo Cuerpo Jurídico de la Armada · Fotografía reducida y convertida a JPEG.",
+      "by": "Wallace CT",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sombrero_apuntado_oficial_cuerpo_Jur%C3%ADdico_de_la_Armada.png"
+    },
+    "archivo-uniforme-sanidad.jpg": {
+      "alt": "Fotografía de una casaca de teniente médico con gorra de plato",
+      "caption": "Uniforme de teniente médico de la Armada · Fotografía reducida y convertida a JPEG.",
+      "by": "Wallace CT",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Uniforme_de_Teniente_M%C3%A9dico_de_la_Armada_(%C3%A9poca_de_Alfonso_XIII).png"
+    },
+    "archivo-uniforme-juridico.jpg": {
+      "alt": "Fotografía de una casaca de teniente coronel auditor con su gorra",
+      "caption": "Casaca del antiguo Cuerpo Jurídico de la Armada · Fotografía reducida y convertida a JPEG.",
+      "by": "Wallace CT",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Uniforme_T._Col._Jur%C3%ADdico_(%C3%A9poca_de_la_II_Rep%C3%BAblica).png"
+    },
+    "laureada-colectiva.jpg": {
+      "alt": "Lámina del BOE de la corbata de la Laureada Colectiva sobre una enseña",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=28",
+      "caption": "Corbata de la Laureada Colectiva · lámina del BOE de 2001, pág. 30544 (recorte). No reproduce una corbata concreta de Regulares."
+    },
+    "medalla-individual.jpg": {
+      "alt": "Lámina en blanco y negro del anverso y reverso de la Medalla Militar Individual",
+      "by": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado",
+      "lic": "Condiciones de reutilización del BOE",
+      "license": "https://www.boe.es/informacion/aviso_legal/",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
+      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+    }
+  }
+}
