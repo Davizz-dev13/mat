@@ -515,6 +515,18 @@
     "ingenierosR7-2022": [
       "Ejército de Tierra · Reseña histórica del Regimiento de Ingenieros n.º 7",
       "https://ejercito.defensa.gob.es/unidades/Ceuta/ring7/Noticias/2022/005_Aniversario.html"
+    ],
+    "soriaHist": [
+      "Ejército de Tierra · Historial del Regimiento Soria",
+      "https://ejercito.defensa.gob.es/unidades/Las_Palmas/ril9/Historial/index.html"
+    ],
+    "inmemorialHist": [
+      "Ejército de Tierra · Historial del Inmemorial del Rey",
+      "https://ejercito.defensa.gob.es/unidades/Madrid/rinf1/Historial/index.html"
+    ],
+    "inmemorialEscudo": [
+      "Ejército de Tierra · Escudo del Inmemorial del Rey",
+      "https://ejercito.defensa.gob.es/personal/Escudos/regimiento_inmemorial_rey.html"
     ]
   },
   "units": [
@@ -3434,6 +3446,109 @@
         ]
       },
       "parent": "ingenieros"
+    },
+    {
+      "id": "soria-9",
+      "branch": "tierra",
+      "name": "Regimiento de Infantería «Soria» n.º 9",
+      "index": "22",
+      "date": "1509 · Antecedentes históricos",
+      "type": "Regimiento de Infantería",
+      "intro": "Las distintas denominaciones del regimiento y las distinciones documentadas de su historia.",
+      "image": "",
+      "facts": [],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1509",
+          "Los antecedentes en Italia",
+          "El historial del regimiento sitúa sus antecedentes en la expedición enviada a Italia por Fernando el Católico.",
+          [
+            "soriaHist"
+          ]
+        ],
+        [
+          "1741",
+          "La denominación Soria n.º 9",
+          "El historial registra la adopción de la denominación Regimiento de Infantería Soria n.º 9 en 1741.",
+          [
+            "soriaHist"
+          ]
+        ],
+        [
+          "1834",
+          "Recuperación del nombre",
+          "Tras varias denominaciones, recuperó el nombre de Regimiento de Infantería Soria n.º 9 en 1834.",
+          [
+            "soriaHist"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "medallas": [
+          [
+            "Dos Laureadas Colectivas",
+            "Luchana · 1836",
+            "El historial del Ejército de Tierra atribuye al regimiento dos Cruces Laureadas de San Fernando colectivas por la batalla de Luchana.",
+            "laureada-colectiva.jpg",
+            [
+              "soriaHist",
+              "medBoe"
+            ]
+          ]
+        ]
+      },
+      "identity": "ident-soria-9.png"
+    },
+    {
+      "id": "inmemorial-rey",
+      "branch": "tierra",
+      "name": "Regimiento de Infantería «Inmemorial del Rey» n.º 1",
+      "index": "23",
+      "date": "1632 · Antecedente histórico",
+      "type": "Regimiento de Infantería",
+      "intro": "De la Coronelía de Guardas del Rey al nombre de Inmemorial, a través de su historial y enseñas.",
+      "image": "",
+      "facts": [
+        [
+          "Escudo",
+          "El Ejército de Tierra identifica las letras I y R del escudo como las iniciales de Inmemorial del Rey.",
+          [
+            "inmemorialEscudo"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1632",
+          "Coronelía de Guardas del Rey",
+          "El historial atribuye a Felipe IV la creación de la Coronelía de Guardas del Rey en 1632.",
+          [
+            "inmemorialHist"
+          ]
+        ],
+        [
+          "1710",
+          "Título de Inmemorial",
+          "En tiempos de Felipe V, el Regimiento de Castilla recibió el título de Inmemorial.",
+          [
+            "inmemorialHist"
+          ]
+        ],
+        [
+          "1985",
+          "Entrega de la bandera",
+          "El historial documenta la entrega de la bandera a la Agrupación de Tropas del Cuartel General del Ejército y la conservación del historial y nombre.",
+          [
+            "inmemorialHist"
+          ]
+        ]
+      ],
+      "exhibit": {},
+      "identity": "ident-inmemorial.png"
     }
   ],
   "media": {
@@ -3844,6 +3959,22 @@
       "caption": "Escudo del Grupo de Regulares de Ceuta n.º 54 · versión ilustrada, miniatura PNG.",
       "by": "Heralder",
       "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_of_the_54th_Regulares_Light_Infantry_Group.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-soria-9.png": {
+      "alt": "Escudo de Regimiento de Infantería «Soria» n.º 9",
+      "caption": "Escudo de Regimiento de Infantería «Soria» n.º 9 · versión ilustrada, miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_9th_Infantry_Regiment_Soria.svg",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "ident-inmemorial.png": {
+      "alt": "Escudo de Regimiento de Infantería «Inmemorial del Rey» n.º 1",
+      "caption": "Escudo de Regimiento de Infantería «Inmemorial del Rey» n.º 1 · versión ilustrada, miniatura PNG.",
+      "by": "Heralder",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_1st_King%27s_Immemorial_Infantry_Regiment_of_AHQ.svg",
       "lic": "CC BY-SA 3.0",
       "license": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
