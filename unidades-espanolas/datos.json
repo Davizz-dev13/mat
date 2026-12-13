@@ -407,6 +407,50 @@
     "alcalaPrimeraBandera": [
       "Historial de la Primera Bandera «Roger de Flor» · Ejército de Tierra",
       "https://ejercito.defensa.gob.es/unidades/Madrid/bripacii/Organizacion/Bandera_Roger_de_Flor.html"
+    ],
+    "ascuaHistoria": [
+      "Historia de la Patrulla Ascua y del Sabre de museo · Defensa.com",
+      "https://www.defensa.com/espana/espectacular-caza-f-86-sabre-patrulla-ascua-vuelve-museo-aire"
+    ],
+    "aviacionHistoria": [
+      "Los orígenes de la Aviación Naval · Armada",
+      "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquesaeronaves/prefLang-es/001historiaaviacion"
+    ],
+    "aviacionExpo": [
+      "Exposición Mar de alas, 1917–2017 · Museo Naval",
+      "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaorgano/prefLang-es/01cienciamuseo--04exposiciones--03historico--07mardealas-es"
+    ],
+    "dedaloNara": [
+      "Fotografía de 1988, registro 6430232 · National Archives",
+      "https://catalog.archives.gov/id/6430232"
+    ],
+    "farnesioHistoria": [
+      "Origen y nombre del Farnesio · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-farnesio/historia"
+    ],
+    "farnesioPiezas": [
+      "Piezas seleccionadas de la colección Farnesio · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-farnesio/piezas-destacadas"
+    ],
+    "astraMuseo": [
+      "Astra modelo 900 · Museo de la Industria Armera, Museotik",
+      "https://museotik.euskadi.eus/autoria-astra-unceta-y-cia/titulo-pistola-ametralladora/objeto-arma-de-fuego/museotik-ca-78519/webmus00-contenedor/es/"
+    ],
+    "matCETME": [
+      "Catálogo M.A.T. · Fusil CETME (modelos A, B y C)"
+    ],
+    "matFlak": [
+      "Catálogo M.A.T. · 2 cm Flak 30/38 (familia)"
+    ],
+    "matAMX": [
+      "Catálogo M.A.T. · AMX-30 (familia)"
+    ],
+    "matAML": [
+      "Catálogo M.A.T. · Panhard AML (familia)"
+    ],
+    "jurBicornio": [
+      "Bicornio de oficial, Reglamento de 1909 · Wallace CT, Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Sombrero_apuntado_oficial_cuerpo_Jur%C3%ADdico_de_la_Armada.png"
     ]
   },
   "units": [
@@ -635,12 +679,13 @@
         ],
         "armamento": [
           [
-            "Pistola Mauser de la colección",
-            "Siglo XX · Pieza expuesta",
-            "El ejemplar fotografiado en Almería se presenta como objeto de colección. Ceuta conserva, por separado, armamento procedente de la campaña de Marruecos; eso no establece la procedencia de esta pieza de Almería.",
+            "Astra modelo 900",
+            "1928 · Datación de la cartela de Almería",
+            "La cartela de la pieza fotografiada identifica una Astra modelo 900, no una Mauser C96. El catálogo de Museotik registra otro ejemplar del mismo modelo, identificado como obra de Astra, Unceta y Cía, de Gernika-Lumo. No son la misma pieza.",
             "legion-museo.jpg",
             [
-              "legColSalas"
+              "almeria",
+              "astraMuseo"
             ]
           ],
           [
@@ -649,7 +694,8 @@
             "Patrimonio Cultural de Defensa lo incluye entre las piezas históricas del patio de la colección y lo vincula a la antigua Compañía Antitanque de La Legión. No se atribuye una fotografía sin identificar al ejemplar.",
             "",
             [
-              "almeria"
+              "almeria",
+              "matFlak"
             ]
           ],
           [
@@ -659,6 +705,16 @@
             "",
             [
               "almeria"
+            ]
+          ],
+          [
+            "CETME modelo C",
+            "1964 · Datación de la cartela de Almería",
+            "Este ejemplar se identifica por la cartela de la colección, que indica el modelo C. El catálogo de M.A.T. reúne los modelos A, B y C; esta fotografía muestra únicamente el C.",
+            "cetme-museo.jpg",
+            [
+              "almeria",
+              "matCETME"
             ]
           ]
         ],
@@ -691,7 +747,8 @@
             "La colección identifica su ejemplar con la Compañía «Bakali» del III Tercio Sahariano en 1973. El catálogo documenta qué vehículo conserva el museo.",
             "",
             [
-              "almeria"
+              "almeria",
+              "matAMX"
             ]
           ],
           [
@@ -700,7 +757,8 @@
             "El inventario atribuye los AML-60 expuestos a la historia de los Grupos Ligeros Saharianos de los Tercios III y IV. No se muestra una foto del vehículo sin permisos que correspondan al ejemplar.",
             "",
             [
-              "almeria"
+              "almeria",
+              "matAML"
             ]
           ],
           [
@@ -709,7 +767,8 @@
             "El AMX-30EM1 de la fotografía pertenece a otra colección y no corresponde al ejemplar sahariano. Sirve para distinguir una imagen de la familia AMX-30 de una foto del objeto concreto.",
             "amx-30.jpg",
             [
-              "almeria"
+              "almeria",
+              "matAMX"
             ]
           ]
         ],
@@ -734,12 +793,13 @@
             ]
           ],
           [
-            "Objeto histórico de la colección",
-            "Siglo XX · Colección expuesta",
-            "Pieza de museo documentada en Almería. Se presenta por su procedencia museística, no por su uso ni como material en servicio.",
+            "Astra 900 y su cartela",
+            "1928 · Datación de la cartela",
+            "La identificación de este objeto procede de la cartela que acompaña a la pieza expuesta. No debe confundirse con el mosquetón Mauser modelo 1916 que se ve en otra vitrina.",
             "legion-museo.jpg",
             [
-              "almeria"
+              "almeria",
+              "astraMuseo"
             ]
           ]
         ],
@@ -911,7 +971,8 @@
             "La sala reúne varios modelos históricos de CETME junto con otros objetos. El interés de la vitrina es mostrar la evolución de los fondos, no enumerar armas actuales ni explicar su empleo. La foto es de una pieza comparable de la colección de La Legión en Almería, no de esta sala.",
             "cetme-museo.jpg",
             [
-              "briMuseo"
+              "briMuseo",
+              "matCETME"
             ]
           ]
         ],
@@ -1598,6 +1659,16 @@
       "exhibit": {
         "uniformes": [
           [
+            "El bicornio del antiguo Cuerpo Jurídico de la Armada",
+            "1909 · Reglamento histórico",
+            "El sombrero apuntado documentado para los oficiales del antiguo cuerpo naval pertenece a una tradición anterior a la unificación de 1988. No es una prenda atribuida al Cuerpo Jurídico Militar unificado.",
+            "",
+            [
+              "jurBicornio",
+              "cc1988"
+            ]
+          ],
+          [
             "Cómo se documenta la uniformidad del cuerpo",
             "Norma institucional",
             "La norma de uniformidad distingue los uniformes de los Cuerpos Comunes y las reglas de los emblemas. Consulta el catálogo del Ejército para ver el emblema específico, sin atribuirle una imagen de otra formación.",
@@ -1846,6 +1917,15 @@
             "Siglo XIX · Colección de Farmacia Militar",
             "El catálogo lo destaca dentro de los fondos de farmacia de campaña. Es una pieza histórica de conservación y transporte; ni el contenido ni los preparados antiguos se presentan como recomendaciones sanitarias.",
             "botiquin-manila.jpg",
+            [
+              "sanBotica"
+            ]
+          ],
+          [
+            "El botiquín por dentro",
+            "Siglo XIX · Fotografía de detalle",
+            "La fotografía muestra los frascos conservados del Botiquín de Manila. Complementa la vista del estuche; no identifica todos los preparados ni propone aplicaciones sanitarias.",
+            "sanidad-botiquin-interior.jpg",
             [
               "sanBotica"
             ]
@@ -2612,6 +2692,217 @@
           ]
         ]
       }
+    },
+    {
+      "id": "patrulla-ascua",
+      "branch": "aire",
+      "name": "Patrulla Ascua",
+      "index": "17",
+      "date": "1956–1965",
+      "type": "Patrulla histórica de exhibición",
+      "intro": "La patrulla de exhibición que precedió a Águila usó el Sabre. El Museo del Aire conserva un avión pintado en su memoria.",
+      "image": "ascua-sabre.jpg",
+      "facts": [
+        [
+          "Una restauración no convierte el avión en original",
+          "El Sabre conservado se pintó en 1985 para recordar la patrulla. La matrícula reproducida y los colores conmemorativos no cambian el historial de ese avión.",
+          [
+            "ascuaHistoria"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1956",
+          "Nace la patrulla",
+          "Un grupo de pilotos empezó a preparar exhibiciones con los Sabre que habían llegado el año anterior.",
+          [
+            "ascuaHistoria"
+          ]
+        ],
+        [
+          "1961",
+          "Segunda etapa de exhibiciones",
+          "La patrulla volvió a actuar en público y adoptó la decoración roja y amarilla que hoy se asocia a Ascua.",
+          [
+            "ascuaHistoria"
+          ]
+        ],
+        [
+          "1965",
+          "Terminan las exhibiciones de Ascua",
+          "La segunda etapa acabó en 1965. La posterior Patrulla Águila fue una formación distinta.",
+          [
+            "ascuaHistoria"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "museo": [
+          [
+            "Sabre con decoración conmemorativa",
+            "1985 · Recreación en una aeronave histórica",
+            "El ejemplar del Museo del Aire no perteneció a Ascua. La fotografía documenta el modo en que el museo recuerda a la patrulla.",
+            "ascua-sabre.jpg",
+            [
+              "ascuaHistoria"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "aviacion-naval",
+      "branch": "armada",
+      "name": "Aviación Naval",
+      "index": "18",
+      "date": "1917 · Creación",
+      "type": "Aeronáutica naval histórica",
+      "intro": "Del decreto de creación a los dos buques llamados Dédalo. La exposición del centenario reunió modelos de ambos.",
+      "image": "dedalo-1988.jpg",
+      "facts": [
+        [
+          "Dos barcos, un nombre",
+          "La fotografía de 1988 corresponde al segundo Dédalo, el R-01. No ilustra el primer buque.",
+          [
+            "dedaloNara",
+            "aviacionExpo"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1917",
+          "Se crea la Aviación Naval",
+          "La Armada sitúa su creación por Real Decreto el 15 de septiembre de 1917.",
+          [
+            "aviacionHistoria"
+          ]
+        ],
+        [
+          "1922–1934",
+          "El primer Dédalo",
+          "El museo fecha así al primer buque Dédalo de su exposición, un mercante transformado para la aeronáutica naval.",
+          [
+            "aviacionHistoria",
+            "aviacionExpo"
+          ]
+        ],
+        [
+          "1967–1989",
+          "Un segundo Dédalo",
+          "El segundo buque fue el antiguo Cabot. Conservó el nombre del primero, pero era otro barco.",
+          [
+            "aviacionHistoria",
+            "aviacionExpo"
+          ]
+        ],
+        [
+          "2017–2018",
+          "Un siglo en el Museo Naval",
+          "La exposición Mar de alas reunió dos modelos de los Dédalo y otros testimonios de la historia de la Aviación Naval.",
+          [
+            "aviacionExpo"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "museo": [
+          [
+            "Modelo del primer Dédalo",
+            "1922–1934 · Modelo de exposición",
+            "El Museo Naval incluyó este modelo en Mar de alas y lo identificó por separado del posterior R-01.",
+            "",
+            [
+              "aviacionExpo"
+            ]
+          ],
+          [
+            "Modelo del portaeronaves R-01 Dédalo",
+            "1967–1989 · Modelo de exposición",
+            "Es la segunda pieza de la exposición con ese nombre. Aquí se muestra una foto de archivo del buque real, no del modelo.",
+            "dedalo-1988.jpg",
+            [
+              "aviacionExpo",
+              "dedaloNara"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "caballeria-farnesio",
+      "branch": "tierra",
+      "name": "Caballería Farnesio",
+      "index": "19",
+      "date": "1649 · Origen histórico",
+      "type": "Regimiento de Caballería",
+      "intro": "Una historia que arranca con el Tercio de Caballería de Flandes y se reconoce hoy en la colección museográfica Farnesio.",
+      "image": "",
+      "facts": [
+        [
+          "Una colección, no un inventario",
+          "Las piezas seleccionadas por el museo son testimonios materiales. Su presencia en la exposición no acredita su uso por el Regimiento ni describe material en servicio.",
+          [
+            "farnesioPiezas"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1649",
+          "Un Tercio de Caballería entra al servicio de Felipe IV",
+          "El catálogo de Defensa sitúa el origen histórico de Farnesio en aquel Tercio de Flandes.",
+          [
+            "farnesioHistoria"
+          ]
+        ],
+        [
+          "1710",
+          "Traslado a España",
+          "La cronología de la colección fecha en 1710 el traslado del Tercio a España.",
+          [
+            "farnesioHistoria"
+          ]
+        ],
+        [
+          "1718",
+          "Adopta el nombre Farnesio",
+          "El nombre aparece en el historial a partir de 1718, no en la fecha de origen.",
+          [
+            "farnesioHistoria"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "museo": [
+          [
+            "Vehículo de transporte C15 TA",
+            "Siglo XX · Pieza de colección",
+            "Patrimonio Cultural de Defensa lo incluye entre las piezas destacadas de la colección. No se presenta como vehículo en servicio.",
+            "",
+            [
+              "farnesioPiezas"
+            ]
+          ],
+          [
+            "Panhard AML-60 y AML-90",
+            "Siglo XX · Dos piezas de colección",
+            "El catálogo museográfico identifica dos piezas distintas. M.A.T. recoge la familia Panhard AML; no son denominaciones intercambiables ni fotografías del mismo objeto.",
+            "",
+            [
+              "farnesioPiezas",
+              "matAML"
+            ]
+          ]
+        ]
+      }
     }
   ],
   "media": {
@@ -2706,12 +2997,12 @@
       "caption": "Antiguo Cuartel del Príncipe · postal de hacia 1912, antes de la etapa paracaidista"
     },
     "legion-museo.jpg": {
-      "alt": "Pieza histórica de la colección museográfica de la Legión, sobre fondo claro",
+      "alt": "Pistola Astra modelo 900 expuesta junto a su cartela de museo",
       "by": "Ismael Olea",
       "lic": "CC BY 4.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_Museogr%C3%A1fica_de_la_Legi%C3%B3n_en_Almer%C3%ADa_062.jpg",
-      "caption": "Pistola Mauser de la colección museográfica en Almería · pieza histórica"
+      "caption": "Astra modelo 900 · Colección museográfica de La Legión en Almería. La cartela indica España, 1928. Foto reducida."
     },
     "aire-uniforme.jpg": {
       "alt": "Formación con uniformes azules del Ejército del Aire en un desfile",
@@ -2882,20 +3173,20 @@
       "caption": "Arcabuz del siglo XVI expuesto en el Museo Histórico Militar de Sevilla · ejemplo de época; imagen reducida"
     },
     "cetme-museo.jpg": {
-      "alt": "CETME histórico expuesto en una vitrina del museo de La Legión",
+      "alt": "CETME modelo C y su cartela en la colección de La Legión",
       "by": "Ismael Olea",
       "lic": "CC BY 4.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_Museogr%C3%A1fica_de_la_Legi%C3%B3n_en_Almer%C3%ADa_075.jpg",
-      "caption": "CETME de la colección de La Legión en Almería · pieza comparable, no de la Sala Paracaidista; imagen reducida"
+      "caption": "CETME C expuesto en Almería. La cartela indica España, 1964. Foto reducida."
     },
     "legion-mauser.jpg": {
-      "alt": "Vitrina histórica con fusiles en la colección de La Legión",
+      "alt": "Mosquetón Mauser modelo 1916 en una vitrina de la colección de La Legión",
       "by": "Ismael Olea",
       "lic": "CC BY 4.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_Museogr%C3%A1fica_de_la_Legi%C3%B3n_en_Almer%C3%ADa_015.jpg",
-      "caption": "Vitrina de la colección de La Legión en Almería · imagen de contexto, no de la Sala Berenguer; imagen reducida"
+      "caption": "La cartela de Almería identifica un Mauser modelo 1916. No es una foto de la Sala Berenguer. Foto reducida."
     },
     "medalla-individual.jpg": {
       "alt": "Lámina en blanco y negro del anverso y reverso de la Medalla Militar Individual",
@@ -2952,6 +3243,30 @@
       "lic": "CC BY-SA 2.0",
       "license": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://commons.wikimedia.org/wiki/File:CASA_C-101EB_Aviojet_%28E.25-23_-_79-23_-_%C3%81guila_3%29_de_la_Patrulla_%C3%81guila%2C_con_el_logotipo_del_75%C2%BA_aniversario_del_Ej%C3%A9rcito_del_Aire_%2815353035510%29.jpg"
+    },
+    "ascua-sabre.jpg": {
+      "alt": "Sabre de museo con los colores rojo y amarillo de Ascua",
+      "caption": "F-86F del Museo del Aire con decoración conmemorativa. Este avión no voló en la Patrulla Ascua. Foto reducida.",
+      "by": "Garrapata",
+      "lic": "CC0 1.0",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:F-86F_Sabre_(Museo_del_Aire_de_Madrid)_(4).jpg"
+    },
+    "dedalo-1988.jpg": {
+      "alt": "Vista aérea del portaeronaves Dédalo navegando en 1988",
+      "caption": "El segundo Dédalo (R-01), el 1 de junio de 1988. Foto reducida, archivo NARA 6430232.",
+      "by": "John R. Leenhouts · U.S. Navy",
+      "lic": "Obra federal de EE. UU.",
+      "license": "https://www.archives.gov/research/motion-pictures/permissions",
+      "source": "https://catalog.archives.gov/id/6430232"
+    },
+    "sanidad-botiquin-interior.jpg": {
+      "alt": "Frascos históricos del Botiquín de Manila expuestos en la colección",
+      "caption": "Contenido del Botiquín de Manila del siglo XIX · Colección de Farmacia Militar. Foto reducida.",
+      "by": "Smortega22",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Contenido_del_Botiqu%C3%ADn_de_Manila.JPG"
     }
   },
   "staff": [

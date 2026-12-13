@@ -3,7 +3,7 @@ const h=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const link=(label,url,cls='')=>`<a class="${cls}" href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(label)} <span aria-hidden="true">↗</span></a>`;
 export function view(data,{selected='',branch='',img,route,review=false,map,point=''}={}){
  const fig=(id,cls='')=>{const a=data.media[id];return a?`<figure class="un-figure ${cls}"><img src="${h(img(id))}" alt="${h(a.alt)}" decoding="async"><figcaption>${h(a.caption)}<small>${link(a.by,a.source)} · ${link(a.lic,a.license)}</small></figcaption></figure>`:'';};
- const refs=(keys)=>keys.map(k=>data.sources[k]).filter(Boolean).map(([name,url])=>link(name,url,'un-ref')).join('');
+ const refs=(keys)=>keys.map(k=>data.sources[k]).filter(Boolean).map(([name,url])=>url?link(name,url,'un-ref'):`<span class="un-ref">${h(name)}</span>`).join('');
  const root=(id='',b='')=>route(id,b);
  const u=data.units.find(x=>x.id===selected);
  const index=()=>root('',branch);
@@ -11,7 +11,7 @@ export function view(data,{selected='',branch='',img,route,review=false,map,poin
  const mapUrl=(n='')=>root('mapa',n);
  const totals=data.staff?.length?`<details class="un-staff"><summary>Contexto de las Fuerzas Armadas</summary><p>Personal de carrera en servicio activo a 31 de diciembre de 2024, según la definición de Defensa. No es el total de efectivos ni el personal de una unidad concreta.</p><dl>${data.staff.map(([label,amount])=>`<dt>${h(label)}</dt><dd>${h(amount)}</dd>`).join('')}</dl><div class="un-refs">${refs(['totals'])}</div></details>`:'';
 
- const card=x=>`<a class="un-card ${x.id==='bripac'?'un-contain':''}" href="${h(root(x.id,branch))}">${x.image?`<img src="${h(img(x.image))}" alt="" decoding="async">`:`<div class="un-drawing"><span>Funciones compartidas</span></div>`}<div class="un-card-body"><span class="un-kicker">${h(scope[x.branch])} <span class="un-card-n">${h(x.index)}</span></span><strong>${h(x.name)}</strong><span class="un-sub">${h(x.type)}</span><span class="un-card-go">Ver ficha <span aria-hidden="true">›</span></span></div></a>`;
+ const card=x=>`<a class="un-card ${x.id==='bripac'?'un-contain':''}" href="${h(root(x.id,branch))}">${x.image?`<img src="${h(img(x.image))}" alt="" decoding="async">`:`<div class="un-drawing"><span>${x.branch==='comunes'?'Funciones compartidas':'Archivo histórico'}</span></div>`}<div class="un-card-body"><span class="un-kicker">${h(scope[x.branch])} <span class="un-card-n">${h(x.index)}</span></span><strong>${h(x.name)}</strong><span class="un-sub">${h(x.type)}</span><span class="un-card-go">Ver ficha <span aria-hidden="true">›</span></span></div></a>`;
  const dates=(u?.story||[]).map(([when,title,content,keys])=>`<article class="un-event"><div class="un-kicker">${h(when)}</div><h3>${h(title)}</h3><p>${h(content)}</p><div class="un-refs">${refs(keys)}</div></article>`).join('');
  const reading=(u?.songs||[]).map(([title,type,description,label,url,keys,record])=>`<article class="un-song"><span class="un-kicker">${h(type)}</span><h3>${h(title)}</h3><p>${h(description)}</p><div class="un-song-links">${record?link(record[0],record[1],'un-link'):''}${(!record||record[1]!==url)?link(label,url,record?'un-ref':'un-link'):''}</div>${keys.length?`<div class="un-refs">${refs(keys)}</div>`:''}</article>`).join('');
  const categories=[['uniformes','Vestimenta'],['vehiculos','Vehículos'],['armamento','Armamento histórico'],['personal','Personal'],['museo','Museo'],['archivo','Archivo'],['medallas','Medallas']];
