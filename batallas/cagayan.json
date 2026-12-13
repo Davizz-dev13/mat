@@ -1,0 +1,506 @@
+{
+  "id": "cagayan",
+  "t": "Cagayán: la expedición de Carrión",
+  "fecha": "1582",
+  "lugar": "Norte de Luzón, Filipinas",
+  "guerra": "Filipinas en el siglo XVI",
+  "intro": "Una expedición pequeña se enfrentó a corsarios en el norte de Luzón. La carta contemporánea habla de unos sesenta defensores, contando la gente de mar, frente a un millar estimado en el río. No confirma el «24 contra 700».",
+  "steps": [
+    {
+      "id": "luzon",
+      "t": "Un litoral compartido",
+      "h": "Década de 1570–1582",
+      "txt": "El norte de Luzón ya tenía conexiones comerciales con Japón y China antes de la expedición. La frontera entre comercio y corso podía cambiar según el grupo y la ocasión. Juan Pablo de Carrión actuaba al servicio del gobernador Gonzalo Ronquillo de Peñalosa. Llamar samuráis a todos los adversarios convierte un medio marítimo diverso en una imagen que las cartas no acreditan.",
+      "src": [
+        "japon",
+        "pares",
+        "sola",
+        "luzimg"
+      ],
+      "view": "region",
+      "foto": {
+        "f": "batallas/img/mat-luzon.jpg",
+        "c": "Mapa anónimo de Luzón y sus mares cercanos, fechado en 1597. Sirve de contexto; no representa los combates de 1582.",
+        "a": "Archivo General de Indias / Wikimedia Commons, dominio público. Imagen reducida.",
+        "u": "https://commons.wikimedia.org/wiki/File:Map_of_Luzon%2C_Isla_Hermosa_(Taiwan)%2C_and_a_Part_of_the_Coast_of_China%2C_1597.jpg"
+      },
+      "show": []
+    },
+    {
+      "id": "vigan",
+      "t": "De Vigan llegó el primer aviso",
+      "h": "1582",
+      "txt": "Vigan, en la costa occidental de Luzón, fue el punto de partida que mencionaron los seis soldados. El gobierno colonial aspiraba a afianzarse en un litoral ligado al comercio de varias sociedades de Asia oriental. En la documentación, corsario y comerciante no son identidades equivalentes ni explican por sí solas de dónde venía cada tripulante.",
+      "src": [
+        "sola",
+        "japon"
+      ],
+      "view": "vigan",
+      "show": []
+    },
+    {
+      "id": "naval",
+      "t": "El enfrentamiento de los dos navíos",
+      "h": "Antes del 25 de junio",
+      "txt": "Seis soldados informaron en Cavite de que Carrión había partido de Vigan con una galera, el San Yusepe y cinco fragatas. Contaron primero un encuentro con un navío de corsarios chinos y después un combate con un barco japonés. La galera sufrió daños y hubo muertos, entre ellos el capitán Pero Lucas. Los 18 de la carta en este pasaje son quienes acabaron rindiéndose en el barco japonés, no el tamaño de la fuerza española.",
+      "src": [
+        "pares",
+        "sola",
+        "japon"
+      ],
+      "view": "mar",
+      "show": []
+    },
+    {
+      "id": "boca",
+      "t": "Lo que vieron al llegar al río",
+      "h": "Antes del 25 de junio",
+      "txt": "La carta distingue el navío del encuentro en mar abierto de la agrupación que encontraron al llegar al río. Enumera un fuerte y once navíos en la entrada; más adelante menciona dieciocho embarcaciones pequeñas en otro momento. Son dos observaciones del relato, no dos cantidades que se deban sumar como un total.",
+      "src": [
+        "pares",
+        "sola"
+      ],
+      "view": "boca",
+      "show": []
+    },
+    {
+      "id": "relato",
+      "t": "Seis testigos y noticias de terceros",
+      "h": "Junio de 1582",
+      "txt": "Los seis soldados eran la fuente inmediata de Román, pero su relato reúne también noticias que les dieron personas indígenas que habían estado en la galera. La carta deja constancia de su participación sin ofrecer un recuento fiable de todos los grupos. Sus distintas voces ayudan a explicar por qué el factor real no podía verificar todo lo ocurrido.",
+      "src": [
+        "pares",
+        "sola"
+      ],
+      "view": "testigos",
+      "show": []
+    },
+    {
+      "id": "rio",
+      "t": "El río Cagayán: qué cuenta la carta",
+      "h": "25 de junio de 1582",
+      "txt": "Al entrar en el río, la expedición localizó un fuerte y varios navíos. El San Yusepe se separó de Carrión. El factor real Juan Bautista Román transmitió que este seguía resistiendo con 60 hombres, incluida la gente de mar, y que los adversarios en el río sumaban unos mil. Es un aviso provisional recogido de terceros, no un recuento de todos los participantes ni de los que se enfrentaron a la vez.",
+      "src": [
+        "pares",
+        "sola"
+      ],
+      "view": "rio",
+      "show": []
+    },
+    {
+      "id": "cifras",
+      "t": "¿24 contra 700? Lo que sabemos",
+      "h": "Lectura de las fuentes",
+      "txt": "La proporción de la carta es llamativa sin cambiar sus cifras: unos 60 frente a un millar estimado para la fase fluvial. Una reconstrucción posterior de ACAMI cuenta unos 40 soldados españoles al inicio y distingue marinería y otros participantes. Son alcances y momentos distintos, no cifras para combinar. Tampoco hay base aquí para llamar tercio formal a toda la expedición ni rōnin a todos los adversarios.",
+      "src": [
+        "sola",
+        "accag",
+        "japon"
+      ],
+      "view": "cifras",
+      "show": []
+    },
+    {
+      "id": "final",
+      "t": "De la expedición al recuerdo",
+      "h": "Segunda mitad de 1582",
+      "txt": "La carta termina antes del desenlace. La bibliografía posterior sitúa el episodio en el afianzamiento de Nueva Segovia y el declive del asentamiento corsario en esa parte de Luzón; las redes comerciales japonesas siguieron activas en otros puertos. No se da un número definitivo de bajas ni se convierte el episodio en un choque entre dos ejércitos nacionales.",
+      "src": [
+        "sola",
+        "japon",
+        "accag"
+      ],
+      "view": "nueva",
+      "show": []
+    }
+  ],
+  "datos": [
+    [
+      "Mandos",
+      "Juan Pablo de Carrión; gobernador Gonzalo Ronquillo de Peñalosa"
+    ],
+    [
+      "Aviso contemporáneo",
+      "60, gente de mar incluida; adversarios estimados en 1.000 en el río"
+    ],
+    [
+      "Alcance",
+      "Estimaciones para una fase; el aviso no describe el desenlace"
+    ]
+  ],
+  "datosrc": [
+    "japon",
+    "pares",
+    "sola"
+  ],
+  "src": {
+    "japon": [
+      "Estudio sobre la comunidad japonesa en Manila · repositorio de la Universidad Nacional de Taiwán",
+      "https://scholars.lib.ntu.edu.tw/server/api/core/bitstreams/0dba4cf0-0443-4a42-beae-601680861516/content"
+    ],
+    "pares": [
+      "Archivo General de Indias · Carta de Juan Bautista Román, 25 de junio de 1582",
+      "https://pares.mcu.es/ParesBusquedas20/catalogo/description/422276"
+    ],
+    "sola": [
+      "Archivo de la Frontera · transcripción de la carta de Román",
+      "https://www.archivodelafrontera.com/wp-content/uploads/2011/07/A-PAC01luzon.pdf"
+    ],
+    "luzimg": [
+      "Mapa anónimo de Luzón (1597), AGI / Wikimedia Commons · dominio público",
+      "https://commons.wikimedia.org/wiki/File:Map_of_Luzon%2C_Isla_Hermosa_(Taiwan)%2C_and_a_Part_of_the_Coast_of_China%2C_1597.jpg"
+    ],
+    "accag": [
+      "Academia de las Ciencias y las Artes Militares · Cagayán (II)",
+      "https://www.acami.es/wp-content/uploads/2022/05/Victoria-sobre-piratas-japoneses-Cagayan-II.pdf"
+    ],
+    "natural": [
+      "Natural Earth · cartografía de contornos, dominio público",
+      "https://www.naturalearthdata.com/about/terms-of-use/"
+    ]
+  },
+  "v": 1,
+  "tema": "mar",
+  "proj": {
+    "lon0": 0,
+    "lat0": 0,
+    "kx": 1,
+    "ky": 1,
+    "grat": [
+      115,
+      128,
+      10,
+      24,
+      0.5
+    ]
+  },
+  "geo": {
+    "ov": "",
+    "ovc": "",
+    "det": "M121.102,-18.615L121.254,-18.563L121.593,-18.376L121.717,-18.330L121.846,-18.295L121.948,-18.285L122.038,-18.328L122.077,-18.372L122.147,-18.487L122.221,-18.501L122.266,-18.459L122.300,-18.403L122.315,-18.320L122.294,-18.234L122.223,-18.157L122.179,-18.064L122.151,-17.756L122.152,-17.664L122.175,-17.576L122.237,-17.435L122.269,-17.395L122.362,-17.345L122.388,-17.307L122.393,-17.238L122.408,-17.178L122.468,-17.155L122.519,-17.125L122.500,-17.058L122.468,-16.990L122.426,-16.823L122.226,-16.435L122.214,-16.352L122.135,-16.185L121.975,-16.158L121.789,-16.077L121.685,-16.015L121.595,-15.933L121.561,-15.827L121.590,-15.778L121.609,-15.726L121.607,-15.670L121.579,-15.623L121.490,-15.510L121.452,-15.417L121.412,-15.375L121.392,-15.324L121.399,-15.267L121.435,-15.216L121.544,-14.999L121.661,-14.790L121.686,-14.765L121.695,-14.737L121.627,-14.682L121.628,-14.581L121.649,-14.481L121.752,-14.234L121.767,-14.168L121.800,-14.114L121.853,-14.063L121.912,-14.020L122.080,-13.947L122.144,-13.933L122.212,-13.930L122.228,-13.979L122.287,-13.996L122.274,-14.045L122.203,-14.112L122.200,-14.148L122.237,-14.175L122.283,-14.191L122.384,-14.264L122.491,-14.322L122.627,-14.318L122.761,-14.285L122.856,-14.251L122.934,-14.188L123.015,-14.080L123.071,-13.960L123.071,-13.903L123.057,-13.845L123.060,-13.789L123.102,-13.750L123.231,-13.747L123.297,-13.836L123.305,-13.937L123.259,-13.975L123.280,-14.025L123.320,-14.062L123.377,-14.029L123.432,-13.966L123.633,-13.898L123.684,-13.897L123.726,-13.884L123.816,-13.837L123.858,-13.800L123.806,-13.722L123.607,-13.704L123.550,-13.646L123.608,-13.528L123.704,-13.432L123.765,-13.354L123.819,-13.269L123.817,-13.192L123.785,-13.111L123.873,-13.117L123.955,-13.100L124.069,-13.032L124.105,-13.025L124.143,-13.036L124.137,-12.791L124.060,-12.567L123.962,-12.595L123.878,-12.690L123.895,-12.805L123.949,-12.916L123.918,-12.940L123.864,-12.931L123.802,-12.906L123.736,-12.897L123.627,-12.912L123.402,-13.033L123.311,-13.044L123.290,-13.099L123.296,-13.216L123.206,-13.354L123.192,-13.403L123.163,-13.442L122.896,-13.592L122.863,-13.617L122.781,-13.737L122.595,-13.908L122.543,-13.925L122.486,-13.930L122.468,-13.887L122.494,-13.820L122.504,-13.763L122.500,-13.703L122.508,-13.657L122.596,-13.562L122.609,-13.517L122.668,-13.395L122.675,-13.253L122.600,-13.194L122.515,-13.260L122.513,-13.314L122.498,-13.364L122.407,-13.493L122.377,-13.521L122.205,-13.648L122.073,-13.788L121.778,-13.938L121.743,-13.946L121.692,-13.935L121.643,-13.916L121.501,-13.842L121.451,-13.791L121.446,-13.712L121.344,-13.649L121.204,-13.640L121.096,-13.679L121.006,-13.758L120.932,-13.762L120.841,-13.885L120.729,-13.901L120.637,-13.804L120.617,-13.995L120.617,-14.188L120.643,-14.244L120.688,-14.291L120.922,-14.493L120.952,-14.558L120.941,-14.645L120.888,-14.716L120.804,-14.759L120.708,-14.777L120.638,-14.816L120.584,-14.881L120.547,-14.766L120.583,-14.595L120.589,-14.483L120.556,-14.441L120.496,-14.440L120.439,-14.453L120.396,-14.493L120.365,-14.608L120.284,-14.684L120.251,-14.793L120.214,-14.809L120.138,-14.800L120.082,-14.851L120.045,-14.978L120.037,-15.115L120.005,-15.229L119.959,-15.340L119.933,-15.431L119.892,-15.838L119.881,-15.875L119.860,-15.906L119.808,-15.952L119.769,-16.008L119.762,-16.055L119.773,-16.255L119.790,-16.303L119.831,-16.327L119.886,-16.287L119.930,-16.239L119.985,-16.215L120.033,-16.185L120.124,-16.066L120.160,-16.048L120.271,-16.051L120.337,-16.066L120.369,-16.110L120.389,-16.161L120.389,-16.222L120.325,-16.400L120.305,-16.529L120.304,-16.645L120.321,-16.762L120.409,-16.956L120.420,-17.090L120.412,-17.270L120.427,-17.377L120.425,-17.438L120.372,-17.535L120.358,-17.638L120.505,-18.163L120.551,-18.264L120.584,-18.369L120.600,-18.508L120.709,-18.546L120.814,-18.603L120.868,-18.599L120.925,-18.585L121.051,-18.614L121.102,-18.615ZM120.704,-13.479L120.755,-13.471L120.915,-13.501L120.981,-13.486L121.025,-13.429L121.079,-13.411L121.122,-13.381L121.203,-13.432L121.284,-13.374L121.357,-13.265L121.442,-13.188L121.523,-13.131L121.539,-13.089L121.490,-13.020L121.475,-12.932L121.480,-12.837L121.541,-12.638L121.519,-12.584L121.458,-12.508L121.412,-12.423L121.418,-12.389L121.400,-12.361L121.394,-12.301L121.357,-12.313L121.322,-12.304L121.289,-12.277L121.237,-12.219L121.155,-12.236L121.117,-12.253L121.108,-12.304L121.083,-12.339L121.049,-12.360L120.963,-12.447L120.922,-12.512L120.921,-12.581L120.899,-12.646L120.855,-12.704L120.796,-12.748L120.776,-12.791L120.769,-12.841L120.764,-12.970L120.680,-13.131L120.651,-13.169L120.573,-13.209L120.508,-13.260L120.481,-13.311L120.455,-13.394L120.438,-13.405L120.388,-13.402L120.338,-13.412L120.353,-13.473L120.401,-13.517L120.468,-13.522L120.653,-13.498L120.704,-13.479ZM121.922,-18.895L121.858,-18.823L121.825,-18.843L121.861,-18.913L121.860,-18.937L121.889,-18.992L121.943,-19.010L121.988,-18.957L121.922,-18.895ZM121.521,-19.362L121.531,-19.271L121.472,-19.273L121.383,-19.328L121.375,-19.356L121.376,-19.380L121.392,-19.399L121.521,-19.362ZM121.960,-20.366L121.941,-20.354L121.914,-20.359L121.941,-20.454L121.991,-20.480L122.031,-20.469L121.960,-20.366ZM121.878,-20.782L121.830,-20.700L121.791,-20.701L121.796,-20.747L121.848,-20.841L121.867,-20.839L121.878,-20.782ZM120.271,-13.751L120.273,-13.683L120.104,-13.782L120.099,-13.817L120.103,-13.843L120.121,-13.858L120.211,-13.821L120.271,-13.751ZM121.915,-13.540L121.977,-13.537L121.996,-13.547L122.115,-13.463L122.107,-13.421L122.122,-13.365L122.055,-13.269L122.042,-13.236L122.005,-13.205L121.876,-13.282L121.829,-13.329L121.815,-13.424L121.866,-13.566L121.915,-13.540ZM123.282,-12.853L123.367,-12.701L123.274,-12.805L123.166,-12.876L123.054,-12.993L122.973,-13.035L122.949,-13.059L122.958,-13.107L123.017,-13.116L123.044,-13.113L123.206,-12.905L123.282,-12.853ZM122.175,-14.049L122.172,-14.008L121.956,-14.156L121.946,-14.181L121.946,-14.205L121.959,-14.229L122.175,-14.049ZM122.033,-15.005L122.052,-14.970L122.032,-14.972L122.017,-14.965L121.970,-14.893L122.022,-14.759L121.990,-14.662L121.933,-14.656L121.911,-14.667L121.922,-14.715L121.935,-14.737L121.923,-14.800L121.889,-14.840L121.862,-14.917L121.820,-14.964L121.840,-15.038L121.972,-15.046L122.033,-15.005ZM121.252,-19.082L121.247,-19.015L121.196,-19.051L121.185,-19.101L121.190,-19.139L121.213,-19.184L121.245,-19.143L121.252,-19.082Z",
+    "coast": "M121.102,-18.615L121.254,-18.563L121.593,-18.376L121.717,-18.330L121.846,-18.295L121.948,-18.285L122.038,-18.328L122.077,-18.372L122.147,-18.487L122.221,-18.501L122.266,-18.459L122.300,-18.403L122.315,-18.320L122.294,-18.234L122.223,-18.157L122.179,-18.064L122.151,-17.756L122.152,-17.664L122.175,-17.576L122.237,-17.435L122.269,-17.395L122.362,-17.345L122.388,-17.307L122.393,-17.238L122.408,-17.178L122.468,-17.155L122.519,-17.125L122.500,-17.058L122.468,-16.990L122.426,-16.823L122.226,-16.435L122.214,-16.352L122.135,-16.185L121.975,-16.158L121.789,-16.077L121.685,-16.015L121.595,-15.933L121.561,-15.827L121.590,-15.778L121.609,-15.726L121.607,-15.670L121.579,-15.623L121.490,-15.510L121.452,-15.417L121.412,-15.375L121.392,-15.324L121.399,-15.267L121.435,-15.216L121.544,-14.999L121.661,-14.790L121.686,-14.765L121.695,-14.737L121.627,-14.682L121.628,-14.581L121.649,-14.481L121.752,-14.234L121.767,-14.168L121.800,-14.114L121.853,-14.063L121.912,-14.020L122.080,-13.947L122.144,-13.933L122.212,-13.930L122.228,-13.979L122.287,-13.996L122.274,-14.045L122.203,-14.112L122.200,-14.148L122.237,-14.175L122.283,-14.191L122.384,-14.264L122.491,-14.322L122.627,-14.318L122.761,-14.285L122.856,-14.251L122.934,-14.188L123.015,-14.080L123.071,-13.960L123.071,-13.903L123.057,-13.845L123.060,-13.789L123.102,-13.750L123.231,-13.747L123.297,-13.836L123.305,-13.937L123.259,-13.975L123.280,-14.025L123.320,-14.062L123.377,-14.029L123.432,-13.966L123.633,-13.898L123.684,-13.897L123.726,-13.884L123.816,-13.837L123.858,-13.800L123.806,-13.722L123.607,-13.704L123.550,-13.646L123.608,-13.528L123.704,-13.432L123.765,-13.354L123.819,-13.269L123.817,-13.192L123.785,-13.111L123.873,-13.117L123.955,-13.100L124.069,-13.032L124.105,-13.025L124.143,-13.036L124.137,-12.791L124.060,-12.567L123.962,-12.595L123.878,-12.690L123.895,-12.805L123.949,-12.916L123.918,-12.940L123.864,-12.931L123.802,-12.906L123.736,-12.897L123.627,-12.912L123.402,-13.033L123.311,-13.044L123.290,-13.099L123.296,-13.216L123.206,-13.354L123.192,-13.403L123.163,-13.442L122.896,-13.592L122.863,-13.617L122.781,-13.737L122.595,-13.908L122.543,-13.925L122.486,-13.930L122.468,-13.887L122.494,-13.820L122.504,-13.763L122.500,-13.703L122.508,-13.657L122.596,-13.562L122.609,-13.517L122.668,-13.395L122.675,-13.253L122.600,-13.194L122.515,-13.260L122.513,-13.314L122.498,-13.364L122.407,-13.493L122.377,-13.521L122.205,-13.648L122.073,-13.788L121.778,-13.938L121.743,-13.946L121.692,-13.935L121.643,-13.916L121.501,-13.842L121.451,-13.791L121.446,-13.712L121.344,-13.649L121.204,-13.640L121.096,-13.679L121.006,-13.758L120.932,-13.762L120.841,-13.885L120.729,-13.901L120.637,-13.804L120.617,-13.995L120.617,-14.188L120.643,-14.244L120.688,-14.291L120.922,-14.493L120.952,-14.558L120.941,-14.645L120.888,-14.716L120.804,-14.759L120.708,-14.777L120.638,-14.816L120.584,-14.881L120.547,-14.766L120.583,-14.595L120.589,-14.483L120.556,-14.441L120.496,-14.440L120.439,-14.453L120.396,-14.493L120.365,-14.608L120.284,-14.684L120.251,-14.793L120.214,-14.809L120.138,-14.800L120.082,-14.851L120.045,-14.978L120.037,-15.115L120.005,-15.229L119.959,-15.340L119.933,-15.431L119.892,-15.838L119.881,-15.875L119.860,-15.906L119.808,-15.952L119.769,-16.008L119.762,-16.055L119.773,-16.255L119.790,-16.303L119.831,-16.327L119.886,-16.287L119.930,-16.239L119.985,-16.215L120.033,-16.185L120.124,-16.066L120.160,-16.048L120.271,-16.051L120.337,-16.066L120.369,-16.110L120.389,-16.161L120.389,-16.222L120.325,-16.400L120.305,-16.529L120.304,-16.645L120.321,-16.762L120.409,-16.956L120.420,-17.090L120.412,-17.270L120.427,-17.377L120.425,-17.438L120.372,-17.535L120.358,-17.638L120.505,-18.163L120.551,-18.264L120.584,-18.369L120.600,-18.508L120.709,-18.546L120.814,-18.603L120.868,-18.599L120.925,-18.585L121.051,-18.614L121.102,-18.615ZM120.704,-13.479L120.755,-13.471L120.915,-13.501L120.981,-13.486L121.025,-13.429L121.079,-13.411L121.122,-13.381L121.203,-13.432L121.284,-13.374L121.357,-13.265L121.442,-13.188L121.523,-13.131L121.539,-13.089L121.490,-13.020L121.475,-12.932L121.480,-12.837L121.541,-12.638L121.519,-12.584L121.458,-12.508L121.412,-12.423L121.418,-12.389L121.400,-12.361L121.394,-12.301L121.357,-12.313L121.322,-12.304L121.289,-12.277L121.237,-12.219L121.155,-12.236L121.117,-12.253L121.108,-12.304L121.083,-12.339L121.049,-12.360L120.963,-12.447L120.922,-12.512L120.921,-12.581L120.899,-12.646L120.855,-12.704L120.796,-12.748L120.776,-12.791L120.769,-12.841L120.764,-12.970L120.680,-13.131L120.651,-13.169L120.573,-13.209L120.508,-13.260L120.481,-13.311L120.455,-13.394L120.438,-13.405L120.388,-13.402L120.338,-13.412L120.353,-13.473L120.401,-13.517L120.468,-13.522L120.653,-13.498L120.704,-13.479ZM121.922,-18.895L121.858,-18.823L121.825,-18.843L121.861,-18.913L121.860,-18.937L121.889,-18.992L121.943,-19.010L121.988,-18.957L121.922,-18.895ZM121.521,-19.362L121.531,-19.271L121.472,-19.273L121.383,-19.328L121.375,-19.356L121.376,-19.380L121.392,-19.399L121.521,-19.362ZM121.960,-20.366L121.941,-20.354L121.914,-20.359L121.941,-20.454L121.991,-20.480L122.031,-20.469L121.960,-20.366ZM121.878,-20.782L121.830,-20.700L121.791,-20.701L121.796,-20.747L121.848,-20.841L121.867,-20.839L121.878,-20.782ZM120.271,-13.751L120.273,-13.683L120.104,-13.782L120.099,-13.817L120.103,-13.843L120.121,-13.858L120.211,-13.821L120.271,-13.751ZM121.915,-13.540L121.977,-13.537L121.996,-13.547L122.115,-13.463L122.107,-13.421L122.122,-13.365L122.055,-13.269L122.042,-13.236L122.005,-13.205L121.876,-13.282L121.829,-13.329L121.815,-13.424L121.866,-13.566L121.915,-13.540ZM123.282,-12.853L123.367,-12.701L123.274,-12.805L123.166,-12.876L123.054,-12.993L122.973,-13.035L122.949,-13.059L122.958,-13.107L123.017,-13.116L123.044,-13.113L123.206,-12.905L123.282,-12.853ZM122.175,-14.049L122.172,-14.008L121.956,-14.156L121.946,-14.181L121.946,-14.205L121.959,-14.229L122.175,-14.049ZM122.033,-15.005L122.052,-14.970L122.032,-14.972L122.017,-14.965L121.970,-14.893L122.022,-14.759L121.990,-14.662L121.933,-14.656L121.911,-14.667L121.922,-14.715L121.935,-14.737L121.923,-14.800L121.889,-14.840L121.862,-14.917L121.820,-14.964L121.840,-15.038L121.972,-15.046L122.033,-15.005ZM121.252,-19.082L121.247,-19.015L121.196,-19.051L121.185,-19.101L121.190,-19.139L121.213,-19.184L121.245,-19.143L121.252,-19.082Z",
+    "riv": "M121.57,-18.34 Q121.64,-18.21 121.67,-18.05 T121.74,-17.65 Q121.83,-17.32 121.68,-16.93",
+    "flood": "",
+    "areas": "",
+    "beach": {}
+  },
+  "views": {
+    "region": [
+      119.25,
+      14.5,
+      123.3,
+      19.3,
+      "det"
+    ],
+    "vigan": [
+      119.6,
+      17,
+      121.6,
+      18.35,
+      "det"
+    ],
+    "mar": [
+      118.75,
+      17.3,
+      121.15,
+      19.14,
+      "det"
+    ],
+    "boca": [
+      120.8,
+      17.75,
+      122.27,
+      18.81,
+      "det"
+    ],
+    "testigos": [
+      121.0,
+      17.48,
+      122.34,
+      18.6,
+      "det"
+    ],
+    "rio": [
+      121.18,
+      17.1,
+      122.3,
+      18.42,
+      "det"
+    ],
+    "cifras": [
+      120.05,
+      13.9,
+      121.85,
+      15.37,
+      "det"
+    ],
+    "nueva": [
+      120.6,
+      17.34,
+      122.55,
+      18.87,
+      "det"
+    ]
+  },
+  "places": [
+    {
+      "id": "0-0",
+      "n": "Luzón",
+      "ll": [
+        121.2,
+        16.4
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "region"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "0-1",
+      "n": "Vigan",
+      "ll": [
+        120.4,
+        17.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "region"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "0-2",
+      "n": "Río Cagayán",
+      "ll": [
+        121.6,
+        18.3
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "region"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "1-0",
+      "n": "Vigan",
+      "ll": [
+        120.4,
+        17.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "vigan"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "2-0",
+      "n": "Vigan",
+      "ll": [
+        120.4,
+        17.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "mar"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "3-0",
+      "n": "Río Cagayán",
+      "ll": [
+        121.6,
+        18.3
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "boca"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "4-0",
+      "n": "Río Cagayán",
+      "ll": [
+        121.6,
+        18.3
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "testigos"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "5-0",
+      "n": "Valle del Cagayán",
+      "ll": [
+        121.7,
+        17.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "rio"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "6-0",
+      "n": "Cavite",
+      "ll": [
+        120.9,
+        14.5
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "cifras"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "7-0",
+      "n": "Río Cagayán",
+      "ll": [
+        121.6,
+        18.3
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "nueva"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "7-1",
+      "n": "Valle del Cagayán",
+      "ll": [
+        121.7,
+        17.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "nueva"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    }
+  ],
+  "obs": {},
+  "units": [],
+  "defs": [],
+  "leyenda": [
+    [
+      "<circle r=\"3.2\" fill=\"#3b2b16\"/>",
+      "Lugar histórico (escala regional)"
+    ],
+    [
+      "<path d=\"M-10,0 H10\" stroke=\"#5c7794\" stroke-width=\"2\"/>",
+      "Río (trazado simplificado)"
+    ]
+  ],
+  "credito": "Contorno actual simplificado: Natural Earth (dominio público). Los puntos son referencias geográficas, no posiciones de tropas.",
+  "caps": [
+    {
+      "s": 0,
+      "t": "El litoral"
+    },
+    {
+      "s": 3,
+      "t": "El río"
+    },
+    {
+      "s": 6,
+      "t": "Las fuentes"
+    }
+  ],
+  "vnote": {
+    "region": "Norte de Luzón",
+    "vigan": "Vigan: punto de partida",
+    "mar": "Mar abierto: lugar no fijado",
+    "boca": "Desembocadura del Cagayán",
+    "testigos": "El río según los testigos",
+    "rio": "El valle del Cagayán",
+    "cifras": "Cavite: origen de la carta",
+    "nueva": "Región de Nueva Segovia"
+  },
+  "fuerzas": {
+    "lados": [
+      "ladoA",
+      "ladoB"
+    ],
+    "src": [
+      "japon",
+      "pares",
+      "sola"
+    ],
+    "ladoA": {
+      "t": "Expedición de Carrión",
+      "nat": [],
+      "medios": [],
+      "mandos": [
+        [
+          "Mandos o grupos",
+          "Juan Pablo de Carrión"
+        ]
+      ],
+      "cifras": [
+        [
+          "Contexto",
+          "Marineros y soldados; no corresponde atribuir formalmente toda la fuerza a los Tercios."
+        ]
+      ]
+    },
+    "ladoB": {
+      "t": "Corsarios del norte de Luzón",
+      "nat": [],
+      "medios": [],
+      "mandos": [
+        [
+          "Mandos o grupos",
+          "Grupos marítimos con presencia japonesa"
+        ]
+      ],
+      "cifras": [
+        [
+          "Contexto",
+          "Los testimonios no prueban que todos fueran samuráis, ni el reparto preciso por origen."
+        ]
+      ]
+    }
+  }
+}

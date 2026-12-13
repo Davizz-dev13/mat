@@ -956,7 +956,7 @@ function loadMachineTime(){
   var css=document.createElement('link'); css.rel='stylesheet'; css.href='maquina-del-tiempo/assets/mat-section.dcee084f719f.css';
   var style=new Promise(function(resolve,reject){css.onload=resolve;css.onerror=reject;});
   document.head.appendChild(css);
-  TIME_LOAD=Promise.all([style,import('./maquina-del-tiempo/assets/mat-section.5e3a8ac51150.js')]).then(function(z){return z[1];},function(e){css.remove();TIME_LOAD=null;throw e;});
+  TIME_LOAD=Promise.all([style,import('./maquina-del-tiempo/assets/mat-section.e93cbe5277e8.js')]).then(function(z){return z[1];},function(e){css.remove();TIME_LOAD=null;throw e;});
   return TIME_LOAD;
 }
 function machineTime(){
@@ -991,7 +991,7 @@ function route0(){
   if(p[0]==='unidades-espanolas'){
     var unHash=location.hash;
     set('<p class="sub" lang="es" data-noi18n>Cargando las fichas…</p>','Unidades españolas');
-    import('./unidades-espanolas/integrar.mjs?v=5').then(function(mod){if(location.hash===unHash)mod.route(app,{set:set});},function(){if(location.hash===unHash)set('<p lang="es" data-noi18n>No se pudo cargar la sección. <a href="#/secciones">Volver a Secciones</a>.</p>','Unidades españolas');});
+    import('./unidades-espanolas/integrar.mjs?v=batallas-1').then(function(mod){if(location.hash===unHash)mod.route(app,{set:set});},function(){if(location.hash===unHash)set('<p lang="es" data-noi18n>No se pudo cargar la sección. <a href="#/secciones">Volver a Secciones</a>.</p>','Unidades españolas');});
     return;
   }
   if(p[0]==='modelos-3d') return m3d(p);

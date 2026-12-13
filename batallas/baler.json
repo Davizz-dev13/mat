@@ -1,0 +1,605 @@
+{
+  "id": "baler",
+  "t": "El sitio de Baler: los últimos de Filipinas",
+  "fecha": "Junio de 1898–2 de junio de 1899",
+  "lugar": "Baler, Luzón, Filipinas",
+  "guerra": "Revolución filipina · final del dominio colonial español",
+  "intro": "Una guarnición resistió en la iglesia de Baler durante meses después de terminar la guerra hispano-estadounidense. Una noticia rutinaria en un periódico, y no un nuevo ultimátum, convenció a su jefe de que aquello había acabado.",
+  "steps": [
+    {
+      "id": "revolucion",
+      "t": "Antes del cerco: la revolución filipina",
+      "h": "1896–junio de 1898",
+      "txt": "La revolución filipina había comenzado en 1896. En Baler, la Comisión Histórica Nacional de Filipinas destaca el papel de la organización local y de Teodorico Luna Novicio. Cuando se reanudó la lucha en 1898, Emilio Aguinaldo proclamó la independencia el 12 de junio. El destacamento del capitán Enrique de las Morenas, llegado en febrero, quedó aislado en un pueblo que se había vaciado.",
+      "src": [
+        "nhcp",
+        "palafox",
+        "ihcm"
+      ],
+      "view": "luzon",
+      "show": []
+    },
+    {
+      "id": "iglesia",
+      "t": "Casi un año dentro de la iglesia",
+      "h": "Finales de junio de 1898",
+      "txt": "Las Morenas concentró a su gente en la iglesia a finales de junio. La comisión filipina fecha el refugio el día 27; el cómputo español de 337 días toma como inicio del sitio el 30. No son dos fechas para el mismo acto. Entre los sitiados hubo militares, personal sanitario y religiosos. La escasez de alimentos y la enfermedad se cobraron vidas. Fallecidos Las Morenas y el teniente Juan Alonso Zayas, Saturnino Martín Cerezo quedó al mando.",
+      "src": [
+        "nhcp",
+        "ihcm",
+        "museo",
+        "balerimg"
+      ],
+      "view": "iglesia",
+      "foto": {
+        "f": "batallas/img/mat-baler.jpg",
+        "c": "Fachada de la iglesia de Baler en abril de 2023. Es una foto del edificio actual, no del asedio.",
+        "a": "Ralff Nestor Nacor / Wikimedia Commons, CC BY-SA 4.0. Imagen reducida, misma licencia.",
+        "u": "https://commons.wikimedia.org/wiki/File:Baler_Church%2C_Aurora%2C_April_2023.jpg",
+        "lic": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "show": []
+    },
+    {
+      "id": "pueblo",
+      "t": "Los filipinos de Baler",
+      "h": "Junio–julio de 1898",
+      "txt": "La Comisión Histórica filipina documenta un núcleo local del Katipunan y nombra a Teodorico Luna Novicio, Norberto Valenzuela y Antero Amatorio. En julio cita a Calixto Villacorta al frente de las fuerzas filipinas. Baler no era un episodio aislado del movimiento independentista.",
+      "src": [
+        "nhcp",
+        "palafox"
+      ],
+      "view": "pueblo",
+      "show": []
+    },
+    {
+      "id": "noticias",
+      "t": "Una guerra terminada, una guarnición aislada",
+      "h": "Agosto de 1898–primavera de 1899",
+      "txt": "Manila cayó en agosto de 1898; España y Estados Unidos firmaron el Tratado de París en diciembre. Baler seguía rodeado por fuerzas filipinas. El destacamento recibió avisos, mensajeros y copias de documentos, pero Martín Cerezo desconfiaba de su autenticidad. El conflicto no había acabado para quienes defendían la independencia filipina: la República no había consentido la cesión pactada en París.",
+      "src": [
+        "nhcp",
+        "palafox",
+        "ihcm"
+      ],
+      "view": "noticias",
+      "show": []
+    },
+    {
+      "id": "desgaste",
+      "t": "El cerco se cobra más vidas que los combates",
+      "h": "1898–1899",
+      "txt": "Las fuentes coinciden en la gravedad de las enfermedades y la escasez. El diagnóstico retrospectivo no es unánime: se mencionan beriberi, escorbuto y disentería. El médico Rogelio Vigil de Quiñones atendió al destacamento. Los franciscanos Juan López y Félix Minaya, enviados para parlamentar, quedaron en la iglesia.",
+      "src": [
+        "nhcp",
+        "ihcm",
+        "museo"
+      ],
+      "view": "desgaste",
+      "show": []
+    },
+    {
+      "id": "enviado",
+      "t": "Los periódicos llegan a Baler",
+      "h": "Finales de mayo de 1899",
+      "txt": "El teniente coronel Cristóbal Aguilar llevó noticias desde Manila. Según los relatos del asedio, ni las noticias de la caída de la capital ni las actas previas habían bastado para despejar la sospecha de engaño. Cuando se marchó, dejó periódicos que Martín Cerezo pudo releer.",
+      "src": [
+        "ihcm",
+        "prensa",
+        "ucm"
+      ],
+      "view": "enviado",
+      "show": []
+    },
+    {
+      "id": "periodico",
+      "t": "La noticia de un traslado cambia todo",
+      "h": "2 de junio de 1899",
+      "txt": "Al repasar los periódicos dejados por el teniente coronel Aguilar, Martín Cerezo encontró el traslado a la reserva de Málaga de un oficial al que conocía: Francisco Díaz Navarro. Ese detalle privado y comprobable le pareció una prueba de que el periódico era auténtico. El recuerdo tradicional cita El Imparcial; un estudio localizó la noticia en La Correspondencia Militar del 6 de marzo de 1899 y no pudo acreditarla en El Imparcial. El hecho central se conserva, el nombre del ejemplar leído no se da por cerrado.",
+      "src": [
+        "ihcm",
+        "prensa",
+        "ucm"
+      ],
+      "view": "periodico",
+      "show": []
+    },
+    {
+      "id": "acuerdo",
+      "t": "Una salida pactada, sin quedar prisioneros",
+      "h": "2 de junio de 1899",
+      "txt": "Martín Cerezo y el médico Rogelio Vigil de Quiñones firmaron el acuerdo con el coronel filipino Simón Tecson y el mayor Nemesio Bartolomé. El acta estableció que no se trataría a los españoles como prisioneros de guerra. El instituto militar español distingue 33 supervivientes militares y dos frailes. El 30 de junio, Aguinaldo ordenó que recibieran salvoconducto y fueran tratados como amigos.",
+      "src": [
+        "nhcp",
+        "palafox",
+        "ihcm",
+        "prensa"
+      ],
+      "view": "acuerdo",
+      "show": []
+    },
+    {
+      "id": "regreso",
+      "t": "El salvoconducto y el viaje de regreso",
+      "h": "Junio–septiembre de 1899",
+      "txt": "Tras el acuerdo del 2 de junio, el decreto de Aguinaldo del día 30 dispuso que se les tratase como amigos y que se facilitase su salida. La comisión filipina fecha la partida desde Manila el 20 de julio y la llegada del Alicante a Barcelona el 1 de septiembre. La salida y el regreso no fueron el mismo acto.",
+      "src": [
+        "nhcp",
+        "prensa"
+      ],
+      "view": "regreso",
+      "show": []
+    },
+    {
+      "id": "memoria",
+      "t": "Lo que quedó en la memoria de ambos países",
+      "h": "1899 y después",
+      "txt": "En España se llamó a los supervivientes «los últimos de Filipinas». En Filipinas, la memoria del sitio incluye la acción de los revolucionarios de Baler y la decisión de Aguinaldo. El término «tercios» no corresponde a esta guarnición de finales del siglo XIX: el grupo militar era un destacamento de Cazadores Expedicionarios. El Museo del Ejército conserva piezas con las que se puede contrastar el relato posterior.",
+      "src": [
+        "nhcp",
+        "palafox",
+        "ihcm",
+        "museo"
+      ],
+      "view": "memoria",
+      "show": []
+    }
+  ],
+  "datos": [
+    [
+      "Duración",
+      "337 días en el cómputo español habitual; el refugio en la iglesia se fecha antes"
+    ],
+    [
+      "Final",
+      "2 de junio de 1899; no quedarían prisioneros"
+    ],
+    [
+      "Supervivientes",
+      "33 militares y dos religiosos, según el IHCM"
+    ]
+  ],
+  "datosrc": [
+    "nhcp",
+    "palafox",
+    "ihcm"
+  ],
+  "src": {
+    "nhcp": [
+      "National Historical Commission of the Philippines · Siege of Baler",
+      "https://nhcp.gov.ph/siege-of-baler/"
+    ],
+    "palafox": [
+      "Quennie Ann J. Palafox · la mirada filipina sobre Baler (NHCP)",
+      "https://nhcp.gov.ph/i-hate-you-but-i-love-you-the-story-of-the-filipino-hispano-friendship-in-the-siege-of-baler/"
+    ],
+    "ihcm": [
+      "Instituto de Historia y Cultura Militar · La gesta de Baler",
+      "https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/ultimos-filipinas.pdf"
+    ],
+    "museo": [
+      "Museo del Ejército · Los héroes de Baler",
+      "https://ejercito.defensa.gob.es/museo/exposiciones/exposicion_temporal/realizadas/exposiciones/EXPO_TEMPO_LOS_ULTIMOS_DE_FILIPINAS.html"
+    ],
+    "prensa": [
+      "Revista Filipina · estudio de la noticia, facsímil y acta",
+      "https://revista.carayanpress.com/resources/NoticiaPrensa.pdf"
+    ],
+    "ucm": [
+      "Revista de Historia Militar, Universidad Complutense · Los últimos de Filipinas",
+      "https://revistas.ucm.es/index.php/MILT/en/article/download/MILT9999110167A/3353"
+    ],
+    "balerimg": [
+      "Ralff Nestor Nacor · iglesia de Baler, 2023 · CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:Baler_Church%2C_Aurora%2C_April_2023.jpg"
+    ],
+    "natural": [
+      "Natural Earth · cartografía de contornos, dominio público",
+      "https://www.naturalearthdata.com/about/terms-of-use/"
+    ]
+  },
+  "v": 1,
+  "tema": "meseta",
+  "proj": {
+    "lon0": 0,
+    "lat0": 0,
+    "kx": 1,
+    "ky": 1,
+    "grat": [
+      115,
+      128,
+      10,
+      24,
+      0.5
+    ]
+  },
+  "geo": {
+    "ov": "",
+    "ovc": "",
+    "det": "M121.102,-18.615L121.254,-18.563L121.593,-18.376L121.717,-18.330L121.846,-18.295L121.948,-18.285L122.038,-18.328L122.077,-18.372L122.147,-18.487L122.221,-18.501L122.266,-18.459L122.300,-18.403L122.315,-18.320L122.294,-18.234L122.223,-18.157L122.179,-18.064L122.151,-17.756L122.152,-17.664L122.175,-17.576L122.237,-17.435L122.269,-17.395L122.362,-17.345L122.388,-17.307L122.393,-17.238L122.408,-17.178L122.468,-17.155L122.519,-17.125L122.500,-17.058L122.468,-16.990L122.426,-16.823L122.226,-16.435L122.214,-16.352L122.135,-16.185L121.975,-16.158L121.789,-16.077L121.685,-16.015L121.595,-15.933L121.561,-15.827L121.590,-15.778L121.609,-15.726L121.607,-15.670L121.579,-15.623L121.490,-15.510L121.452,-15.417L121.412,-15.375L121.392,-15.324L121.399,-15.267L121.435,-15.216L121.544,-14.999L121.661,-14.790L121.686,-14.765L121.695,-14.737L121.627,-14.682L121.628,-14.581L121.649,-14.481L121.752,-14.234L121.767,-14.168L121.800,-14.114L121.853,-14.063L121.912,-14.020L122.080,-13.947L122.144,-13.933L122.212,-13.930L122.228,-13.979L122.287,-13.996L122.274,-14.045L122.203,-14.112L122.200,-14.148L122.237,-14.175L122.283,-14.191L122.384,-14.264L122.491,-14.322L122.627,-14.318L122.761,-14.285L122.856,-14.251L122.934,-14.188L123.015,-14.080L123.071,-13.960L123.071,-13.903L123.057,-13.845L123.060,-13.789L123.102,-13.750L123.231,-13.747L123.297,-13.836L123.305,-13.937L123.259,-13.975L123.280,-14.025L123.320,-14.062L123.377,-14.029L123.432,-13.966L123.633,-13.898L123.684,-13.897L123.726,-13.884L123.816,-13.837L123.858,-13.800L123.806,-13.722L123.607,-13.704L123.550,-13.646L123.608,-13.528L123.704,-13.432L123.765,-13.354L123.819,-13.269L123.817,-13.192L123.785,-13.111L123.873,-13.117L123.955,-13.100L124.069,-13.032L124.105,-13.025L124.143,-13.036L124.137,-12.791L124.060,-12.567L123.962,-12.595L123.878,-12.690L123.895,-12.805L123.949,-12.916L123.918,-12.940L123.864,-12.931L123.802,-12.906L123.736,-12.897L123.627,-12.912L123.402,-13.033L123.311,-13.044L123.290,-13.099L123.296,-13.216L123.206,-13.354L123.192,-13.403L123.163,-13.442L122.896,-13.592L122.863,-13.617L122.781,-13.737L122.595,-13.908L122.543,-13.925L122.486,-13.930L122.468,-13.887L122.494,-13.820L122.504,-13.763L122.500,-13.703L122.508,-13.657L122.596,-13.562L122.609,-13.517L122.668,-13.395L122.675,-13.253L122.600,-13.194L122.515,-13.260L122.513,-13.314L122.498,-13.364L122.407,-13.493L122.377,-13.521L122.205,-13.648L122.073,-13.788L121.778,-13.938L121.743,-13.946L121.692,-13.935L121.643,-13.916L121.501,-13.842L121.451,-13.791L121.446,-13.712L121.344,-13.649L121.204,-13.640L121.096,-13.679L121.006,-13.758L120.932,-13.762L120.841,-13.885L120.729,-13.901L120.637,-13.804L120.617,-13.995L120.617,-14.188L120.643,-14.244L120.688,-14.291L120.922,-14.493L120.952,-14.558L120.941,-14.645L120.888,-14.716L120.804,-14.759L120.708,-14.777L120.638,-14.816L120.584,-14.881L120.547,-14.766L120.583,-14.595L120.589,-14.483L120.556,-14.441L120.496,-14.440L120.439,-14.453L120.396,-14.493L120.365,-14.608L120.284,-14.684L120.251,-14.793L120.214,-14.809L120.138,-14.800L120.082,-14.851L120.045,-14.978L120.037,-15.115L120.005,-15.229L119.959,-15.340L119.933,-15.431L119.892,-15.838L119.881,-15.875L119.860,-15.906L119.808,-15.952L119.769,-16.008L119.762,-16.055L119.773,-16.255L119.790,-16.303L119.831,-16.327L119.886,-16.287L119.930,-16.239L119.985,-16.215L120.033,-16.185L120.124,-16.066L120.160,-16.048L120.271,-16.051L120.337,-16.066L120.369,-16.110L120.389,-16.161L120.389,-16.222L120.325,-16.400L120.305,-16.529L120.304,-16.645L120.321,-16.762L120.409,-16.956L120.420,-17.090L120.412,-17.270L120.427,-17.377L120.425,-17.438L120.372,-17.535L120.358,-17.638L120.505,-18.163L120.551,-18.264L120.584,-18.369L120.600,-18.508L120.709,-18.546L120.814,-18.603L120.868,-18.599L120.925,-18.585L121.051,-18.614L121.102,-18.615ZM120.704,-13.479L120.755,-13.471L120.915,-13.501L120.981,-13.486L121.025,-13.429L121.079,-13.411L121.122,-13.381L121.203,-13.432L121.284,-13.374L121.357,-13.265L121.442,-13.188L121.523,-13.131L121.539,-13.089L121.490,-13.020L121.475,-12.932L121.480,-12.837L121.541,-12.638L121.519,-12.584L121.458,-12.508L121.412,-12.423L121.418,-12.389L121.400,-12.361L121.394,-12.301L121.357,-12.313L121.322,-12.304L121.289,-12.277L121.237,-12.219L121.155,-12.236L121.117,-12.253L121.108,-12.304L121.083,-12.339L121.049,-12.360L120.963,-12.447L120.922,-12.512L120.921,-12.581L120.899,-12.646L120.855,-12.704L120.796,-12.748L120.776,-12.791L120.769,-12.841L120.764,-12.970L120.680,-13.131L120.651,-13.169L120.573,-13.209L120.508,-13.260L120.481,-13.311L120.455,-13.394L120.438,-13.405L120.388,-13.402L120.338,-13.412L120.353,-13.473L120.401,-13.517L120.468,-13.522L120.653,-13.498L120.704,-13.479ZM121.922,-18.895L121.858,-18.823L121.825,-18.843L121.861,-18.913L121.860,-18.937L121.889,-18.992L121.943,-19.010L121.988,-18.957L121.922,-18.895ZM121.521,-19.362L121.531,-19.271L121.472,-19.273L121.383,-19.328L121.375,-19.356L121.376,-19.380L121.392,-19.399L121.521,-19.362ZM121.960,-20.366L121.941,-20.354L121.914,-20.359L121.941,-20.454L121.991,-20.480L122.031,-20.469L121.960,-20.366ZM121.878,-20.782L121.830,-20.700L121.791,-20.701L121.796,-20.747L121.848,-20.841L121.867,-20.839L121.878,-20.782ZM120.271,-13.751L120.273,-13.683L120.104,-13.782L120.099,-13.817L120.103,-13.843L120.121,-13.858L120.211,-13.821L120.271,-13.751ZM121.915,-13.540L121.977,-13.537L121.996,-13.547L122.115,-13.463L122.107,-13.421L122.122,-13.365L122.055,-13.269L122.042,-13.236L122.005,-13.205L121.876,-13.282L121.829,-13.329L121.815,-13.424L121.866,-13.566L121.915,-13.540ZM123.282,-12.853L123.367,-12.701L123.274,-12.805L123.166,-12.876L123.054,-12.993L122.973,-13.035L122.949,-13.059L122.958,-13.107L123.017,-13.116L123.044,-13.113L123.206,-12.905L123.282,-12.853ZM122.175,-14.049L122.172,-14.008L121.956,-14.156L121.946,-14.181L121.946,-14.205L121.959,-14.229L122.175,-14.049ZM122.033,-15.005L122.052,-14.970L122.032,-14.972L122.017,-14.965L121.970,-14.893L122.022,-14.759L121.990,-14.662L121.933,-14.656L121.911,-14.667L121.922,-14.715L121.935,-14.737L121.923,-14.800L121.889,-14.840L121.862,-14.917L121.820,-14.964L121.840,-15.038L121.972,-15.046L122.033,-15.005ZM121.252,-19.082L121.247,-19.015L121.196,-19.051L121.185,-19.101L121.190,-19.139L121.213,-19.184L121.245,-19.143L121.252,-19.082Z",
+    "coast": "M121.102,-18.615L121.254,-18.563L121.593,-18.376L121.717,-18.330L121.846,-18.295L121.948,-18.285L122.038,-18.328L122.077,-18.372L122.147,-18.487L122.221,-18.501L122.266,-18.459L122.300,-18.403L122.315,-18.320L122.294,-18.234L122.223,-18.157L122.179,-18.064L122.151,-17.756L122.152,-17.664L122.175,-17.576L122.237,-17.435L122.269,-17.395L122.362,-17.345L122.388,-17.307L122.393,-17.238L122.408,-17.178L122.468,-17.155L122.519,-17.125L122.500,-17.058L122.468,-16.990L122.426,-16.823L122.226,-16.435L122.214,-16.352L122.135,-16.185L121.975,-16.158L121.789,-16.077L121.685,-16.015L121.595,-15.933L121.561,-15.827L121.590,-15.778L121.609,-15.726L121.607,-15.670L121.579,-15.623L121.490,-15.510L121.452,-15.417L121.412,-15.375L121.392,-15.324L121.399,-15.267L121.435,-15.216L121.544,-14.999L121.661,-14.790L121.686,-14.765L121.695,-14.737L121.627,-14.682L121.628,-14.581L121.649,-14.481L121.752,-14.234L121.767,-14.168L121.800,-14.114L121.853,-14.063L121.912,-14.020L122.080,-13.947L122.144,-13.933L122.212,-13.930L122.228,-13.979L122.287,-13.996L122.274,-14.045L122.203,-14.112L122.200,-14.148L122.237,-14.175L122.283,-14.191L122.384,-14.264L122.491,-14.322L122.627,-14.318L122.761,-14.285L122.856,-14.251L122.934,-14.188L123.015,-14.080L123.071,-13.960L123.071,-13.903L123.057,-13.845L123.060,-13.789L123.102,-13.750L123.231,-13.747L123.297,-13.836L123.305,-13.937L123.259,-13.975L123.280,-14.025L123.320,-14.062L123.377,-14.029L123.432,-13.966L123.633,-13.898L123.684,-13.897L123.726,-13.884L123.816,-13.837L123.858,-13.800L123.806,-13.722L123.607,-13.704L123.550,-13.646L123.608,-13.528L123.704,-13.432L123.765,-13.354L123.819,-13.269L123.817,-13.192L123.785,-13.111L123.873,-13.117L123.955,-13.100L124.069,-13.032L124.105,-13.025L124.143,-13.036L124.137,-12.791L124.060,-12.567L123.962,-12.595L123.878,-12.690L123.895,-12.805L123.949,-12.916L123.918,-12.940L123.864,-12.931L123.802,-12.906L123.736,-12.897L123.627,-12.912L123.402,-13.033L123.311,-13.044L123.290,-13.099L123.296,-13.216L123.206,-13.354L123.192,-13.403L123.163,-13.442L122.896,-13.592L122.863,-13.617L122.781,-13.737L122.595,-13.908L122.543,-13.925L122.486,-13.930L122.468,-13.887L122.494,-13.820L122.504,-13.763L122.500,-13.703L122.508,-13.657L122.596,-13.562L122.609,-13.517L122.668,-13.395L122.675,-13.253L122.600,-13.194L122.515,-13.260L122.513,-13.314L122.498,-13.364L122.407,-13.493L122.377,-13.521L122.205,-13.648L122.073,-13.788L121.778,-13.938L121.743,-13.946L121.692,-13.935L121.643,-13.916L121.501,-13.842L121.451,-13.791L121.446,-13.712L121.344,-13.649L121.204,-13.640L121.096,-13.679L121.006,-13.758L120.932,-13.762L120.841,-13.885L120.729,-13.901L120.637,-13.804L120.617,-13.995L120.617,-14.188L120.643,-14.244L120.688,-14.291L120.922,-14.493L120.952,-14.558L120.941,-14.645L120.888,-14.716L120.804,-14.759L120.708,-14.777L120.638,-14.816L120.584,-14.881L120.547,-14.766L120.583,-14.595L120.589,-14.483L120.556,-14.441L120.496,-14.440L120.439,-14.453L120.396,-14.493L120.365,-14.608L120.284,-14.684L120.251,-14.793L120.214,-14.809L120.138,-14.800L120.082,-14.851L120.045,-14.978L120.037,-15.115L120.005,-15.229L119.959,-15.340L119.933,-15.431L119.892,-15.838L119.881,-15.875L119.860,-15.906L119.808,-15.952L119.769,-16.008L119.762,-16.055L119.773,-16.255L119.790,-16.303L119.831,-16.327L119.886,-16.287L119.930,-16.239L119.985,-16.215L120.033,-16.185L120.124,-16.066L120.160,-16.048L120.271,-16.051L120.337,-16.066L120.369,-16.110L120.389,-16.161L120.389,-16.222L120.325,-16.400L120.305,-16.529L120.304,-16.645L120.321,-16.762L120.409,-16.956L120.420,-17.090L120.412,-17.270L120.427,-17.377L120.425,-17.438L120.372,-17.535L120.358,-17.638L120.505,-18.163L120.551,-18.264L120.584,-18.369L120.600,-18.508L120.709,-18.546L120.814,-18.603L120.868,-18.599L120.925,-18.585L121.051,-18.614L121.102,-18.615ZM120.704,-13.479L120.755,-13.471L120.915,-13.501L120.981,-13.486L121.025,-13.429L121.079,-13.411L121.122,-13.381L121.203,-13.432L121.284,-13.374L121.357,-13.265L121.442,-13.188L121.523,-13.131L121.539,-13.089L121.490,-13.020L121.475,-12.932L121.480,-12.837L121.541,-12.638L121.519,-12.584L121.458,-12.508L121.412,-12.423L121.418,-12.389L121.400,-12.361L121.394,-12.301L121.357,-12.313L121.322,-12.304L121.289,-12.277L121.237,-12.219L121.155,-12.236L121.117,-12.253L121.108,-12.304L121.083,-12.339L121.049,-12.360L120.963,-12.447L120.922,-12.512L120.921,-12.581L120.899,-12.646L120.855,-12.704L120.796,-12.748L120.776,-12.791L120.769,-12.841L120.764,-12.970L120.680,-13.131L120.651,-13.169L120.573,-13.209L120.508,-13.260L120.481,-13.311L120.455,-13.394L120.438,-13.405L120.388,-13.402L120.338,-13.412L120.353,-13.473L120.401,-13.517L120.468,-13.522L120.653,-13.498L120.704,-13.479ZM121.922,-18.895L121.858,-18.823L121.825,-18.843L121.861,-18.913L121.860,-18.937L121.889,-18.992L121.943,-19.010L121.988,-18.957L121.922,-18.895ZM121.521,-19.362L121.531,-19.271L121.472,-19.273L121.383,-19.328L121.375,-19.356L121.376,-19.380L121.392,-19.399L121.521,-19.362ZM121.960,-20.366L121.941,-20.354L121.914,-20.359L121.941,-20.454L121.991,-20.480L122.031,-20.469L121.960,-20.366ZM121.878,-20.782L121.830,-20.700L121.791,-20.701L121.796,-20.747L121.848,-20.841L121.867,-20.839L121.878,-20.782ZM120.271,-13.751L120.273,-13.683L120.104,-13.782L120.099,-13.817L120.103,-13.843L120.121,-13.858L120.211,-13.821L120.271,-13.751ZM121.915,-13.540L121.977,-13.537L121.996,-13.547L122.115,-13.463L122.107,-13.421L122.122,-13.365L122.055,-13.269L122.042,-13.236L122.005,-13.205L121.876,-13.282L121.829,-13.329L121.815,-13.424L121.866,-13.566L121.915,-13.540ZM123.282,-12.853L123.367,-12.701L123.274,-12.805L123.166,-12.876L123.054,-12.993L122.973,-13.035L122.949,-13.059L122.958,-13.107L123.017,-13.116L123.044,-13.113L123.206,-12.905L123.282,-12.853ZM122.175,-14.049L122.172,-14.008L121.956,-14.156L121.946,-14.181L121.946,-14.205L121.959,-14.229L122.175,-14.049ZM122.033,-15.005L122.052,-14.970L122.032,-14.972L122.017,-14.965L121.970,-14.893L122.022,-14.759L121.990,-14.662L121.933,-14.656L121.911,-14.667L121.922,-14.715L121.935,-14.737L121.923,-14.800L121.889,-14.840L121.862,-14.917L121.820,-14.964L121.840,-15.038L121.972,-15.046L122.033,-15.005ZM121.252,-19.082L121.247,-19.015L121.196,-19.051L121.185,-19.101L121.190,-19.139L121.213,-19.184L121.245,-19.143L121.252,-19.082Z",
+    "riv": "",
+    "flood": "",
+    "areas": "",
+    "beach": {}
+  },
+  "views": {
+    "luzon": [
+      119.7,
+      13.8,
+      122.7,
+      17.8,
+      "det"
+    ],
+    "iglesia": [
+      120.8,
+      15.14,
+      122.35,
+      16.5,
+      "det"
+    ],
+    "pueblo": [
+      121.05,
+      15.3,
+      122.5,
+      16.28,
+      "det"
+    ],
+    "noticias": [
+      120.25,
+      13.86,
+      121.89,
+      15.35,
+      "det"
+    ],
+    "desgaste": [
+      120.9,
+      15.2,
+      122.34,
+      16.37,
+      "det"
+    ],
+    "enviado": [
+      120.35,
+      13.92,
+      122.23,
+      16.5,
+      "det"
+    ],
+    "periodico": [
+      121.14,
+      15.36,
+      122.27,
+      16.44,
+      "det"
+    ],
+    "acuerdo": [
+      120.95,
+      15.08,
+      122.38,
+      16.4,
+      "det"
+    ],
+    "regreso": [
+      120.16,
+      13.61,
+      122.42,
+      16.4,
+      "det"
+    ],
+    "memoria": [
+      120.21,
+      14.35,
+      122.8,
+      17,
+      "det"
+    ]
+  },
+  "places": [
+    {
+      "id": "0-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "luzon"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "0-1",
+      "n": "Manila",
+      "ll": [
+        121.0,
+        14.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "luzon"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "0-2",
+      "n": "Luzón",
+      "ll": [
+        120.85,
+        16.67
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "luzon"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "1-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "iglesia"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "2-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "pueblo"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "3-0",
+      "n": "Manila",
+      "ll": [
+        121.0,
+        14.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "noticias"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "4-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "desgaste"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "5-0",
+      "n": "Manila",
+      "ll": [
+        121.0,
+        14.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "enviado"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "5-1",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "enviado"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "6-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "periodico"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "7-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "acuerdo"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "8-0",
+      "n": "Manila",
+      "ll": [
+        121.0,
+        14.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "regreso"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "9-0",
+      "n": "Baler",
+      "ll": [
+        121.6,
+        15.8
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "memoria"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    },
+    {
+      "id": "9-1",
+      "n": "Manila",
+      "ll": [
+        121.0,
+        14.6
+      ],
+      "k": "city",
+      "lv": "det",
+      "vw": [
+        "memoria"
+      ],
+      "lx": 0,
+      "ly": -8,
+      "la": "middle"
+    }
+  ],
+  "obs": {},
+  "units": [],
+  "defs": [],
+  "leyenda": [
+    [
+      "<circle r=\"3.2\" fill=\"#3b2b16\"/>",
+      "Lugar histórico (escala regional)"
+    ]
+  ],
+  "credito": "Contorno actual simplificado: Natural Earth (dominio público). Los puntos son referencias geográficas, no posiciones de tropas.",
+  "caps": [
+    {
+      "s": 0,
+      "t": "El comienzo"
+    },
+    {
+      "s": 3,
+      "t": "El aislamiento"
+    },
+    {
+      "s": 6,
+      "t": "La salida"
+    }
+  ],
+  "vnote": {
+    "luzon": "Luzón: Baler y Manila",
+    "iglesia": "Baler: la iglesia del episodio",
+    "pueblo": "Baler y su comunidad",
+    "noticias": "Manila: noticia de la caída",
+    "desgaste": "Baler: la comunidad sitiada",
+    "enviado": "Manila y Baler: avisos",
+    "periodico": "Baler: el periódico",
+    "acuerdo": "Baler: el acuerdo",
+    "regreso": "Manila: partida de los supervivientes",
+    "memoria": "Baler y Manila: memoria compartida"
+  },
+  "fuerzas": {
+    "lados": [
+      "ladoA",
+      "ladoB"
+    ],
+    "src": [
+      "nhcp",
+      "palafox",
+      "ihcm"
+    ],
+    "ladoA": {
+      "t": "Destacamento español",
+      "nat": [],
+      "medios": [],
+      "mandos": [
+        [
+          "Mandos o grupos",
+          "Enrique de las Morenas; Saturnino Martín Cerezo"
+        ]
+      ],
+      "cifras": [
+        [
+          "Contexto",
+          "Cazadores Expedicionarios, más personal sanitario y religioso. No eran tercios."
+        ]
+      ]
+    },
+    "ladoB": {
+      "t": "Fuerzas revolucionarias filipinas",
+      "nat": [],
+      "medios": [],
+      "mandos": [
+        [
+          "Mandos o grupos",
+          "Teodorico Luna Novicio, Calixto Villacorta y Simón Tecson"
+        ]
+      ],
+      "cifras": [
+        [
+          "Contexto",
+          "Tecson firmó con el mayor Nemesio Bartolomé; el presidente Aguinaldo dio salvoconducto."
+        ]
+      ]
+    }
+  }
+}

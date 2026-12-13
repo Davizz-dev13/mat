@@ -236,5 +236,8 @@
    "En 17 pasos: los reflectores de Seelow, la carrera entre Zhúkov y Kónev, el cerco, el encuentro en el Elba, la bolsa de Halbe, el combate casa por casa, el Reichstag, la rendición de Weidling y la bandera de Jaldéi. El mapa se cubre de ruinas.",
    "In 17 steps: the Seelow searchlights, the race between Zhukov and Konev, the encirclement, the meeting on the Elbe, the Halbe pocket, house-to-house fighting, the Reichstag, Weidling’s surrender and Khaldei’s flag. The map turns to ruins."
   ]
- }
+ },
+  {"id": "empel", "tema": "meseta", "t": "El milagro de Empel", "fecha": "Diciembre de 1585", "lugar": "Bommelerwaard, Países Bajos", "d": ["En 8 pasos. Los diques abiertos aislaron a miles de soldados del Ejército de Flandes. La helada cambió su suerte. La tradición española recuerda, además, el hallazgo de una imagen de la Inmaculada.", "8 steps. The flooded Bommelerwaard, the freeze and the tradition of the Immaculate Conception."]},
+  {"id": "cagayan", "tema": "mar", "t": "Cagayán: la expedición de Carrión", "fecha": "1582", "lugar": "Norte de Luzón, Filipinas", "d": ["En 8 pasos. Una expedición pequeña se enfrentó a corsarios en el norte de Luzón. La carta contemporánea habla de unos sesenta defensores, contando la gente de mar, frente a un millar estimado en el río. No confirma el «24 contra 700».", "8 steps. Vigan, the Cagayan River and the limits of the 1582 eyewitness accounts."]},
+  {"id": "baler", "tema": "meseta", "t": "El sitio de Baler: los últimos de Filipinas", "fecha": "Junio de 1898–2 de junio de 1899", "lugar": "Baler, Luzón, Filipinas", "d": ["En 10 pasos. Una guarnición resistió en la iglesia de Baler durante meses después de terminar la guerra hispano-estadounidense. Una noticia rutinaria en un periódico, y no un nuevo ultimátum, convenció a su jefe de que aquello había acabado.", "10 steps. A Spanish garrison isolated in a Philippine church, the news from Manila and the 1899 agreement."]}
 ]
