@@ -3087,7 +3087,7 @@
       "date": "1943 · Referencia histórica",
       "type": "Tercio",
       "intro": "",
-      "image": "",
+      "image": "foto-gran-capitan-2024.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3133,7 +3133,7 @@
       "date": "2017 · Referencia histórica",
       "type": "Tercio",
       "intro": "",
-      "image": "",
+      "image": "foto-duque-de-alba.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3180,7 +3180,7 @@
       "date": "1939 · Referencia histórica",
       "type": "Tercio",
       "intro": "",
-      "image": "",
+      "image": "foto-don-juan-de-austria.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3218,7 +3218,7 @@
       "date": "1950 · Referencia histórica",
       "type": "Tercio",
       "intro": "",
-      "image": "",
+      "image": "foto-alejandro-farnesio.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3286,7 +3286,7 @@
       "date": "1985 · Referencia histórica",
       "type": "Grupo de Regulares",
       "intro": "",
-      "image": "",
+      "image": "regulares-banda.jpg",
       "facts": [
         [
           "Escudo propio",
@@ -3344,7 +3344,7 @@
       "date": "2002 · Referencia histórica",
       "type": "Grupo de Regulares",
       "intro": "",
-      "image": "",
+      "image": "foto-regulares-melilla-2015.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3450,7 +3450,7 @@
       "date": "1802 · Referencia histórica",
       "type": "Regimiento de Ingenieros",
       "intro": "Recorrido por los orígenes, los traslados y las condecoraciones documentadas del regimiento.",
-      "image": "",
+      "image": "foto-ingenieros-7-2024.jpg",
       "facts": [],
       "extras": [],
       "songs": [],
@@ -3759,6 +3759,54 @@
     }
   ],
   "media": {
+    "foto-ingenieros-7-2024.jpg": {
+      "alt": "Compañía de Apoyo del Regimiento de Ingenieros n.º 7 en formación durante una ceremonia",
+      "by": "Ministerio de Defensa · Ejército de Tierra · Regimiento de Ingenieros n.º 7",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Ceuta/ring7/Noticias/2024/008_Patron.html",
+      "caption": "Compañía de Apoyo del Regimiento de Ingenieros n.º 7 en el acto de San Fernando, Ceuta, 30 de mayo de 2024."
+    },
+    "foto-regulares-melilla-2015.jpg": {
+      "alt": "Integrantes de Regulares de Melilla con tarbush y capa en el desfile en Madrid",
+      "by": "Javier Perez Montes",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Desfile_del_12_de_octubre_de_2015_28.jpg",
+      "caption": "Grupo de Regulares de Melilla n.º 52 en el desfile del Día de la Fiesta Nacional de 2015, Madrid. Imagen reducida."
+    },
+    "foto-alejandro-farnesio.jpg": {
+      "alt": "Legionarios del Tercio Alejandro Farnesio durante un acto ceremonial",
+      "by": "2 bandera",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:060_Legi%C3%B3n_Espa%C3%B1ola_TERCIO_ALEJANDRO_FARNESIO_4_de_la_legion.jpg",
+      "caption": "Legionarios del Tercio «Alejandro Farnesio», 4.º de La Legión, en un acto del 8 de diciembre de 2005. Imagen reducida."
+    },
+    "foto-don-juan-de-austria.jpg": {
+      "alt": "Destacamento del Tercio Don Juan de Austria en formación durante el desfile de París",
+      "by": "Davric",
+      "lic": "Dominio público por cesión del autor",
+      "license": "https://commons.wikimedia.org/wiki/File:3e_R%C3%A9giment_Don_Juan_de_Austria_de_la.jpg#Licensing",
+      "source": "https://commons.wikimedia.org/wiki/File:3e_R%C3%A9giment_Don_Juan_de_Austria_de_la.jpg",
+      "caption": "Destacamento del 7.º Batallón del Tercio «Don Juan de Austria», 3.º de La Legión, en el desfile del 14 de julio de 2007 en París. Imagen reducida."
+    },
+    "foto-duque-de-alba.jpg": {
+      "alt": "Legionarios del Tercio Duque de Alba frente a la iglesia de Nuestra Señora de África, en Ceuta",
+      "by": "Mario Sanchez Bueno",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Miembros_del_Tercio_Duque_de_Alba_II_de_la_Legi%C3%B3n_ante_la_iglesia_de_Nuestra_Se%C3%B1ora_de_%C3%81frica_(Semana_Santa_en_Ceuta%2C_2012).jpg",
+      "caption": "El Tercio «Duque de Alba», 2.º de La Legión, ante la iglesia de Nuestra Señora de África, durante la Semana Santa de Ceuta de 2012. Imagen reducida."
+    },
+    "foto-gran-capitan-2024.jpg": {
+      "alt": "Desfile a pie del Tercio Gran Capitán durante el aniversario de La Legión",
+      "by": "Ministerio de Defensa · Ejército de Tierra · EBC TERLEG1",
+      "lic": "Reutilización · aviso legal del Ejército de Tierra",
+      "license": "https://ejercito.defensa.gob.es/aviso-legal.html",
+      "source": "https://ejercito.defensa.gob.es/unidades/Melilla/tercio_gran_capitan1/Noticias/2024/013_CIVANIVERSARIO.html",
+      "caption": "Desfile a pie del Tercio «Gran Capitán», 1.º de La Legión, en el 104.º aniversario fundacional. Reseña publicada el 30 de septiembre de 2024."
+    },
     "juridico-alfereces-2017.jpg": {
       "alt": "Grupo de alféreces alumnos del Cuerpo Jurídico Militar y sus anfitriones en el Tribunal Militar Central",
       "by": "Ministerio de Defensa · Jurisdicción Militar",
