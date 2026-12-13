@@ -207,6 +207,90 @@
     "marSala": [
       "Un Scorpion en la colección histórica · Defensa.com",
       "https://www.defensa.com/espana/pequeno-pero-maton-carro-combate-scorpion-infanteria-marina"
+    ],
+    "boeUse": [
+      "Orden DEF/1756/2016, norma 8.ª · BOE",
+      "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=9"
+    ],
+    "boeEsc": [
+      "Orden DEF/1756/2016, edición oficial · BOE",
+      "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf"
+    ],
+    "legColSalas": [
+      "Salas de la colección de La Legión · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-legion/colecciones"
+    ],
+    "regColeccion": [
+      "Salas y colecciones de Regulares · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-regulares/colecciones"
+    ],
+    "c101Museo": [
+      "El Aviojet, pieza destacada (2022) · Museo del Aire",
+      "https://ejercitodelaireydelespacio.defensa.gob.es/EA/museodelaire/actividades/pieza/3T2022.pdf"
+    ],
+    "v1961": [
+      "Aniversario e historia de la Compañía de Viella · Ejército de Tierra",
+      "https://ejercito.defensa.gob.es/unidades/Huesca/rczm_galicia64/Noticias/2025/29.html?__locale=es"
+    ],
+    "vAlbum": [
+      "Álbum de la compañía de la División Navarra · Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/Category:Compa%C3%B1%C3%ADa_de_Esquiadores-Escaladores_de_la_Divisi%C3%B3n_de_Monta%C3%B1a_Navarra_n.%C2%B0_6"
+    ],
+    "montH": [
+      "Historial de la Escuela Militar de Montaña · Ejército de Tierra",
+      "https://ejercito.defensa.gob.es/unidades/Huesca/emmoe/Historial/index.html"
+    ],
+    "montM": [
+      "Colección museográfica de Montaña y Operaciones Especiales · Patrimonio Cultural de Defensa",
+      "https://patrimoniocultural.defensa.gob.es/es/centros/coleccion-emmoe/colecciones"
+    ],
+    "moeH": [
+      "Historial y símbolos del MOE · Ejército de Tierra",
+      "https://ejercito.defensa.gob.es/unidades/Alicante/cg_moe/Historial/index.html"
+    ],
+    "ezH": [
+      "Historial del EZAPAC · Ejército del Aire y del Espacio",
+      "https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es/Unidades/Unidad/275ac73c-9f29-11ee-b1b1-005056bf91c5/?path=%2Fsites%2Finternet.es%2F.content%2Funidad%2Funidad_00034.xml&resourceId=275ac73c-9f29-11ee-b1b1-005056bf91c5"
+    ],
+    "ezMus": [
+      "Guion de la Primera Bandera de Paracaidistas · Museo de Aeronáutica y Astronáutica",
+      "https://ejercitodelaireydelespacio.defensa.gob.es/EA/museodelaire/actividades/pieza/1T2022.pdf"
+    ],
+    "elcanoH": [
+      "Historia del buque escuela · Armada",
+      "https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquessuperficie/prefLang-es/14Buqueescuela--01buque-escuela-juan-sebastian-de-elcano-a-71"
+    ],
+    "peralM": [
+      "Sala Isaac Peral · Museo Naval de Cartagena",
+      "https://patrimoniocultural.defensa.gob.es/en/centros/museo-naval-cartagena/piezas-destacadas"
+    ],
+    "peralI": [
+      "Isaac Peral y su submarino · Instituto de Historia y Cultura Naval",
+      "https://armada.defensa.gob.es/archivo/mardigitalrevistas/cuadernosihcn/71cuaderno/cap03.pdf"
+    ],
+    "aguila40": [
+      "40 años de Patrulla Águila · RTVE",
+      "https://www.rtve.es/noticias/20250615/patrulla-aguila-40-anos-acrobacias-tinen-rojo-gualda-cielos-espana/16624598.shtml"
+    ],
+    "aspaH": [
+      "Historia de la Patrulla Aspa · Ejército del Aire y del Espacio",
+      "https://patrullaaspa.defensa.gob.es/aspa.html"
+    ],
+    "ccNorm2016": [
+      "Denominación y distinción de prendas en 2016 · BOE",
+      "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf"
+    ],
+    "medBoe": [
+      "Reglamento y láminas oficiales de la Orden de San Fernando · BOE",
+      "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf"
+    ],
+    "regMed": [
+      "Condecoraciones de Regulares · Ejército de Tierra",
+      "https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Historial/Condecoraciones.html"
+    ],
+    "legMed": [
+      "Exposición de La Legión · Museo del Ejército",
+      "https://ejercito.defensa.gob.es/museo/Galerias/documentos/EXPOSICIONES/Folleto_exposicion_legion.pdf"
     ]
   },
   "units": [
@@ -260,8 +344,7 @@
         ]
       ],
       "extras": [
-        "legion-bandera.jpg",
-        "legion-museo.jpg"
+        "legion-bandera.jpg"
       ],
       "songs": [
         [
@@ -330,7 +413,53 @@
             "bosnia"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Indumentaria de desfile",
+            "2008 · Testimonio fotográfico",
+            "El desfile permite ver el uniforme verde y la prenda de cabeza característica. La Sala de España de la colección de Ceuta permite comparar esa imagen con prendas de distintas épocas.",
+            "legion.jpg",
+            [
+              "legColSalas"
+            ]
+          ]
+        ],
+        "armamento": [
+          [
+            "Pistola Mauser de la colección",
+            "Siglo XX · Pieza expuesta",
+            "El ejemplar fotografiado en Almería se presenta como objeto de colección. Ceuta conserva, por separado, armamento procedente de la campaña de Marruecos; eso no establece la procedencia de esta pieza de Almería.",
+            "legion-museo.jpg",
+            [
+              "legColSalas"
+            ]
+          ]
+        ],
+        "medallas": [
+          [
+            "Cruz Laureada de San Fernando",
+            "Condecoración individual",
+            "El Museo del Ejército documenta concesiones individuales y colectivas en el historial de La Legión. La imagen muestra la forma de la cruz, no una pieza atribuida.",
+            "laureada1.jpg",
+            [
+              "legMed",
+              "medBoe"
+            ]
+          ],
+          [
+            "Medalla Militar Individual",
+            "Condecoración individual",
+            "La lámina oficial permite ver el anverso y el reverso. No representa una medalla concedida a una persona concreta.",
+            "medalla-individual.jpg",
+            [
+              "legMed",
+              "medBoe"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "bripac",
@@ -430,7 +559,43 @@
             "briPak"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Uniformes de la Sala Paracaidista",
+            "Desde 1961 · Colección histórica",
+            "El museo conserva prendas de distintas épocas. La ficha institucional documenta la incorporación en 1961 de un uniforme mimetizado; sus imágenes permanecen enlazadas a la colección.",
+            null,
+            [
+              "briMuseo"
+            ]
+          ]
+        ],
+        "armamento": [
+          [
+            "Fusiles históricos del museo",
+            "Siglo XX · Colección paracaidista",
+            "La sala reúne varios modelos históricos de CETME junto con otros objetos. El interés de la vitrina es mostrar la evolución de los fondos, no enumerar armas actuales ni explicar su empleo. La foto es de una pieza comparable de la colección de La Legión en Almería, no de esta sala.",
+            "cetme-museo.jpg",
+            [
+              "briMuseo"
+            ]
+          ]
+        ],
+        "medallas": [
+          [
+            "Medalla Militar Individual",
+            "Ifni, 1957–1958 · Piezas de la Sala Paracaidista",
+            "La sala reúne recuerdos de condecorados con la Medalla Militar, además de cruces de guerra. El dibujo del BOE ilustra la modalidad individual de esta condecoración, sin identificarlo con una pieza del museo.",
+            "medalla-individual.jpg",
+            [
+              "briMuseo",
+              "medBoe"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "regulares",
@@ -483,7 +648,8 @@
         ]
       ],
       "extras": [
-        "regulares-banda.jpg"
+        "regulares-campamento.jpg",
+        "regulares-caballeria.jpg"
       ],
       "songs": [
         [
@@ -517,6 +683,14 @@
           ]
         ],
         [
+          "1912–1916",
+          "Dos imágenes de época",
+          "Una fotografía de prensa de 1912 muestra la caballería de Regulares; otra de 1916 documenta el antiguo campamento de Tetuán. Las dos son testimonios del periodo colonial y no añaden puntos fuera de España al mapa.",
+          [
+            "regHistoria"
+          ]
+        ],
+        [
           "1922",
           "Alhucemas n.º 5, un grupo histórico",
           "El historial de Melilla documenta la creación del Grupo de Fuerzas Regulares Indígenas de Alhucemas n.º 5 en 1922, con origen en la antigua sede de Seganga, en el Protectorado. Ese lugar queda fuera del mapa de España.",
@@ -533,7 +707,52 @@
             "regHistoria"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Tarbush y capa de desfile",
+            "Tradición ceremonial",
+            "La foto permite distinguir el tarbush rojo y la capa de desfile que acompaña a la Banda de Guerra. El historial del Grupo de Ceuta explica los elementos de su indumentaria ceremonial.",
+            "regulares-banda.jpg",
+            [
+              "regHistoria"
+            ]
+          ],
+          [
+            "Gorra de plato de oficial",
+            "Pieza de museo · fecha de la prenda no indicada",
+            "Un ejemplo de prenda distinta del tarbush. El archivo de la fotografía la identifica como una gorra de oficial de Regulares del Museo de Armería de Álava; la ficha no le atribuye fecha ni unidad concretas.",
+            "regulares-prenda.jpg",
+            [
+              "regColeccion"
+            ]
+          ]
+        ],
+        "armamento": [
+          [
+            "Armamento de la Sala Berenguer",
+            "Colección histórica",
+            "Patrimonio Cultural de Defensa describe expositores de armamento y material de varias épocas. Como la página no identifica cada ejemplar, este apartado no asigna un modelo ni una fecha sin una ficha de pieza. La imagen es de otra colección militar en Almería y sirve como referencia visual: no ilustra la vitrina ni el inventario de la Sala Berenguer.",
+            "legion-mauser.jpg",
+            [
+              "regColeccion"
+            ]
+          ]
+        ],
+        "medallas": [
+          [
+            "Laureada Colectiva",
+            "Condecoración colectiva",
+            "El historial de Regulares registra Laureadas Colectivas. La imagen muestra la corbata sobre una enseña según el reglamento, no la medalla individual ni un objeto atribuido al Grupo.",
+            "laureada-colectiva.jpg",
+            [
+              "regMed",
+              "medBoe"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "tercio-armada",
@@ -584,8 +803,7 @@
         ]
       ],
       "extras": [
-        "infanteria-emblema.png",
-        "armada-gala.png"
+        "infanteria-emblema.png"
       ],
       "songs": [
         [
@@ -650,7 +868,99 @@
             "marBos"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Gala A",
+            "2016 · Ceremonial",
+            "Una de las modalidades de gala. La orden de 2016 reservaba la gala, entre otros actos, para juras de bandera, entregas de enseñas y celebraciones solemnes.",
+            "armada-gala.png",
+            [
+              "boeUse",
+              "oldDress"
+            ]
+          ],
+          [
+            "Gala B",
+            "2016 · Ceremonial",
+            "Otra modalidad del mismo tipo de uniforme; la lámina permite comparar su parte superior blanca con la azul de la modalidad A. Sigue siendo gala, no uniforme de diario.",
+            "armada-gala-b.jpg",
+            [
+              "boeUse"
+            ]
+          ],
+          [
+            "Etiqueta B",
+            "2016 · Protocolo",
+            "Para actos oficiales que la exigían y actos sociales con etiqueta. La norma equiparaba esta categoría con el esmoquin. No era otro nombre para la gala.",
+            "armada-etiqueta-b.jpg",
+            [
+              "boeUse"
+            ]
+          ],
+          [
+            "Diario A",
+            "2016 · Representación",
+            "La orden lo describía como uniforme representativo para actos en los que no se indicaba uno distinto y para ocasiones civiles de vestimenta formal.",
+            "armada-diario-a.jpg",
+            [
+              "boeUse"
+            ]
+          ],
+          [
+            "Diario C",
+            "2016 · Representación",
+            "Otra modalidad de diario. En sus figuras se ve bien el contraste con la modalidad A: camisa blanca de manga corta en lugar de las prendas exteriores oscuras de aquella lámina.",
+            "armada-diario-c.jpg",
+            [
+              "boeUse"
+            ]
+          ],
+          [
+            "Trabajo A",
+            "2016 · Actividad cotidiana",
+            "La norma de 2016 lo destinaba a las actividades cotidianas. La lámina no representa una uniformidad de campaña.",
+            "armada-trabajo-a.jpg",
+            [
+              "boeUse"
+            ]
+          ]
+        ],
+        "vehiculos": [
+          [
+            "Galera Real",
+            "1571 · Tradición naval",
+            "El Museo Naval explica Lepanto a través de la galera Real. La foto muestra una réplica de museo en Barcelona, no la nave original ni un vehículo de la unidad contemporánea.",
+            "galera.jpg",
+            [
+              "lepanto"
+            ]
+          ],
+          [
+            "Scorpion",
+            "Década de 1980–2007 · Vehículo retirado",
+            "La Infantería de Marina incorporó este tipo de vehículo en los años ochenta y lo retiró en 2007. La foto muestra otro ejemplar del tipo en un museo filipino. El enlace del artículo lleva a la foto del ejemplar español.",
+            "scorpion.jpg",
+            [
+              "marCarro",
+              "marSala"
+            ]
+          ]
+        ],
+        "armamento": [
+          [
+            "Arcabuceros embarcados",
+            "Siglo XVI · Tradición del Cuerpo",
+            "La Armada remonta la tradición del Cuerpo a compañías de arcabuceros embarcados a partir de 1537. La pieza que les daba nombre pertenece al contexto histórico de las primeras compañías; no se presenta como armamento del Tercio actual. La foto muestra un ejemplar de época conservado en Sevilla, sin atribuirlo a aquellas compañías.",
+            "arcabuz.jpg",
+            [
+              "marHistoria",
+              "lepanto"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "academia-aire",
@@ -710,10 +1020,7 @@
           ]
         ]
       ],
-      "extras": [
-        "aviojet.jpg",
-        "aire-uniforme.jpg"
-      ],
+      "extras": [],
       "story": [
         [
           "1943–1945",
@@ -739,7 +1046,51 @@
             "aga"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "vehiculos": [
+          [
+            "Jungmann",
+            "Siglo XX · Enseñanza elemental",
+            "La Academia recuerda la Bücker Bü 131 Jungmann como uno de sus aviones de enseñanza. Se muestra un CASA 1-131E conservado en Duxford como ejemplo de la familia, sin atribuir ese ejemplar a la Academia.",
+            "jungmann.jpg",
+            [
+              "aga"
+            ]
+          ],
+          [
+            "T-6 Texan",
+            "1962–1982 · Enseñanza básica",
+            "La ficha de la Academia sigue al Texan desde su incorporación en el curso 1962–1963 hasta su sustitución en el curso 1981–1982. La foto corresponde al avión histórico conservado en el Museo del Aire.",
+            "academia.jpg",
+            [
+              "aga"
+            ]
+          ],
+          [
+            "CASA C-101 Aviojet",
+            "1980–2022 · Avión de escuela histórico",
+            "El Museo del Aire documenta la entrega de los primeros C-101 a la Academia en 1980 y el cierre de esa etapa de enseñanza en 2022. La fotografía muestra un prototipo de museo: no se confunde con los aviones de serie que recibió la Academia.",
+            "aviojet.jpg",
+            [
+              "aga",
+              "c101Museo"
+            ]
+          ]
+        ],
+        "uniformes": [
+          [
+            "Uniforme azul e insignia de vuelo",
+            "1913 y 2013 · Dos referencias de la rama",
+            "El reglamento de Aeronáutica de 1913 ya describía el emblema alado. La fotografía de desfile de 2013 ilustra la indumentaria general del Ejército del Aire, no identifica personas ni representa un uniforme exclusivo de la Academia.",
+            "aire-uniforme.jpg",
+            [
+              "airUniform",
+              "aga"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "juridico",
@@ -779,6 +1130,14 @@
           [
             "ccUniforme"
           ]
+        ],
+        [
+          "La unificación explica el nombre",
+          "La historia se entiende mejor al separar el origen de los antiguos cuerpos jurídicos de los ejércitos de su integración legal en el Cuerpo Jurídico Militar de la Defensa. El BOE publica la norma de unificación y el catálogo del Ejército permite reconocer su emblema propio.",
+          [
+            "cc1988",
+            "ccSimb"
+          ]
         ]
       ],
       "missing": "No se ha verificado una canción propia del cuerpo en las fuentes consultadas.",
@@ -800,7 +1159,21 @@
             "cc"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Cómo se documenta la uniformidad del cuerpo",
+            "Norma institucional",
+            "La norma de uniformidad distingue los uniformes de los Cuerpos Comunes y las reglas de los emblemas. Consulta el catálogo del Ejército para ver el emblema específico, sin atribuirle una imagen de otra formación.",
+            null,
+            [
+              "ccUniforme",
+              "ccSimb"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "intervencion",
@@ -841,6 +1214,14 @@
           [
             "ccUniforme"
           ]
+        ],
+        [
+          "El sentido de «Intervención»",
+          "En la ficha remite al control económico y financiero de la administración militar, no a una formación de combate. Su creación reunió tradiciones administrativas antes separadas por ejércitos.",
+          [
+            "cc1985",
+            "ccSimb"
+          ]
         ]
       ],
       "missing": "No se ha verificado una canción propia del cuerpo en las fuentes consultadas.",
@@ -863,7 +1244,21 @@
             "cc"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Cómo se documenta la uniformidad del cuerpo",
+            "Norma institucional",
+            "La norma de uniformidad distingue los uniformes de los Cuerpos Comunes y las reglas de los emblemas. Consulta el catálogo del Ejército para ver el emblema específico, sin atribuirle una imagen de otra formación.",
+            null,
+            [
+              "ccUniforme",
+              "ccSimb"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "sanidad",
@@ -903,6 +1298,14 @@
           [
             "premioPages"
           ]
+        ],
+        [
+          "Una imagen para leer el patrimonio sanitario",
+          "La lámina histórica de la galería documenta la evolución de la Sanidad Militar. Conviene leerla como patrimonio de una época distinta, no como ficha de uniforme de servicio.",
+          [
+            "cc1989",
+            "ccNorm2016"
+          ]
         ]
       ],
       "missing": "No se ha verificado una canción propia del Cuerpo Militar de Sanidad en las fuentes consultadas.",
@@ -925,7 +1328,21 @@
             "cc1989"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Cómo se documenta la uniformidad del cuerpo",
+            "Norma institucional",
+            "La norma de uniformidad distingue los uniformes de los Cuerpos Comunes y las reglas de los emblemas. Consulta el catálogo del Ejército para ver el emblema específico, sin atribuirle una imagen de otra formación.",
+            null,
+            [
+              "ccUniforme",
+              "ccSimb"
+            ]
+          ]
+        ]
+      }
     },
     {
       "id": "musicas",
@@ -966,6 +1383,13 @@
           [
             "ccUniforme"
           ]
+        ],
+        [
+          "La música militar también se estudia en el archivo",
+          "Partituras, grabaciones y láminas conservadas cumplen papeles distintos. Las fichas llevan a los archivos institucionales cuando no hay un permiso verificado para alojar el audio.",
+          [
+            "ccNorm2016"
+          ]
         ]
       ],
       "songs": [
@@ -1004,7 +1428,456 @@
             "ccMusic"
           ]
         ]
-      ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Cómo se documenta la uniformidad del cuerpo",
+            "Norma institucional",
+            "La norma de uniformidad distingue los uniformes de los Cuerpos Comunes y las reglas de los emblemas. Consulta el catálogo del Ejército para ver el emblema específico, sin atribuirle una imagen de otra formación.",
+            null,
+            [
+              "ccUniforme",
+              "ccSimb"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "esquiadores-escaladores",
+      "branch": "tierra",
+      "name": "Esquiadores-escaladores",
+      "index": "10",
+      "date": "1961 · Compañía de Viella",
+      "type": "Tradición de montaña",
+      "intro": "Las compañías de esquiadores-escaladores son parte de la historia de las tropas de montaña. La trayectoria de Viella y el álbum de otra compañía explican cómo se recuerda esa especialidad.",
+      "image": "viella.jpg",
+      "facts": [
+        [
+          "Una compañía, no toda la especialidad",
+          "El caso de Viella muestra cómo se organizó esta especialidad en Tierra. El álbum de la imagen corresponde a la compañía de la División Navarra y no identifica a las personas retratadas como integrantes de Viella.",
+          [
+            "v1961",
+            "vAlbum"
+          ]
+        ],
+        [
+          "El patrimonio de la montaña",
+          "La colección de la escuela conserva prendas y material de montaña, así como recuerdos de sus unidades históricas.",
+          [
+            "montM"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1945",
+          "Una escuela propia",
+          "Nace la Escuela Militar de Montaña, institución de enseñanza de la rama de Tierra.",
+          [
+            "montH"
+          ]
+        ],
+        [
+          "1961",
+          "El origen de la compañía de Viella",
+          "La compañía se constituye en Bellver de Cerdanya. Es un caso de la especialidad, no su primer antecedente en España.",
+          [
+            "v1961"
+          ]
+        ],
+        [
+          "1964",
+          "El nombre de Viella",
+          "La compañía se traslada a Viella y queda vinculada a la antigua División de Montaña Urgel.",
+          [
+            "v1961"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "moe",
+      "branch": "tierra",
+      "name": "Mando de Operaciones Especiales (MOE)",
+      "index": "11",
+      "date": "Desde 1956 · Antecedentes",
+      "type": "Ejército de Tierra",
+      "intro": "De las primeras unidades de guerrilleros y las COE a los grupos que antecedieron al Mando. La boina verde es un distintivo histórico, no una rama.",
+      "image": "moe.jpg",
+      "facts": [
+        [
+          "De COE a GOE",
+          "COE significa Compañía de Operaciones Especiales; GOE identifica a los grupos que se formaron después. El MOE pertenece al Ejército de Tierra y no es el EZAPAC.",
+          [
+            "moeH",
+            "ezH"
+          ]
+        ],
+        [
+          "La boina y el emblema",
+          "El historial describe la boina verde y explica el machete y el roble de su emblema histórico. El dibujo no representa una prenda ni un inventario.",
+          [
+            "moeH",
+            "montM"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [
+        [
+          "Canción de los Guerrilleros",
+          "Himno histórico de las COE",
+          "La ficha del Ejército fecha la autorización en 1977 y atribuye la letra a Eusebio Ornella y la música a Luis Bevía.",
+          "Letra e historia en el Ejército de Tierra",
+          "https://ejercito.defensa.gob.es/unidades/Alicante/cg_moe/Historial/index.html",
+          []
+        ]
+      ],
+      "story": [
+        [
+          "1956",
+          "Antecedente en la Escuela de Montaña",
+          "La Escuela Militar de Montaña impulsa la enseñanza para formar a los mandos de las futuras unidades.",
+          [
+            "moeH"
+          ]
+        ],
+        [
+          "1961",
+          "Primeras unidades",
+          "Una instrucción de diciembre de 1961 dispone la organización de las primeras unidades de guerrilleros.",
+          [
+            "moeH"
+          ]
+        ],
+        [
+          "1977",
+          "Canción de los Guerrilleros",
+          "Tierra documenta su autorización como himno de las COE. Se puede consultar la letra en el historial.",
+          [
+            "moeH"
+          ]
+        ],
+        [
+          "Década de 1980",
+          "De compañías a grupos",
+          "Varias antiguas COE se integran en grupos, una etapa anterior a la estructura del Mando.",
+          [
+            "moeH"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "uniformes": [
+          [
+            "Boina verde",
+            "Tradición institucional",
+            "La boina verde distingue esta tradición de Tierra. No se usa el emblema como si fuera una foto de una boina.",
+            "moe.jpg",
+            [
+              "moeH"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ezapac",
+      "branch": "aire",
+      "name": "Escuadrón de Zapadores Paracaidistas (EZAPAC)",
+      "index": "12",
+      "date": "1947 · Unidad antecesora",
+      "type": "Ejército del Aire y del Espacio",
+      "intro": "Historia del paracaidismo de Aviación y de la escuadrilla que acabó dando nombre al EZAPAC. No pertenece a la BRIPAC ni al MOE.",
+      "image": "ezapac.jpg",
+      "facts": [
+        [
+          "Dos tradiciones paracaidistas",
+          "El EZAPAC pertenece al Ejército del Aire y del Espacio. La BRIPAC, aunque también paracaidista, pertenece a Tierra.",
+          [
+            "ezH",
+            "briHistoria"
+          ]
+        ],
+        [
+          "Una pieza del museo",
+          "El Museo de Aeronáutica y Astronáutica conserva el guion de la Primera Bandera y fecha su diseño entre finales de 1946 y principios de 1947. La ficha del museo incluye una imagen.",
+          [
+            "ezMus"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1947",
+          "Primera Bandera de Aviación",
+          "La unidad independiente adquiere el nombre de Primera Bandera de Paracaidistas de Aviación, antecedente del EZAPAC.",
+          [
+            "ezH",
+            "ezMus"
+          ]
+        ],
+        [
+          "1953",
+          "Escuadrón de Paracaidistas",
+          "La Primera Bandera pasa a llamarse Primer Escuadrón de Paracaidistas.",
+          [
+            "ezH"
+          ]
+        ],
+        [
+          "1965",
+          "Nace la denominación EZAPAC",
+          "Se adopta el nombre de Escuadrilla de Zapadores Paracaidistas.",
+          [
+            "ezH"
+          ]
+        ],
+        [
+          "1997",
+          "De la boina negra a la verde",
+          "El historial recoge el cambio de color de la boina, con elementos negros conservados.",
+          [
+            "ezH"
+          ]
+        ],
+        [
+          "2002",
+          "De escuadrilla a escuadrón",
+          "La unidad adopta su denominación de Escuadrón de Zapadores Paracaidistas.",
+          [
+            "ezH"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "elcano",
+      "branch": "armada",
+      "name": "Buque escuela Juan Sebastián de Elcano",
+      "index": "13",
+      "date": "1927 · Botadura",
+      "type": "Vela y enseñanza naval",
+      "intro": "Un buque escuela de la Armada: el casco es de 1927; el nombre recuerda al marino de la primera circunnavegación.",
+      "image": "elcano.jpg",
+      "facts": [
+        [
+          "Un barco con vocación de escuela",
+          "La Armada documenta su proyecto de 1923 y los cruceros de instrucción posteriores. La fotografía enseña el velero en una visita pública de 2013.",
+          [
+            "elcanoH"
+          ]
+        ],
+        [
+          "El primer viaje no es la primera vuelta al mundo",
+          "La fuente oficial distingue la salida del primer crucero en abril de 1928 y el viaje de circunnavegación entre agosto de 1928 y mayo de 1929.",
+          [
+            "elcanoH"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1923",
+          "El proyecto",
+          "El Ministerio de Marina contrata el proyecto del futuro buque de guardiamarinas.",
+          [
+            "elcanoH"
+          ]
+        ],
+        [
+          "1927",
+          "Botadura",
+          "El buque toma el nombre de Juan Sebastián de Elcano y se bota el 5 de marzo.",
+          [
+            "elcanoH"
+          ]
+        ],
+        [
+          "1928–1929",
+          "Comienza la historia de sus cruceros",
+          "En 1928 sale por primera vez en crucero de instrucción; la primera vuelta al mundo del barco se completa en 1929.",
+          [
+            "elcanoH"
+          ]
+        ]
+      ],
+      "exhibit": {}
+    },
+    {
+      "id": "peral",
+      "branch": "armada",
+      "name": "Submarino Peral",
+      "index": "14",
+      "date": "1888 · Botadura",
+      "type": "Pieza de patrimonio naval",
+      "intro": "Un prototipo de finales del siglo XIX conservado como pieza histórica. Es patrimonio de la Armada, no una unidad actual.",
+      "image": "peral.jpg",
+      "facts": [
+        [
+          "Conservación",
+          "El Museo Naval de Cartagena dedica un espacio al submarino y a documentos sobre el proyecto de Isaac Peral.",
+          [
+            "peralM",
+            "peralI"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1888",
+          "Botadura",
+          "El submarino experimental de Isaac Peral se bota el 8 de septiembre.",
+          [
+            "peralI"
+          ]
+        ],
+        [
+          "1890",
+          "Pruebas y fin de la etapa experimental",
+          "La historia naval documenta el periodo de pruebas, anterior a la larga trayectoria de conservación de la pieza.",
+          [
+            "peralI"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "vehiculos": [
+          [
+            "Submarino Peral",
+            "Siglo XIX · Pieza de museo",
+            "El Museo Naval de Cartagena conserva el casco original del submarino. La fotografía histórica lo muestra a flote.",
+            "peral.jpg",
+            [
+              "peralM"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "patrulla-aguila",
+      "branch": "aire",
+      "name": "Patrulla Águila",
+      "index": "15",
+      "date": "1985 · Origen",
+      "type": "Patrulla de exhibición",
+      "intro": "La historia pública de la patrulla acrobática de ala fija del Ejército del Aire y del Espacio.",
+      "image": "aguila-vuelo.jpg",
+      "facts": [
+        [
+          "Nacimiento y vínculo con la enseñanza",
+          "La primera formación voló en junio de 1985 con aviones C-101. El avión había sido concebido para enseñanza.",
+          [
+            "aguila40"
+          ]
+        ],
+        [
+          "Una imagen de archivo",
+          "La fotografía documenta una exhibición pública. No representa una composición actual ni tiene carácter operativo.",
+          [
+            "aguila40"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "1985",
+          "Primer vuelo de la formación",
+          "El primer vuelo con denominación Águila tiene lugar el 4 de junio.",
+          [
+            "aguila40"
+          ]
+        ],
+        [
+          "2025",
+          "Cuarenta años",
+          "RTVE repasa cuarenta años de exhibiciones y la relación de la patrulla con el C-101.",
+          [
+            "aguila40"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "vehiculos": [
+          [
+            "CASA C-101",
+            "Patrimonio aeronáutico",
+            "El C-101 quedó unido a la imagen histórica de la Patrulla Águila. Para la trayectoria del aparato de escuela, véase también la ficha de la Academia General del Aire.",
+            "aguila-vuelo.jpg",
+            [
+              "aguila40"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "patrulla-aspa",
+      "branch": "aire",
+      "name": "Patrulla Aspa",
+      "index": "16",
+      "date": "2003 · Creación",
+      "type": "Patrulla de exhibición",
+      "intro": "Una formación de exhibición en helicóptero. Su archivo público explica su origen y sus primeras presentaciones.",
+      "image": "aspa.jpg",
+      "facts": [
+        [
+          "En qué se distingue",
+          "La patrulla nació para mostrar el trabajo en helicóptero. No es una variante de la Patrulla Águila ni comparte con ella el tipo de aeronave.",
+          [
+            "aspaH",
+            "aguila40"
+          ]
+        ]
+      ],
+      "extras": [],
+      "songs": [],
+      "story": [
+        [
+          "2003",
+          "Nace la patrulla",
+          "La cronología oficial fija la creación el 23 de septiembre de 2003.",
+          [
+            "aspaH"
+          ]
+        ],
+        [
+          "2004",
+          "Primera exhibición",
+          "El equipo realiza su primera exhibición en mayo de 2004.",
+          [
+            "aspaH"
+          ]
+        ]
+      ],
+      "exhibit": {
+        "vehiculos": [
+          [
+            "Colibrí en exhibición",
+            "2014 · Fotografía de archivo",
+            "La imagen recoge una presentación pública de la patrulla. La foto se incluye como documento histórico, sin ficha técnica ni datos de servicio.",
+            "aspa.jpg",
+            [
+              "aspaH"
+            ]
+          ]
+        ]
+      }
     }
   ],
   "media": {
@@ -1129,6 +2002,198 @@
       "license": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Fidel_Pag%C3%A9s.jpg",
       "caption": "Fidel Pagés Miravé (1886–1923) · retrato histórico"
+    },
+    "armada-etiqueta-b.jpg": {
+      "alt": "Chaqueta blanca, prendas oscuras y pajarita en las figuras de la lámina.",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Dominio público · disposición oficial",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=59",
+      "caption": "Etiqueta B · Orden de 2016, BOE pág. 77552. Lámina recortada al área de la ilustración."
+    },
+    "armada-gala-b.jpg": {
+      "alt": "La versión de gala ilustrada con prendas superiores blancas.",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Dominio público · disposición oficial",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=61",
+      "caption": "Gala B · Orden de 2016, BOE pág. 77554. Lámina recortada al área de la ilustración."
+    },
+    "armada-diario-a.jpg": {
+      "alt": "La lámina muestra la variante de diario con prendas oscuras.",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Dominio público · disposición oficial",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=62",
+      "caption": "Diario A · Orden de 2016, BOE pág. 77555. Lámina recortada al área de la ilustración."
+    },
+    "armada-diario-c.jpg": {
+      "alt": "La lámina muestra las camisas blancas de manga corta.",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Dominio público · disposición oficial",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=64",
+      "caption": "Diario C · Orden de 2016, BOE pág. 77557. Lámina recortada al área de la ilustración."
+    },
+    "armada-trabajo-a.jpg": {
+      "alt": "La lámina muestra ejemplos con camisa y corbata, uno con prenda exterior oscura.",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Dominio público · disposición oficial",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://www.boe.es/eli/es/o/2016/10/28/def1756/dof/spa/pdf#page=65",
+      "caption": "Trabajo A · Orden de 2016, BOE pág. 77558. Lámina recortada al área de la ilustración."
+    },
+    "jungmann.jpg": {
+      "alt": "Biplano CASA Jungmann de época expuesto en un museo",
+      "by": "Roland Turner (Roly-sisaphus)",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:CASA_1-131E_Jungmann%2C_Imperial_War_Museum%2C_Duxford%2C_May_19th_2018._%2846275443694%29.jpg",
+      "caption": "CASA 1-131E Jungmann · ejemplar de la familia, Imperial War Museum, 2018"
+    },
+    "regulares-campamento.jpg": {
+      "alt": "Vista antigua en blanco y negro de un campamento con tiendas en Tetuán",
+      "by": "Mundo Gráfico · autor sin identificar",
+      "lic": "Dominio público",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Regulares_en_Tetu%C3%A1n_1916.jpg",
+      "caption": "Campamento de Regulares en Tetuán · Mundo Gráfico, 1 de marzo de 1916"
+    },
+    "regulares-caballeria.jpg": {
+      "alt": "Jinetes de Regulares en una fotografía antigua de prensa",
+      "by": "Mundo Gráfico · fotografía sin firma",
+      "lic": "Dominio público",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Regulares_cavalry.jpg",
+      "caption": "Caballería de Regulares · foto de prensa publicada en 1912"
+    },
+    "regulares-prenda.jpg": {
+      "alt": "Gorra de plato de oficial de Regulares sobre una enseña doblada",
+      "by": "Zarateman",
+      "lic": "Dominio público · foto liberada por su autor",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Museo_de_Armeria_07.JPG",
+      "caption": "Gorra de plato de oficial de Regulares · Museo de Armería de Álava"
+    },
+    "galera.jpg": {
+      "alt": "Popa tallada y dorada de la réplica de la galera Real",
+      "by": "Ivan bea",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Galera-drassanes3.JPG",
+      "caption": "Réplica museística de la galera Real, Barcelona · detalle de la popa"
+    },
+    "viella.jpg": {
+      "alt": "Fotografía de grupo en terreno rocoso de montaña, del álbum de los esquiadores-escaladores",
+      "by": "Ciaesquiadores",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:CiaEE-005.jpg",
+      "caption": "Álbum de la compañía de la División de Montaña Navarra · fecha de la toma sin confirmar; imagen reducida"
+    },
+    "moe.jpg": {
+      "alt": "Emblema de operaciones especiales de Tierra con hojas de roble y machete",
+      "by": "Heralder",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Army_Special_Operations_Forces.svg",
+      "caption": "Emblema histórico de la especialidad, dibujo vectorial rasterizado · no es fotografía"
+    },
+    "ezapac.jpg": {
+      "alt": "Reproducción gráfica del emblema del EZAPAC",
+      "by": "Heralder",
+      "lic": "CC BY-SA 3.0",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:EZAPAC.svg",
+      "caption": "Emblema del EZAPAC · reproducción gráfica rasterizada, no fotografía"
+    },
+    "elcano.jpg": {
+      "alt": "Silueta del buque escuela Juan Sebastián de Elcano al atardecer",
+      "by": "Contando Estrelas",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:El_buque_escuela_Juan_Sebasti%C3%A1n_de_Elcano_en_Bayona_%289270746325%29.jpg",
+      "caption": "El buque escuela visto en Bayona en 2013 · imagen reducida"
+    },
+    "peral.jpg": {
+      "alt": "Fotografía antigua del casco del submarino Peral a flote",
+      "by": "Autor no identificado",
+      "lic": "Dominio público",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Peral1888.jpg",
+      "caption": "Fotografía histórica del submarino Peral · acervo de Wikimedia Commons; imagen reducida"
+    },
+    "aguila-vuelo.jpg": {
+      "alt": "Aeronaves de la Patrulla Águila en formación con humo de colores",
+      "by": "Ejército del Aire, Ministerio de Defensa de España",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrulla_%C3%81guila_(9462794593).jpg",
+      "caption": "Patrulla Águila en exhibición, fotografía de archivo · imagen reducida"
+    },
+    "aspa.jpg": {
+      "alt": "Helicópteros de la Patrulla Aspa en el aire en una exhibición pública",
+      "by": "Contando Estrelas",
+      "lic": "CC BY-SA 2.0",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurocopter_EC-120B_Colibri_de_la_Patrulla_Aspa_del_Ej%C3%A9rcito_del_Aire_de_Espa%C3%B1a_%2814542208840%29.jpg",
+      "caption": "Dos helicópteros de la Patrulla Aspa durante una exhibición en 2014 · imagen reducida"
+    },
+    "arcabuz.jpg": {
+      "alt": "Vitrina con un arcabuz histórico de madera en el museo de Sevilla",
+      "by": "CarlosVdeHabsburgo",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Arcabuz.jpg",
+      "caption": "Arcabuz del siglo XVI expuesto en el Museo Histórico Militar de Sevilla · ejemplo de época; imagen reducida"
+    },
+    "cetme-museo.jpg": {
+      "alt": "CETME histórico expuesto en una vitrina del museo de La Legión",
+      "by": "Ismael Olea",
+      "lic": "CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_Museogr%C3%A1fica_de_la_Legi%C3%B3n_en_Almer%C3%ADa_075.jpg",
+      "caption": "CETME de la colección de La Legión en Almería · pieza comparable, no de la Sala Paracaidista; imagen reducida"
+    },
+    "legion-mauser.jpg": {
+      "alt": "Vitrina histórica con fusiles en la colección de La Legión",
+      "by": "Ismael Olea",
+      "lic": "CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Colecci%C3%B3n_Museogr%C3%A1fica_de_la_Legi%C3%B3n_en_Almer%C3%ADa_015.jpg",
+      "caption": "Vitrina de la colección de La Legión en Almería · imagen de contexto, no de la Sala Berenguer; imagen reducida"
+    },
+    "medalla-individual.jpg": {
+      "alt": "Lámina en blanco y negro del anverso y reverso de la Medalla Militar Individual",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Disposición oficial · art. 13",
+      "license": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=32",
+      "caption": "Medalla Militar Individual · anverso y reverso, lámina del BOE de 2001, pág. 30548 (recorte). No es una fotografía de la pieza de la BRIPAC."
+    },
+    "laureada-colectiva.jpg": {
+      "alt": "Lámina del BOE de la corbata de la Laureada Colectiva sobre una enseña",
+      "by": "Ministerio de Defensa · BOE",
+      "lic": "Disposición oficial · art. 13",
+      "license": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "source": "https://www.boe.es/boe/dias/2001/08/14/pdfs/A30517-30552.pdf#page=28",
+      "caption": "Corbata de la Laureada Colectiva · lámina del BOE de 2001, pág. 30544 (recorte). No reproduce una corbata concreta de Regulares."
+    },
+    "laureada1.jpg": {
+      "alt": "Cruz Laureada de San Fernando con cuatro brazos rojos sobre una corona de laurel",
+      "by": "Masss",
+      "lic": "Dominio público",
+      "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:LaureadaSanFernando.jpg",
+      "caption": "Cruz Laureada de San Fernando · imagen de referencia, sin atribución a un legionario concreto. Imagen reducida."
+    },
+    "scorpion.jpg": {
+      "alt": "Vehículo Scorpion retirado exhibido en un museo filipino",
+      "by": "Rhk111",
+      "lic": "CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:FV101_Scorpion_Light_Tank.jpg",
+      "caption": "FV101 Scorpion · ejemplar del Museo del Ejército de Filipinas, no un vehículo de la Infantería de Marina española. Imagen reducida."
     }
   }
 }

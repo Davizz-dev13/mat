@@ -1,7 +1,7 @@
-import {view,scope,followJump} from './vista.mjs';
+import {view,scope,followJump} from './vista.mjs?v=5';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
-const css=new URL('./vista.css?v=2',here).href;
-const read=name=>fetch(new URL('./'+name+'?v=2',here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
+const css=new URL('./vista.css?v=5',here).href;
+const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=5':'?v=2'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
 let pending;
 export function route(app,{set}){
  const current=location.hash,slug=current.split('?')[0].split('/')[2]||'',params=new URLSearchParams(current.split('?')[1]||''),filter=params.get('rama')||'';
