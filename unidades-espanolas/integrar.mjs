@@ -1,4 +1,4 @@
-import {view,scope,followJump,changeMap} from './vista.mjs?v=catalogo-general-r4-20261213';
+import {view,scope,followJump,changeMap} from './vista.mjs?v=grupos-historia-r2-20261213';
 const here=new URL('.',import.meta.url), PREFIX='#/unidades-espanolas';
 const css=new URL('./vista.css?v=16',here).href;
 const read=name=>fetch(new URL('./'+name+(name==='datos.json'?'?v=25':name==='visual.json'?'?v=11':name==='mapa.json'?'?v=3':'?v=3'),here)).then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();});
