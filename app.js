@@ -227,11 +227,25 @@ function carta(c,i,f,n,d){ var EN_=window.MAT_LANG==='en', nm=EN_?(CN_EN[c]||CN[
   if(!n) return '<div class="carta soon" aria-disabled="true"><span class="fr"><span class="ck">'+num+'</span><span class="ci">'+cicon(c)+'</span></span><span class="nt"><b>'+nm+'</b><i>'+(EN_?'Soon':'Próximamente')+'</i></span></div>';
   var im=f&&f.img?(i<2?f.img.src:(f.img.th||f.img.src)):''; if(c==='armas') im='img/cat_armas.webp';
   return '<a class="carta" href="#/'+c+'" aria-label="'+nm+' · '+n+(EN_?' models':' modelos')+'"><span class="fr"><span class="ck">'+num+'</span>'+(im?'<span class="sm" aria-hidden="true"><img src="'+im+'" alt="" loading="lazy" decoding="async"></span>':'<span class="ci">'+cicon(c)+'</span>')+'<span class="cd">'+(d||'')+'</span><span class="ce">'+(EN_?'Enter':'Entrar')+' ›</span></span><span class="nt"><b>'+nm+'</b><i>'+n.toLocaleString(EN_?'en-GB':'es-ES')+(EN_?' models':' modelos')+'</i></span></a>'; }
+// Reopen only the encyclopedia index. Legacy detail and comparison renderers stay retired.
+var CAT_HIST_KEYS=['aviones','helicopteros','tanques','blindados','armas','buques','submarinos','logistica','armamento','espacio'];
+function catHistTitle(c){return window.MAT_LANG==='en'?(CN_EN[c]||CN[c]):CN[c];}
+function catHistCard(c,i,n){
+  var en=window.MAT_LANG==='en',nm=catHistTitle(c),num=String(i+1).padStart(2,'0');
+  return '<a class="carta" href="#/catalogo/'+c+'"><span class="fr"><span class="ck">'+num+'</span><span class="ci">'+cicon(c)+'</span></span><span class="nt"><b>'+esc(nm)+'</b><i>'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+(en?' entries':' fichas')+'</i></span></a>';
+}
+function catHistRoute(cat,id){
+  var previous=location.hash,en=window.MAT_LANG==='en';
+  var groups=Object.fromEntries(CAT_HIST_KEYS.map(function(c){return [c,catHistTitle(c)];}));
+  var items=I.filter(function(x){return Object.hasOwn(groups,x.cat);}).map(function(x){return {name:x.n,cat:x.cat,id:x.id};});
+  import('./catalogo-historico.mjs?v=mat-catalogo-historico-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,items:items,groups:groups,cat:cat,id:id,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
+}
 function home(){
   var EN_=window.MAT_LANG==='en';
   var TP={espacio:['e-saturn-v','lanzadores, naves, satélites, agencias, empresas y espacio militar','launchers, spacecraft, satellites, agencies, companies and military space']};
   var h='<section class="hero"><h1 class="mark">M.A.T</h1><p>Enciclopedia militar: unidades españolas, historia, uniformes y condecoraciones, OTAN y alianzas, guerras y geopolítica.</p></section>'+(window.MAT_FRASE?window.MAT_FRASE():'')+(window.MAT_HOY?window.MAT_HOY():'')+'<div class="cats cartas" data-noi18n>';
-  h+=['espacio'].map(function(c,i){ var n=catCount(c), t=TP[c]; return carta(c,i,n?pick(c,t[0]):null,n,EN_?t[2]:t[1]); }).join('')+'</div>';
+  var totals={}; I.forEach(function(x){if(CAT_HIST_KEYS.includes(x.cat))totals[x.cat]=(totals[x.cat]||0)+1;});
+  h+=CAT_HIST_KEYS.map(function(c,i){var n=totals[c]||0, t=TP[c]; return c==='espacio'?carta(c,i,n?pick(c,t[0]):null,n,EN_?t[2]:t[1]):catHistCard(c,i,n);}).join('')+'</div>';
   /* Accesos y Secciones: ahora en los desplegables de la cabecera (nav.js) */
   set(h);
 }
@@ -999,6 +1013,9 @@ function route(){ var y=navMark(); if(isMachineTime()) return machineTime(); sto
 function AX(p){return {p:p,I:I,BY:BY,P:P,set:set,crumbs:crumbs,isFav:isFav,notfound:notfound};}
 function route0(){
   var h=location.hash.replace(/^#\/?/,''),path=h.split('?')[0],p=path.split('/').filter(Boolean);
+  if(p[0]==='catalogo'&&p.length<=3) return catHistRoute(p[1]||'',p[2]||'');
+  if(p.length===1&&p[0]!=='espacio'&&CAT_HIST_KEYS.includes(p[0])) return catHistRoute(p[0],'');
+  if(p[0]==='a'&&p.length===2&&isArchivedFicha(p[1])&&BY[p[1]]&&CAT_HIST_KEYS.includes(BY[p[1]].cat)) return catHistRoute(BY[p[1]].cat,p[1]);
   if(isArchivedPath(p)) return archivedMaterial();
   if(!p.length) return home(); // la intro de entrada (intro.js) va aparte y solo una vez por sesión
   if(p[0]==='espacio'&&p[1]==='cronologia'&&window.MAT_ESP_CRONO) return window.MAT_ESP_CRONO(app,{P:P,BY:BY,set:set,crumbs:crumbs,qs:qs,esc:esc,flag:flag});
