@@ -1,3 +1,4 @@
+import {typePhotos} from './catalogo-historico-fotos-tipos.mjs?v=mat-tipos-aviones-r1';
 import {photos} from './catalogo-historico-fotos.mjs?v=mat-catalogo-visual-r1';
 const PAGE = 60;
 const details = {
@@ -27,7 +28,9 @@ export function render(app, opts) {
   const outside = (u,s) => '<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(s)+' ↗</a>';
   const orig = x=>x.origins.length?x.origins:['sin-origen'];
   const typ = x=>x.types.length?x.types:['otros'];
+  const attribution = (a) => outside(a.source,a.title)+' · '+e(a.author)+' · '+(a.licenseUrl?outside(a.licenseUrl,a.license):t('dominio público','public domain'));
   const cap = (k,lang) => {const a=photos[k];return outside(a.source,a.title)+' · '+e(a.author)+' · '+(a.licenseUrl?outside(a.licenseUrl,a.license):e(a.license))+' · '+(lang?'scaled for MAT':'redimensionada para MAT');};
+  const aviationPhoto = k => k==='caza'?{...photos.aviones,model:'Lockheed Martin F-22 Raptor',asset:'aviones'}:Object.hasOwn(typePhotos,k)?{...typePhotos[k],asset:'tipo-'+k}:null;
   const fig = (k,alt) => Object.hasOwn(photos,k)?'<figure class="mh-history-photo"><img src="img/catalogo-historico/'+k+'.webp" alt="'+e(alt)+'"><figcaption>'+cap(k,en)+'</figcaption></figure>':'';
   const crumb='<nav class="crumbs" aria-label="'+t('Ruta','Breadcrumb')+'">'+link('#/',t('Inicio','Home'))+' / '+link(root,title);
   const catname=Object.hasOwn(groups,cat)?groups[cat]:null;
@@ -69,8 +72,16 @@ export function render(app, opts) {
     set(typeCrumb+'</nav><h1>'+e(typeName(type))+'</h1><p class="sub">'+t('Elige un país de origen.','Choose a country of origin.')+'</p><p class="sub">'+otherOrigins+'</p><div class="list">'+list.join('')+row(flow(cat,type,'todos'),countryName('todos'),total(selected.length))+'</div>',typeName(type));return;
   }
   if (!type&&!params.has('q')) {
-    const list=[...typeCounts].sort((a,b)=>typeName(a[0]).localeCompare(typeName(b[0]),locale)).map(([k,n])=>row(flow(cat,k),typeName(k),total(n)));
-    set(catCrumb+'</nav><h1>'+e(catname)+'</h1><p class="sub">'+t('Elige un tipo o busca una ficha por nombre.','Choose a type or look up an entry by name.')+'</p>'+getQ('')+'<div class="list" style="margin-top:1rem">'+list.join('')+'</div>',catname); hook(url(cat)); return;
+    const byType=[...typeCounts].sort((a,b)=>typeName(a[0]).localeCompare(typeName(b[0]),locale));
+    const credits=[];
+    const list=byType.map(([k,n])=>{
+      const a=cat==='aviones'&&aviationPhoto(k);
+      if(!a) return row(flow(cat,k),typeName(k),total(n));
+      credits.push('<li><strong>'+e(typeName(k))+' · '+e(a.model)+'</strong><br>'+attribution(a)+'</li>');
+      return '<a class="row mh-aviation-type" href="'+e(flow(cat,k))+'"><img src="img/catalogo-historico/'+e(a.asset)+'.webp" alt="'+e(a.model)+'" width="640" height="400" loading="lazy" decoding="async"><div class="m"><div class="nm">'+e(typeName(k))+'</div><div class="ds">'+e(total(n))+'</div></div><span aria-hidden="true">›</span></a>';
+    });
+    const typeCredits=credits.length?'<details class="mh-aviation-credits"><summary>'+t('Créditos de las fotos','Photo credits')+'</summary><p class="sub">'+t('Fotos redimensionadas para MAT; la miniatura puede aparecer recortada.','Photos scaled for MAT; thumbnails may appear cropped.')+'</p><ul>'+credits.join('')+'</ul></details>':'';
+    set(catCrumb+'</nav><h1>'+e(catname)+'</h1><p class="sub">'+t('Elige un tipo o busca una ficha por nombre.','Choose a type or look up an entry by name.')+'</p>'+getQ('')+'<div class="list" style="margin-top:1rem">'+list.join('')+'</div>'+typeCredits,catname); hook(url(cat)); return;
   }
   const board=country&&country!=='todos'?selected.filter(x=>orig(x).includes(country)):selected;
   const q=(params.get('q')||'').trim().slice(0,120), search=fold(q), match=search==='f18'?'fa18':search;
