@@ -62,10 +62,29 @@ export const spainPhotos = {
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Northrop_F-5A_Freedom_Fighter_%E2%80%98134%E2%80%99_(49261029928).jpg"
+  },
+  "lockheed-f-104-starfighter": {
+    "source": "https://commons.wikimedia.org/wiki/File:Spanish_F-104_Starfighter.jpg",
+    "author": "rivo from Turin, Italy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "asset": "starfighter-es",
+    "model": "Lockheed F-104G Starfighter español",
+    "title": "Spanish F-104 Starfighter.jpg"
+  },
+  "hispano-aviaci-n-ha-1112": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hispano_Aviaci%C3%B3n_Ha_1112_Buchon.jpeg",
+    "author": "Diego Dabrio",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "asset": "buchon-es",
+    "model": "Hispano Aviación HA-1112 Buchón",
+    "title": "Hispano Aviación Ha 1112 Buchon.jpeg"
   }
 };
-
 export const spainContext = {
+ 'lockheed-f-104-starfighter':['La academia militar española sitúa la incorporación del F-104G en 1965. La prensa especializada concreta que el primero llegó a Torrejón el 15 de enero de aquel año.','Spain’s military academy dates the F-104G’s introduction to 1965. Specialist reporting places the first arrival at Torrejón on January 15 of that year.'],
+ 'hispano-aviaci-n-ha-1112':['Este desarrollo español partió del diseño del Bf 109. El aparato con motor Merlin que dio lugar al Buchón voló en 1954; las fuentes consultadas no coinciden sobre el día exacto. La foto muestra un avión conservado en el Museo del Aire.','This Spanish development began with the Bf 109 design. The Merlin-engined development that led to the Buchón flew in 1954; the sources consulted do not agree on the exact day. The photograph shows an aircraft preserved at Madrid’s aviation museum.'],
   'martinsyde-buzzard': ['La adquisición de 1921 se destinó a formar la primera escuadrilla de caza en Marruecos. La foto muestra un F.4 conservado en Finlandia, no un ejemplar español.', 'The 1921 purchase was intended for Spain’s first fighter squadron in Morocco. The photo shows an F.4 preserved in Finland, not a Spanish aircraft.'],
   'north-american-f-86-sabre': ['Los primeros Sabre llegaron en septiembre de 1955. La historia oficial sitúa esa llegada en la renovación de la aviación española tras el acuerdo de 1953 con Estados Unidos.', 'The first Sabres arrived in September 1955. The official history places their arrival in the renewal of Spanish aviation after the 1953 agreement with the United States.'],
   'northrop-f-5': ['CASA entregó el primer F-5 de fabricación española en la base de Morón de la Frontera. Para distinguir la familia del ejemplar concreto, la foto muestra un F-5A noruego, no el avión de aquella entrega.', 'CASA delivered the first Spanish-built F-5 at Morón de la Frontera. The photograph illustrates the family with a Norwegian F-5A, not the aircraft delivered that day.'],

@@ -1,5 +1,6 @@
-import {spainPhotos,spainContext} from './catalogo-historico-aviacion-fichas.mjs?v=mat-aviacion-historia-r3';
-import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r3';
+import {archiveAttackPhotos} from './catalogo-historico-aviones-archivo.mjs?v=mat-aviacion-historia-r4';
+import {spainPhotos,spainContext} from './catalogo-historico-aviacion-fichas.mjs?v=mat-aviacion-historia-r4';
+import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r4';
 import {typePhotos} from './catalogo-historico-fotos-tipos.mjs?v=mat-tipos-aviones-r1';
 import {photos} from './catalogo-historico-fotos.mjs?v=mat-catalogo-visual-r1';
 const PAGE = 60;
@@ -45,8 +46,8 @@ export function render(app, opts) {
   const modelPhoto=id=>{
     if(id==='fairchild-republic-a-10-thunderbolt-ii')return a10Photo;
     if(Object.hasOwn(spainPhotos,id))return spainPhotos[id];
-    if(Object.hasOwn(attackProfiles,id)){const k=attackProfiles[id].photo;return k==='tipo-ataque'?{...typePhotos.ataque,asset:k}:attackPhotos[k];}
-    return null;
+    if(Object.hasOwn(attackProfiles,id)){const k=attackProfiles[id].photo;return k==='tipo-ataque'?{...typePhotos.ataque,asset:k}:attackPhotos[k]||archiveAttackPhotos[id]||null;}
+    return archiveAttackPhotos[id]||null;
   };
   const period=y=>!y?'sin-fecha':y<=1918?'hasta-1918':y<1939?'antes-1939':y<=1945?'1939-45':y<=1991?'1946-91':'desde-1992';
   const periodLabels={
@@ -61,8 +62,8 @@ export function render(app, opts) {
   const showBoard=(path,head,sub,flag,entries,other,bySpain,coverageNote='')=>{
     let q=(params.get('q')||'').trim().slice(0,120);
     let era=keys.includes(params.get('epoca'))?params.get('epoca'):'';
-    let alpha=params.get('orden')==='nombre', pictured=!bySpain&&params.get('foto')==='1';
-    const href=()=>{const p=new URLSearchParams(Object.entries({q:q.trim(),epoca:era,orden:alpha?'nombre':'',foto:pictured?'1':''}).filter(([,v])=>v));return path+(p.size?'?'+p:'');};
+    let alpha=params.get('orden')==='nombre', pictureMode=bySpain?'':(['1','completa'].includes(params.get('foto'))?params.get('foto'):'');
+    const href=()=>{const p=new URLSearchParams(Object.entries({q:q.trim(),epoca:era,orden:alpha?'nombre':'',foto:pictureMode}).filter(([,v])=>v));return path+(p.size?'?'+p:'');};
     const pill=(name,value,text,selected)=>'<button type="button" class="chip" data-'+name+'="'+e(value)+'" aria-pressed="'+selected+'">'+e(text)+'</button>';
     const countryFlag=flag?'<img class="flag mh-board-flag" src="'+e(flag)+'" width="36" height="24" alt="">':'';
     set(typeCrumb+'</nav><div class="mh-aviation-board" data-nofold><h1>'+countryFlag+e(head)+'</h1><p class="sub">'+e(sub)+'</p>'+(coverageNote?'<p class="mh-board-coverage">'+e(coverageNote)+'</p>':'')+'<form class="ctrl mh-aviation-controls" role="search"><label for="mh-filter-name" class="mh-sr-only">'+t('Filtrar por nombre','Filter by name')+'</label><input class="inp" id="mh-filter-name" name="q" type="search" maxlength="120" autocomplete="off" placeholder="'+t('Filtrar por nombre','Filter by name')+'" value="'+e(q)+'"><label for="mh-order" class="mh-sr-only">'+t('Orden dentro de cada época','Sort within each era')+'</label><select class="sel" id="mh-order" name="orden"><option value=""'+(!alpha?' selected':'')+'>'+t('Orden cronológico','Chronological order')+'</option><option value="nombre"'+(alpha?' selected':'')+'>'+t('Por nombre dentro de cada época','By name within each era')+'</option></select></form><div class="chips mh-era-filter" role="group" aria-label="'+t('Época','Era')+'"></div>'+(!bySpain?'<div class="chips mh-photo-filter" role="group" aria-label="'+t('Fotos e historia','Photos and history')+'"></div>':'')+'<div class="mh-board-results"></div>'+other+'</div>',head);
@@ -70,9 +71,9 @@ export function render(app, opts) {
     function draw(){
       const search=normalizeName(q);
       const matches=entries.filter(x=>!search||normalizeName(x.name).includes(search)||normalizeName(x.id).includes(search));
-      const base=matches.filter(x=>!pictured||x.photo), rows=base.filter(x=>!era||period(x.year)===era);
+      const base=matches.filter(x=>!pictureMode||(x.photo&&(pictureMode!=='completa'||x.history))), rows=base.filter(x=>!era||period(x.year)===era);
       board.querySelector('.mh-era-filter').innerHTML=pill('era','',t('Todas','All')+' ('+base.length+')',!era)+keys.filter(p=>p===era||base.some(x=>period(x.year)===p)).map(p=>pill('era',p,periodLabels[p],era===p)).join('');
-      if(!bySpain)board.querySelector('.mh-photo-filter').innerHTML=pill('foto','0',t('Todas las fichas','All entries'),!pictured)+pill('foto','1',t('Con foto e historia','With photo and history'),pictured);
+      if(!bySpain)board.querySelector('.mh-photo-filter').innerHTML=pill('foto','',t('Todas las fichas','All entries'),!pictureMode)+pill('foto','1',t('Con foto','With photo'),pictureMode==='1')+pill('foto','completa',t('Con foto e historia','With photo and history'),pictureMode==='completa');
       const groups=keys.filter(p=>rows.some(x=>period(x.year)===p)).map(p=>{
         const items=rows.filter(x=>period(x.year)===p).sort((a,b)=>alpha?a.name.localeCompare(b.name,locale):(a.year||0)-(b.year||0)||a.name.localeCompare(b.name,locale));
         return '<section class="mh-era-group"><h2>'+e(periodLabels[p])+' <span class="cnt">· '+items.length+'</span></h2><div class="list">'+items.map(x=>'<a class="row mh-model-row" href="'+e(url('aviones',x.id))+'">'+modelThumb(x.photo)+'<div class="m"><div class="nm">'+e(x.name)+'</div><div class="ds">'+e([x.year,x.label].filter(Boolean).join(' · '))+'</div></div><div class="ch" aria-hidden="true">›</div></a>').join('')+'</div></section>';
@@ -86,16 +87,16 @@ export function render(app, opts) {
     board.addEventListener('click',ev=>{
       const b=ev.target.closest('.chip'); if(!b)return;
       const selector=b.dataset.era!==undefined?'data-era':'data-foto', val=b.getAttribute(selector);
-      if(selector==='data-era')era=val;else pictured=val==='1';update();board.querySelector('button['+selector+'="'+val+'"]')?.focus({preventScroll:true});
+      if(selector==='data-era')era=val;else pictureMode=val;update();board.querySelector('button['+selector+'="'+val+'"]')?.focus({preventScroll:true});
     });
     draw();
   };
-  const showProfile=(context,x,{a,tag,lead,data,historyText,refs,historyLabel=t('Historia del diseño','Design history'),alias=''})=>{
+  const showProfile=(context,x,{a,tag,lead,data,historyText='',extra=[],refs=[],basic=false,historyLabel=t('Historia del diseño','Design history'),alias=''})=>{
     const photo=a?'<div><figure class="dhero"><img src="img/catalogo-historico/'+e(a.asset)+'.webp" alt="'+e(a.model)+'"></figure><div class="credit">'+t('Foto: ','Photo: ')+attribution({...a,title:a.model})+' · '+t('redimensionada para MAT','scaled for MAT')+'</div></div>':'';
     const factCards=typeof window.MAT_KFIG==='function'?window.MAT_KFIG(data.map(([k,v])=>({k,v,tk:true,t:true}))):'';
     const block=(heading,body,count='')=>'<details class="fold"><summary><span class="ft"><h2>'+e(heading)+'</h2></span>'+(count?'<span class="fc">'+count+'</span>':'')+'<span class="fch" aria-hidden="true"></span></summary><div class="fb">'+body+'</div></details>';
-    const photoNote=a?'':'<p class="sub">'+t('Foto histórica pendiente de verificar.','Historical photo pending verification.')+'</p>';
-    set(context+'</nav><article class="mh-aviation-profile" data-nofold><div class="'+(a?'dwrap':'')+'">'+photo+'<div><div class="kicker">'+e(tag)+'</div><h1>'+e(x.name)+'</h1>'+(alias?'<div class="tags"><span class="tag">'+e(alias)+'</span></div>':'')+factCards+photoNote+'<p class="lead">'+e(lead)+'</p></div></div><div class="mh-history-blocks">'+block(historyLabel,'<p>'+e(historyText)+'</p>')+block(t('Fuentes','Sources'),'<ul class="bul">'+refs.map(([u,l])=>'<li>'+outside(u,l)+'</li>').join('')+'</ul>',refs.length)+'</div></article>',x.name);
+    const photoNote=basic?'<p class="sub">'+(a?t('Foto de archivo verificada. Historia de la ficha pendiente.','Verified archival photo. Entry history pending.'):t('Foto e historia pendientes de verificar.','Photo and history pending verification.'))+' '+t('El año de referencia procede del catálogo.','The reference year comes from the catalog.')+'</p>':'';
+    set(context+'</nav><article class="mh-aviation-profile" data-nofold><div class="'+(a?'dwrap':'')+'">'+photo+'<div><div class="kicker">'+e(tag)+'</div><h1>'+e(x.name)+'</h1>'+(alias?'<div class="tags"><span class="tag">'+e(alias)+'</span></div>':'')+factCards+photoNote+(lead?'<p class="lead">'+e(lead)+'</p>':'')+'</div></div>'+((historyText||refs.length||extra.length)?'<div class="mh-history-blocks">'+(historyText?block(historyLabel,'<p>'+e(historyText)+'</p>'):'')+extra.map(([es,en,p1,p2])=>block(t(es,en),'<p>'+e(t(p1,p2))+'</p>')).join('')+(refs.length?block(t('Fuentes','Sources'),'<ul class="bul">'+refs.map(([u,l])=>'<li>'+outside(u,l)+'</li>').join('')+'</ul>',refs.length):'')+'</div>':'')+'</article>',x.name);
   };
   const CreditLink = '<p class="mh-cat-foot">'+link(root+'?creditos=1',t('Créditos de las fotos','Photo credits'))+'</p>';
   if (!cat&&params.has('creditos')){
@@ -122,11 +123,11 @@ export function render(app, opts) {
     }
     if(Object.hasOwn(attackProfiles,x.id)){
       const h=attackProfiles[x.id];
-      const a=h.photo==='tipo-ataque'?{...typePhotos.ataque,asset:h.photo}:attackPhotos[h.photo];
+      const a=modelPhoto(x.id);
       const [dateEs,dateEn,valueEs,valueEn]=h.date;
-      const data=[[t('Tipo','Type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),h.maker],[t(dateEs,dateEn),t(valueEs,valueEn)]];
+      const data=[h.civil?[t('Usos civiles','Civil uses'),(h.civilType?t(...h.civilType):t('Agricultura y extinción','Agriculture and firefighting'))]:[t('Tipo','Type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),h.maker],[t(dateEs,dateEn),t(valueEs,valueEn)]];
       const context=catCrumb+' / '+link(flow(cat,'ataque'),typeName('ataque'))+' / '+link(flow(cat,'ataque','us'),countryName('us'));
-      showProfile(context,x,{a,tag:typeName('ataque'),lead:t(...h.narrative[0]),data,historyText:t(...h.narrative[1]),refs:h.sources.map(([u,es,en])=>[u,t(es,en)])});return;
+      showProfile(context,x,{a,tag:h.civil?t('Aviación civil','Civil aviation'):typeName('ataque'),historyLabel:h.civil?t('Historia civil','Civil history'):t('Historia del diseño','Design history'),lead:t(...h.narrative[0]),data,historyText:t(...h.narrative[1]),extra:h.extra||[],refs:h.sources.map(([u,es,en])=>[u,t(es,en)])});return;
     }
     const sp=cat==='aviones'?historySpain.find(([sid])=>sid===x.id):null;
     if(sp){
@@ -137,6 +138,11 @@ export function render(app, opts) {
       if(museum)data.push([t('Fabricante','Manufacturer'),museum.org],[t('Primer vuelo de la familia','First flight of the family'),museum.year]);
       const refs=[[src,sourceLabel(label)],...(src2?[[src2,label2]]:[]),...(museum?[[museum.src,museum.museum[en?1:0]]]:[])];
       showProfile(context,x,{a:modelPhoto(x.id),tag:t('Cazas de combate · Historia en España','Fighters · History in Spain'),lead:t(es,eng)+'.',data,historyLabel:t('Historia en España','History in Spain'),historyText:t(...spainContext[x.id]),refs});return;
+    }
+    if(cat==='aviones'&&typ(x).includes('ataque')&&orig(x).includes('us')){
+      const context=catCrumb+' / '+link(flow(cat,'ataque'),typeName('ataque'))+' / '+link(usaPath,countryName('us'));
+      const data=[[t('Tipo en el catálogo','Catalog type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),x.maker],[t('Año de referencia','Reference year'),x.year]].filter(([,v])=>v);
+      showProfile(context,x,{a:modelPhoto(x.id),tag:t('Aviación · Ficha básica','Aviation · Basic entry'),data,basic:true});return;
     }
     const d=Object.hasOwn(details,x.id)?details[x.id]:null;
     const label=t('Ficha enciclopédica · ','Encyclopedia entry · ')+catname;
@@ -184,10 +190,10 @@ export function render(app, opts) {
   const isUSAttack=cat==='aviones'&&type==='ataque'&&country==='us';
   const board=country&&country!=='todos'?selected.filter(x=>orig(x).includes(country)):selected;
   if(isUSAttack){
-    const entries=board.map(x=>({id:x.id,year:x.year,name:x.name,label:hasExpandedAttack(x.id)?t('Foto e historia','Photo and history'):'',photo:modelPhoto(x.id)}));
-    const note='<p class="sub mh-scope-note">'+t('Las épocas usan el año de referencia del catálogo, no el de primer vuelo. Los modelos que aún no tienen una foto verificada se muestran sin imagen.','Eras use the catalog reference year, not the first-flight date. Models without verified photos are shown without an image.')+'</p>';
-    const complete=entries.filter(x=>x.photo).length,basic=board.length-complete;
-    showBoard(usaPath,countryName('us'),t('Ataque a tierra · '+board.length+' fichas por origen del diseño','Ground attack · '+board.length+' entries by design origin'),countryFlags.us,entries,note,false,t(complete+' con foto e historia · '+basic+' con identificación básica',complete+' with photo and history · '+basic+' with basic identification'));return;
+    const entries=board.map(x=>{const photo=modelPhoto(x.id), history=hasExpandedAttack(x.id);return {id:x.id,year:x.year,name:x.name,history,photo,label:history&&photo?t('Foto e historia','Photo and history'):photo?t('Foto de archivo','Archival photo'):''};});
+    const note='<p class="sub mh-scope-note">'+t('Las épocas usan el año de referencia del catálogo, no el de primer vuelo. Cuando la foto muestra una variante, se identifica en el crédito.','Eras use the catalog reference year, not the first-flight date. Photographed variants are identified in the credits.')+'</p>';
+    const photosCount=entries.filter(x=>x.photo).length, complete=entries.filter(x=>x.photo&&x.history).length, waiting=board.length-complete;
+    showBoard(usaPath,countryName('us'),t('Ataque a tierra · '+board.length+' fichas por origen del diseño','Ground attack · '+board.length+' entries by design origin'),countryFlags.us,entries,note,false,t(photosCount+' con foto · '+complete+' con foto e historia · '+waiting+' pendientes de historia completa',photosCount+' with photo · '+complete+' with photo and history · '+waiting+' pending complete history'));return;
   }
   const q=(params.get('q')||'').trim().slice(0,120), search=fold(q), match=search==='f18'?'fa18':search;
   const hits=match?board.filter(x=>fold(x.name).includes(match)||fold(x.id).includes(match)):board;
