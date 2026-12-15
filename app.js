@@ -234,7 +234,7 @@ function catHistCard(c,i,n,fromIndex){
   var en=window.MAT_LANG==='en',nm=catHistTitle(c),dest=c==='espacio'&&!fromIndex?'#/espacio':'#/catalogo/'+c;
   return '<a class="mh-photo-card" href="'+dest+'"><img src="img/catalogo-historico/'+c+'.webp" alt="" loading="lazy" decoding="async"><span><strong>'+esc(nm)+'</strong><small>'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+(en?' entries':' fichas')+'</small></span></a>';
 }
-function catHistRoute(cat,id,type,country){
+function catHistRoute(cat,id,type,country,history){
   var previous=location.hash,en=window.MAT_LANG==='en';
   var groups=Object.fromEntries(CAT_HIST_KEYS.map(function(c){return [c,catHistTitle(c)];}));
   var arms={g_asalto:['Fusiles de asalto','Assault rifles'],g_pistola:['Pistolas','Pistols'],g_subfusil:['Subfusiles','Submachine guns'],g_amet_media:['Ametralladoras medias','Medium machine guns'],g_cerrojo:['Fusiles de cerrojo','Bolt-action rifles'],g_franco:['Fusiles de francotirador','Sniper rifles'],g_amet_ligera:['Ametralladoras ligeras','Light machine guns'],g_revolver:['Revólveres','Revolvers'],g_escopeta:['Escopetas','Shotguns'],g_batalla:['Fusiles de batalla','Battle rifles'],g_carabina:['Carabinas','Carbines'],g_dmr:['Fusiles de tirador designado','Designated marksman rifles']};
@@ -248,7 +248,7 @@ function catHistRoute(cat,id,type,country){
     var maker=(x.cat==='aviones'||x.cat==='helicopteros')&&typeof x.fab==='string'&&x.fab.length<=100&&/^[\p{L}\p{M}\d ,.';()&/–-]+$/u.test(x.fab)?x.fab:null;
     return {name:x.n,cat:x.cat,id:x.id,types:allowed,origins:origins,year:year(x.anio),firstFlight:(x.cat==='aviones'||x.cat==='helicopteros')?year(x.ff_year):null,maker:maker};
   });
-  import('./catalogo-historico.mjs?v=mat-ficha-a10-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,makeCard:catHistCard,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
+  import('./catalogo-historico.mjs?v=mat-aviacion-historia-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,makeCard:catHistCard,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,history:history,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
 }
 function home(){
   var EN_=window.MAT_LANG==='en';
@@ -1025,6 +1025,7 @@ function route0(){
   if(p[0]==='catalogo'){
     if(p.length===4&&p[2]==='tipo') return catHistRoute(p[1],'',p[3],'');
     if(p.length===6&&p[2]==='tipo'&&p[4]==='origen') return catHistRoute(p[1],'',p[3],p[5]);
+    if(p.length===6&&p[1]==='aviones'&&p[2]==='tipo'&&p[3]==='caza'&&p[4]==='historia'&&p[5]==='espana') return catHistRoute('aviones','','caza','espana',true);
     if(p.length<=3) return catHistRoute(p[1]||'',p[2]||'');
     return notfound();
   }

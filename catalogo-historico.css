@@ -39,3 +39,13 @@
 #app .mh-a10-history{grid-area:history;max-width:76ch}
 #app .mh-a10-history p{line-height:1.5}
 @media(max-width:700px){#app .mh-a10-profile{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "title" "ident" "history"}}
+
+#app .mh-aviation-history-jump{margin:.9rem 0 1.25rem;border:1px solid #363a30;border-radius:8px;padding:.85rem 1rem;background:#161913}
+#app .mh-aviation-history-jump h2,#app .mh-aviation-history-jump p{margin:.35rem 0}
+#app .mh-aviation-timeline{list-style:none;margin:1rem 0;padding:0}
+#app .mh-aviation-timeline li{display:grid;grid-template-columns:4.25rem minmax(0,1fr);gap:.85rem;border-top:1px solid #32352d;padding:1rem 0;overflow-wrap:anywhere}
+#app .mh-aviation-timeline li time{font-weight:700;font-variant-numeric:tabular-nums}
+#app .mh-aviation-timeline h2{margin:0;font-size:1.06rem;letter-spacing:normal;text-transform:none;color:inherit}
+#app .mh-aviation-timeline p{margin:.4rem 0 0}
+#app .mh-timeline-source{font-size:.84rem;color:var(--dim)}
+#app .mh-attack-pilot .mh-a10-photo img{max-height:425px}
