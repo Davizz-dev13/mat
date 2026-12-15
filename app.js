@@ -230,8 +230,8 @@ function carta(c,i,f,n,d){ var EN_=window.MAT_LANG==='en', nm=EN_?(CN_EN[c]||CN[
 // Reopen only the encyclopedia index. Legacy detail and comparison renderers stay retired.
 var CAT_HIST_KEYS=['aviones','helicopteros','tanques','blindados','armas','buques','submarinos','logistica','armamento','espacio'];
 function catHistTitle(c){return window.MAT_LANG==='en'?(CN_EN[c]||CN[c]):CN[c];}
-function catHistCard(c,i,n){
-  var en=window.MAT_LANG==='en',nm=catHistTitle(c),dest=c==='espacio'?'#/espacio':'#/catalogo/'+c;
+function catHistCard(c,i,n,fromIndex){
+  var en=window.MAT_LANG==='en',nm=catHistTitle(c),dest=c==='espacio'&&!fromIndex?'#/espacio':'#/catalogo/'+c;
   return '<a class="mh-photo-card" href="'+dest+'"><img src="img/catalogo-historico/'+c+'.webp" alt="" loading="lazy" decoding="async"><span><strong>'+esc(nm)+'</strong><small>'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+(en?' entries':' fichas')+'</small></span></a>';
 }
 function catHistRoute(cat,id,type,country){
@@ -248,7 +248,7 @@ function catHistRoute(cat,id,type,country){
     var maker=(x.cat==='aviones'||x.cat==='helicopteros')&&typeof x.fab==='string'&&x.fab.length<=100&&/^[\p{L}\p{M}\d ,.';()&/–-]+$/u.test(x.fab)?x.fab:null;
     return {name:x.n,cat:x.cat,id:x.id,types:allowed,origins:origins,year:year(x.anio),firstFlight:(x.cat==='aviones'||x.cat==='helicopteros')?year(x.ff_year):null,maker:maker};
   });
-  import('./catalogo-historico.mjs?v=mat-catalogo-visual-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
+  import('./catalogo-historico.mjs?v=mat-catalogo-entrada-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,makeCard:catHistCard,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
 }
 function home(){
   var EN_=window.MAT_LANG==='en';

@@ -14,7 +14,7 @@ const namedPhoto={'lockheed-martin-f-22-raptor':'aviones','mcdonnell-douglas-f-a
 const englishType={bombardero:'Bombers',caza:'Fighters',transporte:'Transport aircraft',h_transporte:'Transport helicopters',l_portacarros:'Tank transporters'};
 
 export function render(app, opts) {
-  const {set,items,groups,types,countries,countryFlags,cat,id,type='',country='',e,en} = opts;
+  const {set,makeCard,items,groups,types,countries,countryFlags,cat,id,type='',country='',e,en} = opts;
   const t = (es,eng) => en ? eng : es;
   const title = t('Categorías','Categories'), locale=en?'en':'es-ES';
   const params=new URLSearchParams(location.hash.split('?')[1]||'');
@@ -37,8 +37,9 @@ export function render(app, opts) {
     set(crumb+'</nav><h1>'+t('Créditos de las fotos','Photo credits')+'</h1><p class="sub">'+t('Las fotos del mosaico pueden aparecer recortadas en pantalla.','The mosaic photographs may display cropped.')+'</p><ul>'+Object.keys(photos).map(k=>'<li style="margin:0 0 1rem">'+cap(k,en)+'</li>').join('')+'</ul>',t('Créditos de las fotos','Photo credits'));return;
   }
   if (!cat) {
-    const totals=Object.keys(groups).map(k=>[k,items.filter(x=>x.cat===k).length]);
-    set(crumb+'</nav><h1>'+title+'</h1><p class="sub">'+t('Material histórico y carrera espacial. Elige una categoría.','Historical equipment and spaceflight. Choose a category.')+'</p><div class="list">'+totals.map(([k,n])=>row(url(k),groups[k],total(n))).join('')+'</div>'+CreditLink,title);return;
+    const totals=Object.create(null);
+    for(const item of items) totals[item.cat]=(totals[item.cat]||0)+1;
+    set(crumb+'</nav><h1>'+title+'</h1><p class="sub">'+t('Material histórico y carrera espacial. Elige una categoría.','Historical equipment and spaceflight. Choose a category.')+'</p><div class="cats mh-photo-grid" data-noi18n>'+Object.keys(groups).map((k,i)=>makeCard(k,i,totals[k]||0,true)).join('')+'</div>'+CreditLink,title);return;
   }
   if (!catname) {set(crumb+'</nav><h1>'+t('Categoría no disponible','Category unavailable')+'</h1>',title);return;}
   const rows=items.filter(x=>x.cat===cat).sort((a,b)=>a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));
