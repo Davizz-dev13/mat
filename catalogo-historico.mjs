@@ -1,4 +1,4 @@
-import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r1';
+import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r2';
 import {typePhotos} from './catalogo-historico-fotos-tipos.mjs?v=mat-tipos-aviones-r1';
 import {photos} from './catalogo-historico-fotos.mjs?v=mat-catalogo-visual-r1';
 const PAGE = 60;
@@ -96,7 +96,7 @@ export function render(app, opts) {
   if(history&&cat==='aviones'&&type==='caza'&&country==='espana'){
     const byId=new Map(selected.map(x=>[x.id,x]));
     const facts=historySpain.filter(([id])=>byId.has(id)).sort((a,b)=>a[1]-b[1]);
-    const localizedSource=label=>label.includes(' / Spanish')?t(...label.split(' / ')):label;
+    const localizedSource=label=>(label.includes(' / Spanish')||label.startsWith('Historia del Ala 12 / '))?t(...label.split(' / ')):label;
     const news=facts.map(([id,year,es,eng,source,label,source2,label2])=>'<li><time datetime="'+year+'">'+year+'</time><div><h2>'+link(url(cat,id),byId.get(id).name)+'</h2><p>'+e(t(es,eng))+'</p><p class="mh-timeline-source">'+outside(source,localizedSource(label))+(source2?' · '+outside(source2,label2):'')+'</p></div></li>').join('');
     set(typeCrumb+'</nav><h1>'+historyTitle+'</h1><p class="sub">'+t('Selección de '+facts.length+' modelos con un hito en España documentado. Ordenados por el año de ese hito, no por el primer vuelo de cada modelo. No es una lista de flota actual ni un censo histórico completo.','A selection of '+facts.length+' aircraft with a documented milestone in Spain. Sorted by the year of that milestone, not the aircraft’s first flight. This is neither a current fleet list nor a complete historical census.')+'</p><p>'+link(flow(cat,type,'espana'),t('Ver diseños de origen español','See aircraft of Spanish design origin'))+'</p><ol class="mh-aviation-timeline">'+news+'</ol>',historyTitle);return;
   }

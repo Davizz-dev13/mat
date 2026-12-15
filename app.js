@@ -248,7 +248,7 @@ function catHistRoute(cat,id,type,country,history){
     var maker=(x.cat==='aviones'||x.cat==='helicopteros')&&typeof x.fab==='string'&&x.fab.length<=100&&/^[\p{L}\p{M}\d ,.';()&/–-]+$/u.test(x.fab)?x.fab:null;
     return {name:x.n,cat:x.cat,id:x.id,types:allowed,origins:origins,year:year(x.anio),firstFlight:(x.cat==='aviones'||x.cat==='helicopteros')?year(x.ff_year):null,maker:maker};
   });
-  import('./catalogo-historico.mjs?v=mat-aviacion-historia-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,makeCard:catHistCard,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,history:history,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
+  import('./catalogo-historico.mjs?v=mat-aviacion-historia-r2').then(function(m){if(location.hash===previous)m.render(app,{set:set,makeCard:catHistCard,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,history:history,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
 }
 function home(){
   var EN_=window.MAT_LANG==='en';
