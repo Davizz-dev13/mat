@@ -38,120 +38,14 @@ var CSS='.cym-map{position:relative;height:60vh;min-height:340px;max-height:580p
  '.cym-note{font-size:13px;color:#cfd2cc;border-left:3px solid #1565c0;padding:4px 0 4px 10px;margin:8px 0}'+
  '.cym-ic{flex:0 0 28px;height:28px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.cym-ic.nav{border-radius:7px}'+
  '.cym-ap{font-size:11px;color:var(--dim)}.cym-ctl [hidden],.cym-hint[hidden]{display:none!important}';
-CSS+='.cym-editorial{margin:18px 0 24px;color:var(--fg,#e6e8e3)}'
-+'.cym-h-lede{display:flex;gap:12px;align-items:end;justify-content:space-between;border-top:1px solid var(--line);padding:17px 0 12px}'
-+'.cym-h-lede p{max-width:65ch;margin:5px 0 0}'
-+'.cym-h-lede button{flex:none;min-height:40px}'
-+'.cym-h-kicker{color:#d6b25e;font-size:10px;font-weight:750;letter-spacing:.14em;line-height:1.35}'
-+'.cym-editorial h2{margin:2px 0 3px;font-size:clamp(22px,3vw,29px);line-height:1.2}'
-+'.cym-h-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}'
-+'.cym-h-panel{background:var(--bg2,#191e22);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}'
-+'.cym-h-panel h3{margin:0 0 8px;font-size:17px;line-height:1.24}'
-+'.cym-h-panel p,.cym-h-lede p,.cym-h-dates li{font-size:14px;line-height:1.5;color:#cfd2cc}'
-+'.cym-h-panel p{margin:8px 0 3px}'
-+'.cym-h-dates{list-style:none;margin:0;padding:0}'
-+'.cym-h-dates li{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);align-items:start;gap:8px;padding:7px 0;border-top:1px solid var(--line)}'
-+'.cym-h-dates li:first-child{border-top:0;padding-top:0}'
-+'.cym-h-year{color:#d6b25e;font-variant-numeric:tabular-nums;font-size:12px;font-weight:750;padding-top:2px}'
-+'.cym-h-panel small{display:block;color:var(--mu,#c9cdc6);font-size:11px;line-height:1.45;overflow-wrap:anywhere}'
-+'.cym-h-panel a{color:#d6c188;text-decoration:underline;text-underline-offset:2px}'
-+'.cym-h-figure{margin:0}'
-+'.cym-h-figure img{display:block;max-width:100%;height:auto;border-radius:5px}'
-+'.cym-h-figure figcaption{font-size:12px;line-height:1.4;margin:5px 0 0}'
-+'.cym-h-flag img{width:min(100%,265px);border:1px solid #88908a40}'
-+'.cym-editorial .cym-h-units{margin:17px 0 8px;font-size:21px}'
-+'.cym-h-units-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}'
-+'.cym-h-reg{display:grid;gap:13px;grid-template-columns:minmax(0,152px) minmax(0,1fr)}'
-+'.cym-h-ensign{align-self:start;border:1px solid var(--line);border-radius:6px;background:rgba(214,178,94,.07);padding:10px}.cym-h-ensign b{display:block;font-size:13px;line-height:1.35;margin:4px 0}'
-+'.cym-h-reg h3,.cym-h-units-grid h3{margin-top:3px}'
-+'.cym .cym-map-heading{margin:4px 0;font-size:22px;scroll-margin-top:105px}'
-+'.cym-map-jump:focus-visible,.cym-editorial a:focus-visible,.cym-tab:focus-visible{outline:2px solid #e2bd61;outline-offset:3px}'
-+'@media(max-width:690px){.cym-h-grid,.cym-h-units-grid{grid-template-columns:minmax(0,1fr)}.cym-h-grid>.cym-h-panel:nth-child(2){grid-row:1}.cym-h-units-grid>.cym-h-panel:nth-child(2){grid-row:auto}.cym-h-lede{display:block}.cym-h-lede button{margin-top:8px}.cym-h-reg{grid-template-columns:minmax(0,1fr)}.cym-h-ensign{grid-row:2}}';
-var BIB={
-  ceStat:[['Estatuto de Ceuta · art. 3','Ceuta Statute · art. 3'],'https://www.boe.es/eli/es/lo/1995/03/13/1/con'],
-  meStat:[['Estatuto de Melilla · art. 3','Melilla Statute · art. 3'],'https://www.boe.es/eli/es/lo/1995/03/13/2/con'],
-  ceHer:[['Ciudad de Ceuta · Emblemas','City of Ceuta · Emblems'],'https://www.ceuta.es/ceuta/la-institucion/emblemas-institucionales'],
-  ceHist:[['Patrimonio Cultural de Ceuta','Ceuta Cultural Heritage'],'https://www.patrimonioculturalceuta.es/ceuta-bajo-los-austrias'],
-  ceR:[['Real Academia de la Historia · Tratado de Lisboa','Royal Academy of History · Treaty of Lisbon'],'https://historia-hispanica.rah.es/hechos/1382513-1668-13-ii'],
-  meHist:[['Miguel Villalba · Revista AKROS','Miguel Villalba · AKROS journal'],'https://www.melilla.es/melillaportal/RecursosWeb/DOCUMENTOS/1/0_13113_1.pdf'],
-  meMuse:[['Museo de Melilla','Museum of Melilla'],'https://www.melilla.es/melillaportal/contenedor.jsp?contenido=2883&layout=contenedor.jsp&nivel=1400&seccion=s_fdes_d4_v1.jsp&tipo=6'],
-  meHer:[['Melilla Monumental · El escudo','Melilla Monumental · Coat of arms'],'https://melillamonumental.es/conociendo-nuestro-patrimonio-historico-el-escudo-de-melilla/'],
-  pares:[['PARES · Origen de los Regulares','Spanish Archives · Origins of the Regulares'],'https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/158322/imprimir'],
-  reg54:[['Ejército de Tierra · Historial del Grupo 54','Spanish Army · Group 54 history'],'https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Historial/index.html'],
-  flag54:[['Ver la foto oficial','See the official photo'],'https://ejercito.defensa.gob.es/unidades/Ceuta/greg54/Historial/Bandera.html'],
-  reg52:[['Ejército de Tierra · Historial del Grupo 52','Spanish Army · Group 52 history'],'https://ejercito.defensa.gob.es/unidades/Melilla/grm52/Historial/index.html'],
-  cent:[['Ejército de Tierra · Centenario de Regulares','Spanish Army · Regulares centenary'],'https://ejercito.defensa.gob.es/noticias/2011/07/1005.html'],
-  flag52:[['Ver la lámina 17 del IHCM','See IHCM plate 17'],'https://ejercito.defensa.gob.es/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/2018/20180227-expo-banderas-ihcm.pdf#page=39'],
-  le2:[['Ejército de Tierra · Homenaje de Ceuta a La Legión','Spanish Army · Ceuta tribute to the Legion'],'https://ejercito.defensa.gob.es/unidades/Ceuta/tercio2/Noticias/2020/02_homenaje_de_ceuta_a_la_legion_en_el-centenario-de_su_fundacion.html?__locale=es'],
-  le1:[['Ejército de Tierra · Historial del Tercio','Spanish Army · Tercio history'],'https://ejercito.defensa.gob.es/unidades/Melilla/tercio_gran_capitan1/Historial/index.html'],
-  ceArt:[['Wikimedia Commons','Wikimedia Commons'],'https://commons.wikimedia.org/wiki/File:Flag_of_Ceuta.svg'],
-  meArt:[['Wikimedia Commons','Wikimedia Commons'],'https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg'],
-  cc4:[['CC BY-SA 4.0','CC BY-SA 4.0'],'https://creativecommons.org/licenses/by-sa/4.0/'],
-  cc:[['CC BY-SA 3.0','CC BY-SA 3.0'],'https://creativecommons.org/licenses/by-sa/3.0/'],
-};
-var HIST={
-  ceuta:{
-    flag:['bandera-ceuta.svg',['Bandera de Ceuta: triángulos blancos y negros con el escudo en el centro','Flag of Ceuta: black and white triangles with the coat of arms in the centre'],['Bandera de Ceuta con escudo','Flag of Ceuta with coat of arms'],750,500,['Ulaidh, HansenBCN y colaboradores; SVG optimizado.','Ulaidh, HansenBCN and contributors; optimised SVG.'],['ceArt','cc4']],
-    blazon:['El diseño blanco y negro procede de la enseña de Lisboa. El escudo conserva cinco escudetes azules y una bordura roja con siete castillos de oro, bajo una corona de marqués.','The black-and-white design comes from the flag of Lisbon. The coat of arms has five blue shields and a red border with seven gold castles, beneath a marquess’s coronet.'],
-    flagRefs:['ceStat','ceHer'],
-    intro:['La bandera de Ceuta conserva el recuerdo de más de dos siglos de administración portuguesa. La toma de la ciudad y su incorporación a la Monarquía Hispánica fueron hechos distintos.','Ceuta’s flag recalls more than two centuries of Portuguese administration. The conquest of the city and its transition to the Spanish monarchy were separate events.'],
-    events:[
-      ['1415',['Juan I de Portugal conquista Ceuta el 21 de agosto. Comienza la etapa portuguesa de la ciudad.','John I of Portugal conquers Ceuta on 21 August, beginning the city’s Portuguese period.'],['ceHer']],
-      ['1580',['Felipe II es reconocido en Ceuta como rey de Portugal. La ciudad sigue bajo leyes y administración portuguesas.','Philip II is recognised in Ceuta as king of Portugal. The city remains under Portuguese law and administration.'],['ceHist']],
-      ['1640',['Portugal restaura su monarquía con Juan IV. Ceuta permanece bajo Felipe IV y no se incorpora a la nueva dinastía portuguesa.','Portugal restores its monarchy under John IV. Ceuta remains under Philip IV rather than joining the new Portuguese dynasty.'],['ceHist']],
-      ['1668',['El Tratado de Lisboa pone fin a la Guerra de Restauración portuguesa. Ceuta queda bajo soberanía española.','The Treaty of Lisbon ends the Portuguese Restoration War. Ceuta remains under Spanish sovereignty.'],['ceR']],
-      ['1995',['Se aprueba su Estatuto de Autonomía.','Ceuta’s Statute of Autonomy is passed.'],['ceStat']]
-    ],
-    unit:['Grupo de Regulares de Ceuta n.º 54','Ceuta Regulares Group No. 54'],
-    unitCopy:['Es heredero de los grupos históricos de Tetuán n.º 1 y Ceuta n.º 3, entre otros. El número 54 recuerda al antiguo Regimiento de Infantería Ceuta. La enseña que muestra el Ejército se entregó en la ciudad el 30 de junio de 2002 y lleva la corbata de su Medalla de Oro.','It carries on the traditions of the historic Tetuán No. 1 and Ceuta No. 3 groups, among others. Number 54 recalls the former Ceuta Infantry Regiment. The colour pictured by the Army was presented in the city on 30 June 2002 and bears the streamer of its Gold Medal.'],
-    unitRefs:['reg54'],
-    unitEnsena:[['Enseña entregada en 2002','Colour presented in 2002'], 'flag54'],
-    other:['Tercio «Duque de Alba», 2.º de La Legión','“Duque de Alba” Tercio, 2nd of the Legion'],
-    otherCopy:['El 20 de septiembre de 2020, Ceuta descubrió una placa conmemorativa por el centenario de la fundación de La Legión.','On 20 September 2020, Ceuta unveiled a plaque to mark the centenary of the Legion’s founding.'],
-    otherRef:'le2'
-  },
-  melilla:{
-    flag:['bandera-melilla.svg',['Bandera azul celeste de Melilla con las armas de Medina Sidonia en el centro','Sky-blue flag of Melilla with the arms of Medina Sidonia in the centre'],['Bandera de Melilla','Flag of Melilla'],750,500,['SanchoPanzaXXI y colaboradores; SVG optimizado.','SanchoPanzaXXI and contributors; optimised SVG.'],['meArt','cc']],
-    blazon:['El escudo sobre el paño azul celeste procede de la Casa de Medina Sidonia. En 1913 Alfonso XIII autorizó a la ciudad a usarlo. Se distinguen las dos calderas, las columnas y el lema «Non Plus Ultra».','The coat of arms on the sky-blue field comes from the House of Medina Sidonia. In 1913 Alfonso XIII authorised the city to use it. Its features include two cauldrons, the pillars and the motto “Non Plus Ultra”.'],
-    flagRefs:['meStat','meHer'],
-    intro:['Antes de 1497 ya existía una ciudad fortificada. La relación con la Casa de Medina Sidonia, que organizó la expedición de aquel año, sigue visible en el escudo de Melilla.','A fortified city already existed before 1497. Its connection with the House of Medina Sidonia, which organised that year’s expedition, remains visible in Melilla’s coat of arms.'],
-    events:[
-      ['1497',['En septiembre, una expedición del duque de Medina Sidonia dirigida por Pedro de Estopiñán ocupa Melilla y se instala en la fortificación medieval.','In September an expedition organised by the Duke of Medina Sidonia and led by Pedro de Estopiñán takes Melilla and settles in the medieval fortification.'],['meHist']],
-      ['1498',['Los Reyes Católicos encargan al duque la tenencia y guarda de la ciudad.','The Catholic Monarchs entrust the city and its defence to the Duke.'],['meHist']],
-      ['1556',['La Casa de Medina Sidonia renuncia a la tenencia. La plaza pasa a depender directamente de la Corona.','The House of Medina Sidonia relinquishes its tenure. Melilla comes directly under the Crown.'],['meHer']],
-      [['Siglos XVI–XIX','16th–19th c.'],['Melilla se desarrolla como ciudad fortificada. Los recintos de Melilla la Vieja conservan ese pasado.','Melilla develops as a fortified city. The walled quarters of Melilla la Vieja preserve that history.'],['meMuse']],
-      ['1995',['Se aprueba su Estatuto de Autonomía.','Melilla’s Statute of Autonomy is passed.'],['meStat']]
-    ],
-    unit:['Grupo de Regulares de Melilla n.º 52','Melilla Regulares Group No. 52'],
-    unitCopy:['Conserva la tradición de los antiguos grupos de Melilla n.º 2 y Alhucemas n.º 5. En 2002 recibió una nueva Enseña Nacional con su nombre; en el centenario de 2011, la ciudad impuso la Medalla de Oro a esa bandera. El catálogo enlazado muestra la enseña histórica del Grupo n.º 2, no la de 2002.','It carries on the traditions of the former Melilla No. 2 and Alhucemas No. 5 groups. It received a new National Colour bearing its name in 2002; at the 2011 centenary the city awarded its Gold Medal to that colour. The linked catalogue shows the historical No. 2 Group colour, not the one presented in 2002.'],
-    unitRefs:['reg52','cent'],
-    unitEnsena:[['Enseña histórica del Grupo n.º 2 (1923–1931)','Historical No. 2 Group colour (1923–1931)'], 'flag52'],
-    other:['Tercio «Gran Capitán», 1.º de La Legión','“Gran Capitán” Tercio, 1st of the Legion'],
-    otherCopy:['En 1941 recibió su primera Enseña Nacional, costeada por suscripción popular en Melilla con el apoyo del Ayuntamiento.','In 1941 it received its first National Colour, funded by public subscription in Melilla with support from the city council.'],
-    otherRef:'le1'
-  }
-};
-function hcLinks(keys){return keys.map(function(k){var s=BIB[k];return '<a href="'+e(s[1])+'" target="_blank" rel="noopener">'+e(T(s[0]))+'</a>';}).join(' · ');}
-function hcFigure(a,cls){return '<figure class="cym-h-figure '+cls+'"><img src="img/cym-historia/'+e(a[0])+'" alt="'+e(T(a[1]))+'" width="'+a[3]+'" height="'+a[4]+'" decoding="async"><figcaption><b>'+e(T(a[2]))+'</b><small>'+e(T(a[5]))+' '+hcLinks(a[6])+'</small></figcaption></figure>';}
-function hcEnsign(x){return '<div class="cym-h-ensign"><span class="cym-h-kicker">'+T(['ENSEÑA','COLOUR'])+'</span><b>'+e(T(x[0]))+'</b><small>'+hcLinks([x[1]])+'</small></div>';}
-function hcRender(city){
-  var z=HIST[city];
-  return '<section class="cym-editorial" aria-label="'+T(['Historia y símbolos','History and symbols'])+'">'+
-    '<div class="cym-h-lede"><div><div class="cym-h-kicker">'+T(['PATRIMONIO DE LA CIUDAD','CITY HERITAGE'])+'</div><h2>'+T(['Historia y símbolos','History and symbols'])+'</h2><p>'+e(T(z.intro))+'</p></div><button class="cym-map-jump cym-b" type="button">'+T(['Ir al mapa ↓','Go to map ↓'])+'</button></div>'+
-    '<div class="cym-h-grid"><article class="cym-h-panel"><h3>'+T(['Cómo cambió la ciudad','How the city changed'])+'</h3><ol class="cym-h-dates">'+z.events.map(function(a){return '<li><span class="cym-h-year">'+e(T(a[0]))+'</span><div>'+e(T(a[1]))+'<small>'+hcLinks(a[2])+'</small></div></li>';}).join('')+'</ol></article>'+
-    '<article class="cym-h-panel"><h3>'+T(['Bandera y escudo','Flag and coat of arms'])+'</h3>'+hcFigure(z.flag,'cym-h-flag')+'<p>'+e(T(z.blazon))+'</p><small>'+hcLinks(z.flagRefs)+'</small></article></div>'+
-    '<h2 class="cym-h-units">'+T(['Unidades y tradición','Units and tradition'])+'</h2><div class="cym-h-grid cym-h-units-grid"><article class="cym-h-panel cym-h-reg">'+hcEnsign(z.unitEnsena)+'<div class="cym-h-reg-text"><span class="cym-h-kicker">REGULARES</span><h3>'+e(T(z.unit))+'</h3><p>'+T(['Las primeras Fuerzas Regulares Indígenas se crearon en Melilla en 1911, en el contexto de la guerra del Rif.','The first Indigenous Regulares were formed in Melilla in 1911, during the Rif War.'])+' '+e(T(z.unitCopy))+'</p><small>'+hcLinks(['pares'].concat(z.unitRefs))+'</small></div></article>'+
-    '<article class="cym-h-panel"><span class="cym-h-kicker">'+T(['LA LEGIÓN','THE LEGION'])+'</span><h3>'+e(T(z.other))+'</h3><p>'+e(T(z.otherCopy))+'</p><small>'+hcLinks([z.otherRef])+'</small></article></div></section>';
-}
-
 function css(){ if(document.getElementById('cym-css2')) return; var s=document.createElement('style'); s.id='cym-css2'; s.textContent=CSS; document.head.appendChild(s); }
 window.MAT_CYM=function(app,X){
   var p=X.p||[], city=(p[1]==='melilla')?'melilla':'ceuta', en=EN();
-  var L=en?{h:'Ceuta and Melilla',home:'Home',sub:'Explore the history, flags and traditions of both cities. The map below shows key events, the border and points of interest.',
+  var L=en?{h:'Ceuta and Melilla',home:'Home',sub:'Map of both cities with their military bases, airport, heliports and ports, the border with Morocco (in red), the border crossings and the key events. Tap an icon to see what it is and its source.',
       rot:'Drag to rotate · pinch to zoom',reset:'Reset view',ex:'Relief',v3:'⛰ View terrain in 3D',v2:'🗺 Back to the map',ev:'Key events',pasos:'Border crossings',src:'Sources',cred:'Credits',load:'Loading the map…',load3:'Loading 3D terrain…',err:'Could not load the data. Check your connection and try again.',
       no3d:'3D is not available on this device.',intro:'Ceuta and Melilla are Spanish autonomous cities in North Africa; Morocco claims sovereignty over them.',rev:'Reviewed',see:'See on the map',ap:'approx. position',
       ty:{mil:'Military bases',air:'Airport and heliports',port:'Ports'},ty1:{mil:'Military base',nav:'Navy',air:'Airport',heli:'Heliport',port:'Port'},fe:'Key events',fp:'Crossings',bm2:'🗺 Street map',bs2:'🛰 Satellite',mapErr:'The map could not be loaded. Check your connection.'}
-    :{h:'Ceuta y Melilla',home:'Inicio',sub:'Conoce la historia, las banderas y las tradiciones de las dos ciudades. Más abajo tienes el mapa con los sucesos clave, la frontera y los puntos de interés.',
+    :{h:'Ceuta y Melilla',home:'Inicio',sub:'Mapa de las dos ciudades con sus bases militares, aeropuerto, helipuertos y puertos, la frontera con Marruecos (en rojo), los pasos fronterizos y los sucesos clave. Toca un icono para ver qué es y su fuente.',
       rot:'Arrastra para girar · pellizca para acercar',reset:'Vista inicial',ex:'Relieve',v3:'⛰ Ver relieve en 3D',v2:'🗺 Volver al mapa',ev:'Sucesos clave',pasos:'Pasos fronterizos',src:'Fuentes',cred:'Créditos',load:'Cargando el mapa…',load3:'Cargando el relieve 3D…',err:'No se pudieron cargar los datos. Comprueba la conexión y vuelve a intentarlo.',
       no3d:'El 3D no está disponible en este dispositivo.',intro:'Ceuta y Melilla son ciudades autónomas españolas en el norte de África; Marruecos reivindica su soberanía.',rev:'Revisado',see:'Ver en el mapa',ap:'posición aproximada',
       ty:{mil:'Bases militares',air:'Aeropuerto y helipuertos',port:'Puertos'},ty1:{mil:'Base militar',nav:'Armada',air:'Aeropuerto',heli:'Helipuerto',port:'Puerto'},fe:'Sucesos',fp:'Pasos',bm2:'🗺 Callejero',bs2:'🛰 Satélite',mapErr:'No se pudo cargar el mapa. Comprueba la conexión.'};
@@ -169,8 +63,7 @@ window.MAT_CYM=function(app,X){
     var cnt={mil:0,air:0,port:0}; ins.forEach(function(x){ cnt[x.k]++; });
     var FL=[['mil',L.ty.mil,COL.mil,cnt.mil],['air',L.ty.air,COL.air,cnt.air],['port',L.ty.port,COL.port,cnt.port],['ev',L.fe,'#d6b25e',evs.length],['ps',L.fp,'#f2f2ee',ps.length]];
     var h=X.crumbs([[L.home,'#/'],[L.h]])+'<div data-nofold data-noi18n class="cym"><h1>'+L.h+'</h1><p class="sub">'+L.sub+'</p>'+
-      '<nav class="cym-tabs" aria-label="'+(en?'Choose a city':'Elegir ciudad')+'">'+['ceuta','melilla'].map(function(k){ return '<a href="#/ceuta-melilla'+(k==='melilla'?'/melilla':'')+'" class="cym-tab'+(k===city?' on':'')+'"'+(k===city?' aria-current="page"':'')+'>'+T(DD.city[k].n)+'</a>'; }).join('')+'</nav>'+hcRender(city)+
-      '<h2 class="cym-map-heading" tabindex="-1">'+(en?'City map':'Mapa de la ciudad')+'</h2>'+
+      '<div class="cym-tabs" role="tablist">'+['ceuta','melilla'].map(function(k){ return '<a role="tab" href="#/ceuta-melilla'+(k==='melilla'?'/melilla':'')+'" class="cym-tab'+(k===city?' on':'')+'">'+T(DD.city[k].n)+'</a>'; }).join('')+'</div>'+
       '<p class="cym-f">'+e(T(C.f))+'</p>'+(DD.note&&DD.note[city]?'<p class="cym-note">'+e(T(DD.note[city]))+'</p>':'')+
       '<div class="cym-fl" id="cymfl">'+FL.map(function(f){ return '<button type="button" class="cym-fb" data-f="'+f[0]+'" aria-pressed="true"><i'+(f[0]==='ps'?' class="ps"':'')+' style="background:'+f[2]+'"></i>'+f[1]+' · '+f[3]+'</button>'; }).join('')+'</div>'+
       '<div class="cym-map" id="cymv"><div class="cym-msg" id="cymmsg">'+L.load+'</div></div>'+
@@ -183,8 +76,6 @@ window.MAT_CYM=function(app,X){
       '<p class="cym-intro">'+L.intro+' '+L.src+': '+srcs(C.src)+'</p>'+
       '<div class="cym-cred"><b>'+L.cred+'</b><br>'+DD.cred[en?'en':'es'].map(e).join('<br>')+'</div><p class="cym-rev">'+L.rev+': '+e(DD.rev)+'</p></div>';
     X.set(h,L.h+' · '+T(C.n));
-    var mapTitle=app.querySelector('.cym-map-heading');
-    app.querySelector('.cym-map-jump').onclick=function(){mapTitle.focus({preventScroll:true});mapTitle.scrollIntoView({block:'start'});};
     var view=document.getElementById('cymv'), card=document.getElementById('cymcard'), mode='map', MK={}, GR={}, ON={mil:1,air:1,port:1,ev:1,ps:1};
     var ALL={}; evs.forEach(function(x){ ALL[x.id]=x; }); ps.forEach(function(x){ ALL[x.id]=x; }); ins.forEach(function(x){ ALL[x.id]=x; });
     function grp(x){ return x.id.charAt(0)==='i'?x.k:(x.id.charAt(0)==='e'?'ev':'ps'); }

@@ -20,15 +20,15 @@ function decorate(){
   var en=EN();
   if(!app.querySelector('#xhome')){
     var x=document.createElement('section'); x.id='xhome'; x.setAttribute('data-noi18n',''); x.setAttribute('aria-label',en?'Military encyclopedia':'Enciclopedia militar');
-    x.innerHTML='<div class="xk"><span><b>M.A.T</b> · '+(en?'Military encyclopedia':'Enciclopedia militar')+'</span><span>'+(en?'History · Units · Geopolitics':'Historia · Unidades · Geopolítica')+'</span></div>'+
-      '<h1><span><i>'+(en?'Military history<em>.</em>':'Historia militar<em>.</em>')+'</i></span><span><i>'+(en?'In context<em>.</em>':'En contexto<em>.</em>')+'</i></span></h1>'+
-      '<div class="xb"><p class="xl">'+(en?'Spanish units, uniforms and decorations, with maps, history and games.':'Unidades españolas, uniformes y condecoraciones, con mapas, historia y juegos.')+'</p><a class="xs" href="#xcat">'+(en?'Scroll':'Desliza')+'</a></div>';
+    x.innerHTML='<div class="xk"><span><b>M.A.T</b> · '+(en?'Military encyclopedia':'Enciclopedia militar')+'</span><span>'+(en?'Weapons · Inventories · Geopolitics':'Armamento · Inventario · Geopolítica')+'</span></div>'+
+      '<h1><span><i>'+(en?'Every army<em>.</em>':'Todos los ejércitos<em>.</em>')+'</i></span><span><i>'+(en?'Every system<em>.</em>':'Todos los sistemas<em>.</em>')+'</i></span></h1>'+
+      '<div class="xb"><p class="xl">'+(en?'Aircraft, ships, armour and weapons of every country, with sources, maps and games.':'Aviones, buques, blindados y armamento de todos los países, con fuentes, mapas y juegos.')+'</p><a class="xs" href="#xcat">'+(en?'Scroll':'Desliza')+'</a></div>';
     app.insertBefore(x,app.firstChild);
     x.querySelector('.xs').addEventListener('click',function(e){ e.preventDefault(); var t=document.querySelector('.frase')||document.querySelector('.cats'); if(t) t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.classList.add('in'); }); });
   }
   var pn=app.querySelector('.pn');
-  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))){ var hd=head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']); hd.querySelector('.n').insertAdjacentHTML('beforeend',' · '+'<a class="xext" href="https://entreguerras.es/" target="_blank" rel="noopener" aria-label="ENTRE GUERRAS ('+(en?'opens in a new tab':'se abre en otra pestaña')+')">'+(en?'More on ENTRE GUERRAS ↗':'Más en ENTRE GUERRAS ↗')+'</a>'); pn.parentNode.insertBefore(hd,pn); }
+  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))) pn.parentNode.insertBefore(head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']),pn);
   var cats=app.querySelector('.cats');
   if(cats&&!app.querySelector('#xcat')){ var hs=cats.previousElementSibling; if(hs&&hs.matches&&hs.matches('h2.hsec')) cats=hs; var hc=head(en?'Categories':'Categorías',(pn?'02':'01')+' · '+(en?'Encyclopedia':'Enciclopedia')); hc.id='xcat'; cats.parentNode.insertBefore(hc,cats); }
   [].forEach.call(app.querySelectorAll('.frase,.xsh,.pn,.cats'),function(el){ rv(el,0); });
