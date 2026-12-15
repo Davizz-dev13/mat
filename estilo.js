@@ -28,7 +28,14 @@ function decorate(){
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ x.classList.add('in'); }); });
   }
   var pn=app.querySelector('.pn');
-  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))) pn.parentNode.insertBefore(head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']),pn);
+  if(pn&&!(pn.previousElementSibling&&pn.previousElementSibling.classList.contains('xsh'))){
+    var nh=head(en?'News':'Noticias','01 · '+(en?'Today':'Hoy'),['#/noticias',en?'Archive →':'Archivo →']);
+    if(!en){
+      var nl=nh.querySelector('.n'); nl.classList.add('news-links');
+      nl.innerHTML='<span class="news-archive">'+nl.innerHTML+'</span><a class="news-more" href="https://entreguerras.es/" target="_blank" rel="noopener noreferrer">Más información en Entre Guerras</a>';
+    }
+    pn.parentNode.insertBefore(nh,pn);
+  }
   var cats=app.querySelector('.cats');
   if(cats&&!app.querySelector('#xcat')){ var hs=cats.previousElementSibling; if(hs&&hs.matches&&hs.matches('h2.hsec')) cats=hs; var hc=head(en?'Categories':'Categorías',(pn?'02':'01')+' · '+(en?'Encyclopedia':'Enciclopedia')); hc.id='xcat'; cats.parentNode.insertBefore(hc,cats); }
   [].forEach.call(app.querySelectorAll('.frase,.xsh,.pn,.cats'),function(el){ rv(el,0); });
