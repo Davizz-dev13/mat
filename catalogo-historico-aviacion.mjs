@@ -1,4 +1,4 @@
-import {restoredAttackHistory} from './catalogo-historico-aviacion-lote-historico.mjs?v=mat-aviacion-historia-r5';
+import {restoredAttackHistory} from './catalogo-historico-aviacion-lote-historico.mjs?v=mat-aviacion-historia-r7';
 // Each association below is a dated historical fact, not an operator or inventory record.
 const historyES='https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/en/History/';
 export const historySpain=[

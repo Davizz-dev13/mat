@@ -299,11 +299,11 @@ export const archiveAttackPhotos = {
   "l3harris-oa-1k-skyraider-ii": {
     "asset": "historico-l3harris-oa-1k-skyraider-ii",
     "model": "L3Harris OA-1K Skyraider II",
-    "author": "Samuel King Jr.",
-    "source": "https://commons.wikimedia.org/wiki/File:OA-1K_testing.jpg",
+    "author": "Erika Chapa / U.S. Air Force",
+    "source": "https://commons.wikimedia.org/wiki/File:A_492nd_Special_Operations_Wing_OA-1K_Skyraider_II_awaits_preflight_inspections_on_the_Will_Rogers_Air_National_Guard_Base_flightline%2C_June_5%2C_2025_%282%29.jpg",
     "license": "Public domain",
     "licenseUrl": "",
-    "title": "OA-1K testing.jpg"
+    "title": "A 492nd Special Operations Wing OA-1K Skyraider II awaits preflight inspections on the Will Rogers Air National Guard Base flightline, June 5, 2025 (2).jpg"
   },
   "northrop-bt": {
     "asset": "historico-northrop-bt",
@@ -343,11 +343,11 @@ export const archiveAttackPhotos = {
   },
   "curtiss-cs": {
     "asset": "historico-curtiss-cs",
-    "model": "Familia Curtiss CS / Martin SC",
-    "author": "U.S. Navy / Library of Congress",
+    "model": "Martin SC-2 y SC-1 (familia Curtiss CS)",
+    "author": "U.S. Navy (NH 71020)",
     "license": "Public domain",
     "licenseUrl": "",
-    "source": "https://commons.wikimedia.org/wiki/File:Curtiss_CS_with_naval_aviators_1924.jpg",
-    "title": "Curtiss CS with naval aviators 1924.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Martin_SC_of_VT-2B_in_flight_in_the_1920s.jpg",
+    "title": "Martin SC of VT-2B in flight in the 1920s.jpg"
   }
 };
