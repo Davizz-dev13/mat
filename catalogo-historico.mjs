@@ -49,6 +49,19 @@ export function render(app, opts) {
   if (id) {
     const x=rows.find(x=>x.id===id);
     if (!x) {set(catCrumb+'</nav><h1>'+t('Ficha no disponible','Entry unavailable')+'</h1>',catname);return;}
+    if(x.id==='fairchild-republic-a-10-thunderbolt-ii'){
+      const title10='Fairchild Republic A-10 Thunderbolt II';
+      const caption=t('A-10A del Museo Nacional de la Fuerza Aérea de EE. UU.','A-10A at the National Museum of the U.S. Air Force');
+      const a10Photo={title:caption,author:'ZLEA',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0',source:'https://commons.wikimedia.org/wiki/File:Fairchild_Republic_A-10A-FA_Thunderbolt_II_(USAF_sn_78-0699,_cn_A10-0319)_(5-18-2023).jpg'};
+      const first=t('10 de mayo de 1972','May 10, 1972');
+      const data=[[t('Tipo','Type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),'Fairchild Republic'],[t('Primer vuelo del prototipo','Prototype first flight'),first]];
+      const identification=data.map(([k,v])=>'<div><dt>'+e(k)+'</dt><dd>'+e(v)+'</dd></div>').join('');
+      const design=t('Fairchild Republic desarrolló el A-10 como parte del programa estadounidense A-X. Su prototipo, el YA-10A, voló por primera vez el 10 de mayo de 1972, con Howard «Sam» Nelson a los mandos. Tras la evaluación comparativa con el Northrop YA-9A, el diseño de Fairchild fue seleccionado en 1973.','Fairchild Republic developed the A-10 as part of the U.S. A-X program. Its YA-10A prototype first flew on May 10, 1972, with Howard “Sam” Nelson at the controls. After a comparative evaluation with the Northrop YA-9A, the Fairchild design was selected in 1973.');
+      const name=t('El nombre Thunderbolt II recuerda al Republic P-47 Thunderbolt de la Segunda Guerra Mundial. El A-10 también se conoce como «Warthog».','The name Thunderbolt II recalls the World War II Republic P-47 Thunderbolt. The A-10 is also known as the “Warthog.”');
+      const sources=[['https://www.edwards.af.mil/News/Article/1514256/this-week-in-edwards-history/',t('Archivo histórico de Edwards: primer vuelo','Edwards History Office: first flight')],['https://d34w7g4gy10iej.cloudfront.net/pubs/pdf_76536.pdf',t('Birth of a Hog: historia del programa A-X (PDF)','Birth of a Hog: the history of the A-X program (PDF)')],['https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195855/fairchild-republic-a-10a-thunderbolt-ii/',t('Museo Nacional de la Fuerza Aérea de EE. UU.: A-10A','National Museum of the U.S. Air Force: A-10A')]];
+      const context=catCrumb+' / '+link(flow(cat,'ataque'),typeName('ataque'))+' / '+link(flow(cat,'ataque','us'),countryName('us'));
+      set(context+'</nav><article class="mh-a10-profile"><figure class="mh-history-photo mh-a10-photo"><img src="img/catalogo-historico/a10.webp" width="960" height="640" alt="'+e(caption)+'"><figcaption>'+attribution(a10Photo)+' · '+t('redimensionada para MAT','scaled for MAT')+'</figcaption></figure><div class="mh-a10-intro"><p class="sub">'+t('Ficha enciclopédica · Aviación','Encyclopedia entry · Aviation')+'</p><h1>'+e(title10)+'</h1><p class="mh-a10-alias">Warthog</p></div><section class="mh-a10-identification"><h2>'+t('Identificación','Identification')+'</h2><dl>'+identification+'</dl></section><section class="mh-a10-history"><h2>'+t('Historia del diseño','Design history')+'</h2><p>'+e(design)+'</p><p>'+e(name)+'</p><h3>'+t('Fuentes','Sources')+'</h3><ul>'+sources.map(([u,label])=>'<li>'+outside(u,label)+'</li>').join('')+'</ul></section></article>',title10);return;
+    }
     const d=Object.hasOwn(details,x.id)?details[x.id]:null;
     const label=t('Ficha enciclopédica · ','Encyclopedia entry · ')+catname;
     const origins=x.origins.map(countryName);

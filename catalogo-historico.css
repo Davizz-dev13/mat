@@ -23,3 +23,19 @@
 #app .mh-aviation-credits{margin:0.85rem 0;color:var(--dim);font-size:.83rem;overflow-wrap:anywhere}
 #app .mh-aviation-credits summary{cursor:pointer}
 #app .mh-aviation-credits li{margin:.5rem 0}
+
+#app .mh-a10-profile{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);grid-template-areas:"photo title" "photo ident" "history history";column-gap:clamp(16px,3vw,42px);row-gap:1rem;align-items:start}
+#app .mh-a10-intro{grid-area:title}
+#app .mh-a10-intro .sub{margin:0 0 .45rem}
+#app .mh-a10-alias{margin:.35rem 0 0;color:var(--dim)}
+#app .mh-a10-photo{grid-area:photo;margin:0;max-width:none}
+#app .mh-a10-photo img{max-height:none;height:auto}
+#app .mh-a10-identification{grid-area:ident}
+#app .mh-a10-identification h2,#app .mh-a10-history h2{margin-top:0}
+#app .mh-a10-identification dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0}
+#app .mh-a10-identification dl div{border:1px solid #30332c;background:#161913;border-radius:6px;padding:.55rem .72rem;min-width:0}
+#app .mh-a10-identification dt{color:var(--dim);font-size:.82rem}
+#app .mh-a10-identification dd{margin:.2rem 0 0;font-weight:600;overflow-wrap:anywhere}
+#app .mh-a10-history{grid-area:history;max-width:76ch}
+#app .mh-a10-history p{line-height:1.5}
+@media(max-width:700px){#app .mh-a10-profile{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "title" "ident" "history"}}
