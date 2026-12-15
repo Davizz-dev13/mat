@@ -231,21 +231,30 @@ function carta(c,i,f,n,d){ var EN_=window.MAT_LANG==='en', nm=EN_?(CN_EN[c]||CN[
 var CAT_HIST_KEYS=['aviones','helicopteros','tanques','blindados','armas','buques','submarinos','logistica','armamento','espacio'];
 function catHistTitle(c){return window.MAT_LANG==='en'?(CN_EN[c]||CN[c]):CN[c];}
 function catHistCard(c,i,n){
-  var en=window.MAT_LANG==='en',nm=catHistTitle(c),num=String(i+1).padStart(2,'0');
-  return '<a class="carta" href="#/catalogo/'+c+'"><span class="fr"><span class="ck">'+num+'</span><span class="ci">'+cicon(c)+'</span></span><span class="nt"><b>'+esc(nm)+'</b><i>'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+(en?' entries':' fichas')+'</i></span></a>';
+  var en=window.MAT_LANG==='en',nm=catHistTitle(c),dest=c==='espacio'?'#/espacio':'#/catalogo/'+c;
+  return '<a class="mh-photo-card" href="'+dest+'"><img src="img/catalogo-historico/'+c+'.webp" alt="" loading="lazy" decoding="async"><span><strong>'+esc(nm)+'</strong><small>'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+(en?' entries':' fichas')+'</small></span></a>';
 }
-function catHistRoute(cat,id){
+function catHistRoute(cat,id,type,country){
   var previous=location.hash,en=window.MAT_LANG==='en';
   var groups=Object.fromEntries(CAT_HIST_KEYS.map(function(c){return [c,catHistTitle(c)];}));
-  var items=I.filter(function(x){return Object.hasOwn(groups,x.cat);}).map(function(x){return {name:x.n,cat:x.cat,id:x.id};});
-  import('./catalogo-historico.mjs?v=mat-catalogo-historico-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,items:items,groups:groups,cat:cat,id:id,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
+  var arms={g_asalto:['Fusiles de asalto','Assault rifles'],g_pistola:['Pistolas','Pistols'],g_subfusil:['Subfusiles','Submachine guns'],g_amet_media:['Ametralladoras medias','Medium machine guns'],g_cerrojo:['Fusiles de cerrojo','Bolt-action rifles'],g_franco:['Fusiles de francotirador','Sniper rifles'],g_amet_ligera:['Ametralladoras ligeras','Light machine guns'],g_revolver:['Revólveres','Revolvers'],g_escopeta:['Escopetas','Shotguns'],g_batalla:['Fusiles de batalla','Battle rifles'],g_carabina:['Carabinas','Carbines'],g_dmr:['Fusiles de tirador designado','Designated marksman rifles']};
+  var types=Object.assign(Object.fromEntries(TIPOS.map(function(x){return [x.id,x.n];})),Object.fromEntries(Object.entries(arms).map(function(x){return [x[0],x[1][en?1:0]];})));
+  var countries=Object.fromEntries(Object.keys(P).map(function(k){return [k,P[k].n];}));
+  var countryFlags=Object.fromEntries(Object.entries(P).filter(function(x){return /^flags\/[a-z0-9_]+\.png$/i.test(x[1].flag||'');}).map(function(x){return [x[0],x[1].flag];}));
+  var items=I.filter(function(x){return Object.hasOwn(groups,x.cat);}).map(function(x){
+    var allowed=[x.tipo].filter(function(y){return y&&Object.hasOwn(types,y);});
+    var origins=Array.isArray(x.orig)?Array.from(new Set(x.orig.filter(function(y){return y!=='multi'&&Object.hasOwn(countries,y);} ))):[];
+    var year=function(n){return Number.isInteger(n)&&n>=1500&&n<=new Date().getFullYear()?n:null;};
+    var maker=(x.cat==='aviones'||x.cat==='helicopteros')&&typeof x.fab==='string'&&x.fab.length<=100&&/^[\p{L}\p{M}\d ,.';()&/–-]+$/u.test(x.fab)?x.fab:null;
+    return {name:x.n,cat:x.cat,id:x.id,types:allowed,origins:origins,year:year(x.anio),firstFlight:(x.cat==='aviones'||x.cat==='helicopteros')?year(x.ff_year):null,maker:maker};
+  });
+  import('./catalogo-historico.mjs?v=mat-catalogo-visual-r1').then(function(m){if(location.hash===previous)m.render(app,{set:set,items:items,groups:groups,types:types,countries:countries,countryFlags:countryFlags,cat:cat,id:id,type:type,country:country,e:esc,en:en});},function(){if(location.hash===previous)set('<p class="sub">'+(en?'The index could not load.':'No se pudo cargar el índice.')+'</p>',en?'Categories':'Categorías');});
 }
 function home(){
   var EN_=window.MAT_LANG==='en';
-  var TP={espacio:['e-saturn-v','lanzadores, naves, satélites, agencias, empresas y espacio militar','launchers, spacecraft, satellites, agencies, companies and military space']};
-  var h='<section class="hero"><h1 class="mark">M.A.T</h1><p>Enciclopedia militar: unidades españolas, historia, uniformes y condecoraciones, OTAN y alianzas, guerras y geopolítica.</p></section>'+(window.MAT_FRASE?window.MAT_FRASE():'')+(window.MAT_HOY?window.MAT_HOY():'')+'<div class="cats cartas" data-noi18n>';
+  var h='<section class="hero"><h1 class="mark">M.A.T</h1><p>Enciclopedia militar: unidades españolas, historia, uniformes y condecoraciones, OTAN y alianzas, guerras y geopolítica.</p></section>'+(window.MAT_FRASE?window.MAT_FRASE():'')+(window.MAT_HOY?window.MAT_HOY():'')+'<div class="cats mh-photo-grid" data-noi18n>';
   var totals={}; I.forEach(function(x){if(CAT_HIST_KEYS.includes(x.cat))totals[x.cat]=(totals[x.cat]||0)+1;});
-  h+=CAT_HIST_KEYS.map(function(c,i){var n=totals[c]||0, t=TP[c]; return c==='espacio'?carta(c,i,n?pick(c,t[0]):null,n,EN_?t[2]:t[1]):catHistCard(c,i,n);}).join('')+'</div>';
+  h+=CAT_HIST_KEYS.map(function(c,i){return catHistCard(c,i,totals[c]||0);}).join('')+'</div><p class="mh-cat-foot"><a href="#/catalogo">'+(EN_?'Browse all categories':'Ver todas las categorías')+'</a> · <a href="#/catalogo?creditos=1">'+(EN_?'Photo credits':'Créditos de las fotos')+'</a></p>';
   /* Accesos y Secciones: ahora en los desplegables de la cabecera (nav.js) */
   set(h);
 }
@@ -1013,7 +1022,15 @@ function route(){ var y=navMark(); if(isMachineTime()) return machineTime(); sto
 function AX(p){return {p:p,I:I,BY:BY,P:P,set:set,crumbs:crumbs,isFav:isFav,notfound:notfound};}
 function route0(){
   var h=location.hash.replace(/^#\/?/,''),path=h.split('?')[0],p=path.split('/').filter(Boolean);
-  if(p[0]==='catalogo'&&p.length<=3) return catHistRoute(p[1]||'',p[2]||'');
+  if(p[0]==='catalogo'){
+    if(p.length===4&&p[2]==='tipo') return catHistRoute(p[1],'',p[3],'');
+    if(p.length===6&&p[2]==='tipo'&&p[4]==='origen') return catHistRoute(p[1],'',p[3],p[5]);
+    if(p.length<=3) return catHistRoute(p[1]||'',p[2]||'');
+    return notfound();
+  }
+  if(p.length>1&&p.length<=3&&p[0]!=='espacio'&&CAT_HIST_KEYS.includes(p[0])){
+    var histType=tipoOf(p[1]); if(histType&&histType.c===p[0]) return catHistRoute(p[0],'',p[1],p[2]||'');
+  }
   if(p.length===1&&p[0]!=='espacio'&&CAT_HIST_KEYS.includes(p[0])) return catHistRoute(p[0],'');
   if(p[0]==='a'&&p.length===2&&isArchivedFicha(p[1])&&BY[p[1]]&&CAT_HIST_KEYS.includes(BY[p[1]].cat)) return catHistRoute(BY[p[1]].cat,p[1]);
   if(isArchivedPath(p)) return archivedMaterial();

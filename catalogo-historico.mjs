@@ -1,3 +1,4 @@
+import {photos} from './catalogo-historico-fotos.mjs?v=mat-catalogo-visual-r1';
 const PAGE = 60;
 const details = {
   'lockheed-martin-f-22-raptor': {year:1997, org:'Lockheed Martin', src:'https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196040/lockheed-martin-f-22a-raptor/', museum:['Museo Nacional de la Fuerza Aérea de EE. UU.','National Museum of the U.S. Air Force']},
@@ -6,40 +7,78 @@ const details = {
 };
 const fold = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
 const root = '#/catalogo';
-const url = (cat,id='') => `${root}/${encodeURIComponent(cat)}${id ? '/'+encodeURIComponent(id) : ''}`;
+const enc = encodeURIComponent;
+const url = (cat,id='') => `${root}/${enc(cat)}${id ? '/'+enc(id) : ''}`;
+const flow = (c,type='',p='') => url(c)+(type ? '/tipo/'+enc(type) : '')+(p ? '/origen/'+enc(p) : '');
+const namedPhoto={'lockheed-martin-f-22-raptor':'aviones','mcdonnell-douglas-f-a-18-hornet':'hornet','boeing-ch-47-chinook':'chinook','l-oshkosh-m1070':'m1070'};
+const englishType={bombardero:'Bombers',caza:'Fighters',transporte:'Transport aircraft',h_transporte:'Transport helicopters',l_portacarros:'Tank transporters'};
 
 export function render(app, opts) {
-  const {set,items,groups,cat,id,e,en} = opts;
+  const {set,items,groups,types,countries,countryFlags,cat,id,type='',country='',e,en} = opts;
   const t = (es,eng) => en ? eng : es;
-  const title = t('Categorías','Categories');
-  const lead = '<nav class="crumbs" aria-label="'+t('Ruta','Breadcrumb')+'"><a href="#/">'+t('Inicio','Home')+'</a> / <a href="'+root+'">'+title+'</a></nav>';
-  if (!cat) {
-    const totals = Object.keys(groups).map(k=>[k,items.filter(x=>x.cat===k).length]);
-    const s = totals.map(([k,n])=>'<a class="row" href="'+url(k)+'"><div class="m"><div class="nm">'+e(groups[k])+'</div><div class="ds">'+n.toLocaleString(en?'en':'es-ES',{useGrouping:'always'})+' '+t('fichas','entries')+'</div></div><div aria-hidden="true">›</div></a>').join('');
-    set(lead+'<h1>'+title+'</h1><p class="sub">'+t('Índice enciclopédico de material histórico y carrera espacial.','Encyclopedia index of historical equipment and spaceflight.')+'</p><div class="list">'+s+'</div>',title);
-    return;
-  }
-  const catname=Object.hasOwn(groups,cat)?groups[cat]:null;
-  if (!catname) {set(lead+'<h1>'+t('Categoría no disponible','Category unavailable')+'</h1>',title);return;}
-  const category=lead+'<p><a href="'+url(cat)+'">← '+e(catname)+'</a></p>';
-  const locale=en?'en':'es-ES';
-  if (id) {
-    const row=items.find(x=>x.id===id&&x.cat===cat);
-    if (!row) {set(category+'<h1>'+t('Ficha no disponible','Entry unavailable')+'</h1>',catname);return;}
-    const d=Object.hasOwn(details,row.id)?details[row.id]:null;
-    const intro='<h1>'+e(row.name)+'</h1><p class="sub">'+t('Ficha de identificación · ','Identification entry · ')+e(catname)+'</p>';
-    const bits=d?'<section><h2>'+t('Contexto histórico','Historical context')+'</h2><p>'+t('Fabricante','Manufacturer')+': '+e(d.org)+'</p><p>'+t('Primer vuelo','First flight')+': '+d.year+'</p><p><a href="'+e(d.src)+'" target="_blank" rel="noopener noreferrer">'+e(d.museum[en?1:0])+' ↗</a></p></section>':'';
-    set(category+intro+bits,row.name);return;
-  }
-  const rows=items.filter(x=>x.cat===cat).sort((a,b)=>a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));
+  const title = t('Categorías','Categories'), locale=en?'en':'es-ES';
   const params=new URLSearchParams(location.hash.split('?')[1]||'');
-  const q=(params.get('q')||'').trim().slice(0,120);
-  const search=fold(q), match=search==='f18'?'fa18':search, hits=match?rows.filter(x=>fold(x.name).includes(match)||fold(x.id).includes(match)):rows;
+  const number = n => n.toLocaleString(locale,{useGrouping:'always'});
+  const total = n => number(n)+' '+(n===1?t('ficha','entry'):t('fichas','entries'));
+  const typeName = k => k==='otros'?t('Otros modelos','Other models'):(en&&Object.hasOwn(englishType,k)?englishType[k]:types[k]||k);
+  const countryName = k => k==='sin-origen'?t('Origen no registrado','Origin not recorded'):k==='todos'?t('Todos los orígenes','All origins'):countries[k]||k;
+  const row = (link,label,sub='',flag='') => '<a class="row" href="'+e(link)+'">'+(flag?'<img class="flag mh-origin-flag" src="'+e(flag)+'" alt="">':'')+'<div class="m"><div class="nm">'+e(label)+'</div>'+(sub?'<div class="ds">'+e(sub)+'</div>':'')+'</div><span aria-hidden="true">›</span></a>';
+  const link = (u,s) => '<a href="'+e(u)+'">'+e(s)+'</a>';
+  const outside = (u,s) => '<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(s)+' ↗</a>';
+  const orig = x=>x.origins.length?x.origins:['sin-origen'];
+  const typ = x=>x.types.length?x.types:['otros'];
+  const cap = (k,lang) => {const a=photos[k];return outside(a.source,a.title)+' · '+e(a.author)+' · '+(a.licenseUrl?outside(a.licenseUrl,a.license):e(a.license))+' · '+(lang?'scaled for MAT':'redimensionada para MAT');};
+  const fig = (k,alt) => Object.hasOwn(photos,k)?'<figure class="mh-history-photo"><img src="img/catalogo-historico/'+k+'.webp" alt="'+e(alt)+'"><figcaption>'+cap(k,en)+'</figcaption></figure>':'';
+  const crumb='<nav class="crumbs" aria-label="'+t('Ruta','Breadcrumb')+'">'+link('#/',t('Inicio','Home'))+' / '+link(root,title);
+  const catname=Object.hasOwn(groups,cat)?groups[cat]:null;
+  const catCrumb=crumb+(catname?' / '+link(url(cat),catname):'');
+  const CreditLink = '<p class="mh-cat-foot">'+link(root+'?creditos=1',t('Créditos de las fotos','Photo credits'))+'</p>';
+  if (!cat&&params.has('creditos')){
+    set(crumb+'</nav><h1>'+t('Créditos de las fotos','Photo credits')+'</h1><p class="sub">'+t('Las fotos del mosaico pueden aparecer recortadas en pantalla.','The mosaic photographs may display cropped.')+'</p><ul>'+Object.keys(photos).map(k=>'<li style="margin:0 0 1rem">'+cap(k,en)+'</li>').join('')+'</ul>',t('Créditos de las fotos','Photo credits'));return;
+  }
+  if (!cat) {
+    const totals=Object.keys(groups).map(k=>[k,items.filter(x=>x.cat===k).length]);
+    set(crumb+'</nav><h1>'+title+'</h1><p class="sub">'+t('Material histórico y carrera espacial. Elige una categoría.','Historical equipment and spaceflight. Choose a category.')+'</p><div class="list">'+totals.map(([k,n])=>row(url(k),groups[k],total(n))).join('')+'</div>'+CreditLink,title);return;
+  }
+  if (!catname) {set(crumb+'</nav><h1>'+t('Categoría no disponible','Category unavailable')+'</h1>',title);return;}
+  const rows=items.filter(x=>x.cat===cat).sort((a,b)=>a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));
+  if (id) {
+    const x=rows.find(x=>x.id===id);
+    if (!x) {set(catCrumb+'</nav><h1>'+t('Ficha no disponible','Entry unavailable')+'</h1>',catname);return;}
+    const d=Object.hasOwn(details,x.id)?details[x.id]:null;
+    const label=t('Ficha enciclopédica · ','Encyclopedia entry · ')+catname;
+    const origins=x.origins.map(countryName);
+    const info=[ [t('Tipo','Type'),typ(x).map(typeName).join(' / ')], [t('Origen del diseño','Design origin'),origins.join(' / ')], [t('Fabricante','Manufacturer'),d?.org||x.maker], [t('Primer vuelo','First flight'),d?.year||x.firstFlight], [t('Año de referencia','Reference year'),x.year] ];
+    const prose=x.id==='l-oshkosh-m1070'?'<p>'+t('Tractor pesado estadounidense que forma parte de la familia histórica de Portacarros de MAT.','An American heavy tractor in MAT’s historical tank-transporter family.')+'</p>':'';
+    const note=!d?'<p class="sub">'+t('Clasificación histórica del catálogo de MAT. El año de referencia es el registrado en ese catálogo, no una fecha de servicio actual.','Historical classification from the MAT catalog. The reference year is historical catalog metadata, not a current service date.')+'</p>':'';
+    const facts='<dl class="mh-history-meta">'+info.filter(([,v])=>v).map(([k,v])=>'<dt>'+e(k)+'</dt><dd>'+e(v)+'</dd>').join('')+'</dl>';
+    const src=d?'<p>'+outside(d.src,d.museum[en?1:0])+'</p>':'';
+    set(catCrumb+'</nav><h1>'+e(x.name)+'</h1><p class="sub">'+e(label)+'</p>'+fig(namedPhoto[x.id],x.name)+'<section><h2>'+t('Identificación y contexto','Identification and context')+'</h2>'+facts+prose+src+note+'</section>',x.name);return;
+  }
+  const typeCounts=new Map();rows.forEach(x=>typ(x).forEach(k=>typeCounts.set(k,(typeCounts.get(k)||0)+1)));
+  const otherOrigins=t('Grupos por origen histórico del diseño. Los recuentos son fichas del catálogo, no inventarios ni disponibilidad actual.','Grouped by historical design origin. Counts are catalog entries, not current inventories or availability.');
+  if (type&&!typeCounts.has(type)) {set(catCrumb+'</nav><h1>'+t('Tipo no disponible','Type unavailable')+'</h1>',catname);return;}
+  const selected=type?rows.filter(x=>typ(x).includes(type)):rows;
+  const getQ=p=>'<form id="cat-lookup" role="search"><label for="cat-query">'+t('Buscar por nombre','Find a name')+'</label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="cat-query" name="q" type="search" maxlength="120" value="'+e(p)+'"><button type="submit" class="btn">'+t('Buscar','Search')+'</button></div></form>';
+  const hook=(base)=>app.querySelector('#cat-lookup')?.addEventListener('submit',ev=>{ev.preventDefault();const raw=new FormData(ev.currentTarget).get('q');location.hash=base+'?'+new URLSearchParams({q:String(raw||'').trim()}).toString();});
+  const typeCrumb=catCrumb+(type?' / '+link(flow(cat,type),typeName(type)):'');
+  if (type&&!country&&!params.has('q')) {
+    const counts=new Map();selected.forEach(x=>orig(x).forEach(k=>counts.set(k,(counts.get(k)||0)+1)));
+    const list=[...counts].sort((a,b)=>countryName(a[0]).localeCompare(countryName(b[0]),locale)).map(([k,n])=>row(flow(cat,type,k),countryName(k),total(n),Object.hasOwn(countryFlags,k)?countryFlags[k]:''));
+    set(typeCrumb+'</nav><h1>'+e(typeName(type))+'</h1><p class="sub">'+t('Elige un país de origen.','Choose a country of origin.')+'</p><p class="sub">'+otherOrigins+'</p><div class="list">'+list.join('')+row(flow(cat,type,'todos'),countryName('todos'),total(selected.length))+'</div>',typeName(type));return;
+  }
+  if (!type&&!params.has('q')) {
+    const list=[...typeCounts].sort((a,b)=>typeName(a[0]).localeCompare(typeName(b[0]),locale)).map(([k,n])=>row(flow(cat,k),typeName(k),total(n)));
+    set(catCrumb+'</nav><h1>'+e(catname)+'</h1><p class="sub">'+t('Elige un tipo o busca una ficha por nombre.','Choose a type or look up an entry by name.')+'</p>'+getQ('')+'<div class="list" style="margin-top:1rem">'+list.join('')+'</div>',catname); hook(url(cat)); return;
+  }
+  const board=country&&country!=='todos'?selected.filter(x=>orig(x).includes(country)):selected;
+  const q=(params.get('q')||'').trim().slice(0,120), search=fold(q), match=search==='f18'?'fa18':search;
+  const hits=match?board.filter(x=>fold(x.name).includes(match)||fold(x.id).includes(match)):board;
   const last=Math.max(1,Math.ceil(hits.length/PAGE)),page=Math.min(last,Math.max(1,parseInt(params.get('p'),10)||1));
-  const pageurl=i=>url(cat)+'?'+new URLSearchParams({q,p:String(i)}).toString();
-  const list=hits.slice((page-1)*PAGE,page*PAGE).map(x=>'<a class="row" href="'+url(cat,x.id)+'"><div class="m"><div class="nm">'+e(x.name)+'</div></div><span aria-hidden="true">›</span></a>').join('');
-  const form='<form id="cat-lookup" role="search"><label for="cat-query">'+t('Buscar por nombre en esta categoría','Find a name in this category')+'</label><div style="display:flex;gap:.5rem;flex-wrap:wrap"><input id="cat-query" name="q" type="search" maxlength="120" value="'+e(q)+'" /><button type="submit" class="btn">'+t('Buscar','Search')+'</button></div></form>';
+  const pageurl=i=>flow(cat,type,country)+'?'+new URLSearchParams({q,p:String(i)}).toString();
+  const list=hits.slice((page-1)*PAGE,page*PAGE).map(x=>row(url(cat,x.id),x.name,[typ(x).map(typeName).join(' / '),x.year].filter(Boolean).join(' · '))).join('');
   const foot='<nav aria-label="'+t('Paginación','Pagination')+'" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0">'+(page>1?'<a href="'+e(pageurl(page-1))+'" class="btn">'+t('Anterior','Previous')+'</a>':'')+'<span>'+page+' / '+last+'</span>'+(page<last?'<a href="'+e(pageurl(page+1))+'" class="btn">'+t('Siguiente','Next')+'</a>':'')+'</nav>';
-  set(lead+'<h1>'+e(catname)+'</h1><p class="sub">'+hits.length.toLocaleString(locale,{useGrouping:'always'})+' '+t('fichas','entries')+'</p>'+form+(list?'<div class="list" style="margin-top:1rem">'+list+'</div>'+foot:'<p>'+t('No hay fichas que coincidan.','No matching entries.')+'</p>'),catname);
-  app.querySelector('#cat-lookup')?.addEventListener('submit',ev=>{ev.preventDefault();const raw=new FormData(ev.currentTarget).get('q');location.hash=url(cat)+'?'+new URLSearchParams({q:String(raw||'').trim()}).toString();});
+  const head=country?countryName(country):catname;
+  set(typeCrumb+'</nav><h1>'+e(head)+'</h1><p class="sub">'+(type?e(typeName(type))+' · ':'')+total(hits.length)+'</p>'+getQ(q)+(list?'<div class="list" style="margin-top:1rem">'+list+'</div>'+foot:'<p>'+t('No hay fichas que coincidan.','No matching entries.')+'</p>'),head);
+  hook(flow(cat,type,country));
 }
