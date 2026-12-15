@@ -1,3 +1,4 @@
+import {restoredAttackHistory} from './catalogo-historico-aviacion-lote-historico.mjs?v=mat-aviacion-historia-r5';
 // Each association below is a dated historical fact, not an operator or inventory record.
 const historyES='https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/en/History/';
 export const historySpain=[
@@ -18,6 +19,7 @@ const smithA1='https://www.airandspace.si.edu/collection-objects/douglas-a-1h-ad
 const navyA4='https://navalaviationmuseum.org/a-4e-f-skyhawk/';
 const sanDiegoA4='https://sandiegoairandspace.org/newsletters/article/featured-artifact-douglas-a-4b-skyhawk';
 export const attackProfiles={
+  ...restoredAttackHistory,
   'douglas-sbd-dauntless':{
     photo:'sbd',maker:'Douglas Aircraft Company',date:['Primeras entregas','First deliveries','1940','1940'],
     narrative:[['El Dauntless nació a partir del Northrop XBT-1. El proyecto pasó a Douglas, que desarrolló el prototipo XBT-2 y recibió en 1939 el primer pedido de producción. Los primeros SBD-1 se entregaron en 1940.','The Dauntless developed from the Northrop XBT-1. Douglas took over the project, developed the XBT-2 prototype and received the first production order in 1939. The first SBD-1s were delivered in 1940.'],['El Smithsonian conserva un SBD-6, una de las variantes de la serie. La foto muestra un SBD-5 del museo Planes of Fame.','The Smithsonian preserves an SBD-6, one of the variants in the series. The photo shows an SBD-5 from the Planes of Fame museum.']],
