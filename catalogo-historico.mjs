@@ -1,4 +1,5 @@
-import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r2';
+import {spainPhotos,spainContext} from './catalogo-historico-aviacion-fichas.mjs?v=mat-aviacion-historia-r3';
+import {attackProfiles,attackPhotos,historySpain} from './catalogo-historico-aviacion.mjs?v=mat-aviacion-historia-r3';
 import {typePhotos} from './catalogo-historico-fotos-tipos.mjs?v=mat-tipos-aviones-r1';
 import {photos} from './catalogo-historico-fotos.mjs?v=mat-catalogo-visual-r1';
 const PAGE = 60;
@@ -39,6 +40,63 @@ export function render(app, opts) {
   const historicalSpainPath=url('aviones')+'/tipo/caza/historia/espana';
   const historyTitle=t('España: historia de los cazas','Spain: fighter aircraft history');
   const hasExpandedAttack=id=>id==='fairchild-republic-a-10-thunderbolt-ii'||Object.hasOwn(attackProfiles,id);
+  const usaPath=flow('aviones','ataque','us');
+  const a10Photo={asset:'a10',model:'Fairchild Republic A-10A Thunderbolt II',author:'ZLEA',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0',source:'https://commons.wikimedia.org/wiki/File:Fairchild_Republic_A-10A-FA_Thunderbolt_II_(USAF_sn_78-0699,_cn_A10-0319)_(5-18-2023).jpg'};
+  const modelPhoto=id=>{
+    if(id==='fairchild-republic-a-10-thunderbolt-ii')return a10Photo;
+    if(Object.hasOwn(spainPhotos,id))return spainPhotos[id];
+    if(Object.hasOwn(attackProfiles,id)){const k=attackProfiles[id].photo;return k==='tipo-ataque'?{...typePhotos.ataque,asset:k}:attackPhotos[k];}
+    return null;
+  };
+  const period=y=>!y?'sin-fecha':y<=1918?'hasta-1918':y<1939?'antes-1939':y<=1945?'1939-45':y<=1991?'1946-91':'desde-1992';
+  const periodLabels={
+    'hasta-1918':t('Hasta 1918','Through 1918'),'antes-1939':t('Entreguerras','Interwar'),'1939-45':t('Segunda Guerra Mundial','World War II'),
+    '1946-91':t('Guerra Fría','Cold War'),'desde-1992':t('Desde 1992','Since 1992'),
+    'sin-fecha':t('Sin fecha','Undated')
+  };
+  const keys=Object.keys(periodLabels);
+  const normalizeName=q=>fold(q).replace(/^f18/,'fa18');
+  const sourceLabel=label=>(label.includes(' / Spanish')||label.startsWith('Historia del Ala 12 / '))?t(...label.split(' / ')):label;
+  const modelThumb=a=>'<div class="th">'+(a?'<img src="img/catalogo-historico/'+e(a.asset)+'.webp" width="104" height="68" loading="lazy" decoding="async" alt="">':'<span class="mh-thumb-pending">'+t('Sin foto','No photo')+'</span>')+'</div>';
+  const showBoard=(path,head,sub,flag,entries,other,bySpain,coverageNote='')=>{
+    let q=(params.get('q')||'').trim().slice(0,120);
+    let era=keys.includes(params.get('epoca'))?params.get('epoca'):'';
+    let alpha=params.get('orden')==='nombre', pictured=!bySpain&&params.get('foto')==='1';
+    const href=()=>{const p=new URLSearchParams(Object.entries({q:q.trim(),epoca:era,orden:alpha?'nombre':'',foto:pictured?'1':''}).filter(([,v])=>v));return path+(p.size?'?'+p:'');};
+    const pill=(name,value,text,selected)=>'<button type="button" class="chip" data-'+name+'="'+e(value)+'" aria-pressed="'+selected+'">'+e(text)+'</button>';
+    const countryFlag=flag?'<img class="flag mh-board-flag" src="'+e(flag)+'" width="36" height="24" alt="">':'';
+    set(typeCrumb+'</nav><div class="mh-aviation-board" data-nofold><h1>'+countryFlag+e(head)+'</h1><p class="sub">'+e(sub)+'</p>'+(coverageNote?'<p class="mh-board-coverage">'+e(coverageNote)+'</p>':'')+'<form class="ctrl mh-aviation-controls" role="search"><label for="mh-filter-name" class="mh-sr-only">'+t('Filtrar por nombre','Filter by name')+'</label><input class="inp" id="mh-filter-name" name="q" type="search" maxlength="120" autocomplete="off" placeholder="'+t('Filtrar por nombre','Filter by name')+'" value="'+e(q)+'"><label for="mh-order" class="mh-sr-only">'+t('Orden dentro de cada época','Sort within each era')+'</label><select class="sel" id="mh-order" name="orden"><option value=""'+(!alpha?' selected':'')+'>'+t('Orden cronológico','Chronological order')+'</option><option value="nombre"'+(alpha?' selected':'')+'>'+t('Por nombre dentro de cada época','By name within each era')+'</option></select></form><div class="chips mh-era-filter" role="group" aria-label="'+t('Época','Era')+'"></div>'+(!bySpain?'<div class="chips mh-photo-filter" role="group" aria-label="'+t('Fotos e historia','Photos and history')+'"></div>':'')+'<div class="mh-board-results"></div>'+other+'</div>',head);
+    const board=app.querySelector('.mh-aviation-board'), form=board.querySelector('form');
+    function draw(){
+      const search=normalizeName(q);
+      const matches=entries.filter(x=>!search||normalizeName(x.name).includes(search)||normalizeName(x.id).includes(search));
+      const base=matches.filter(x=>!pictured||x.photo), rows=base.filter(x=>!era||period(x.year)===era);
+      board.querySelector('.mh-era-filter').innerHTML=pill('era','',t('Todas','All')+' ('+base.length+')',!era)+keys.filter(p=>p===era||base.some(x=>period(x.year)===p)).map(p=>pill('era',p,periodLabels[p],era===p)).join('');
+      if(!bySpain)board.querySelector('.mh-photo-filter').innerHTML=pill('foto','0',t('Todas las fichas','All entries'),!pictured)+pill('foto','1',t('Con foto e historia','With photo and history'),pictured);
+      const groups=keys.filter(p=>rows.some(x=>period(x.year)===p)).map(p=>{
+        const items=rows.filter(x=>period(x.year)===p).sort((a,b)=>alpha?a.name.localeCompare(b.name,locale):(a.year||0)-(b.year||0)||a.name.localeCompare(b.name,locale));
+        return '<section class="mh-era-group"><h2>'+e(periodLabels[p])+' <span class="cnt">· '+items.length+'</span></h2><div class="list">'+items.map(x=>'<a class="row mh-model-row" href="'+e(url('aviones',x.id))+'">'+modelThumb(x.photo)+'<div class="m"><div class="nm">'+e(x.name)+'</div><div class="ds">'+e([x.year,x.label].filter(Boolean).join(' · '))+'</div></div><div class="ch" aria-hidden="true">›</div></a>').join('')+'</div></section>';
+      }).join('');
+      board.querySelector('.mh-board-results').innerHTML=groups||'<p class="empty">'+t('No hay fichas que coincidan.','No matching entries.')+'</p><p>'+link(path,t('Limpiar filtros','Clear filters'))+'</p>';
+    }
+    const update=()=>{try{window.history.replaceState(window.history.state,'',href());}catch{} draw();};
+    form.addEventListener('submit',ev=>ev.preventDefault());
+    form.elements.q.addEventListener('input',ev=>{q=ev.target.value;update();});
+    form.elements.orden.addEventListener('change',ev=>{alpha=ev.target.value==='nombre';update();});
+    board.addEventListener('click',ev=>{
+      const b=ev.target.closest('.chip'); if(!b)return;
+      const selector=b.dataset.era!==undefined?'data-era':'data-foto', val=b.getAttribute(selector);
+      if(selector==='data-era')era=val;else pictured=val==='1';update();board.querySelector('button['+selector+'="'+val+'"]')?.focus({preventScroll:true});
+    });
+    draw();
+  };
+  const showProfile=(context,x,{a,tag,lead,data,historyText,refs,historyLabel=t('Historia del diseño','Design history'),alias=''})=>{
+    const photo=a?'<div><figure class="dhero"><img src="img/catalogo-historico/'+e(a.asset)+'.webp" alt="'+e(a.model)+'"></figure><div class="credit">'+t('Foto: ','Photo: ')+attribution({...a,title:a.model})+' · '+t('redimensionada para MAT','scaled for MAT')+'</div></div>':'';
+    const factCards=typeof window.MAT_KFIG==='function'?window.MAT_KFIG(data.map(([k,v])=>({k,v,tk:true,t:true}))):'';
+    const block=(heading,body,count='')=>'<details class="fold"><summary><span class="ft"><h2>'+e(heading)+'</h2></span>'+(count?'<span class="fc">'+count+'</span>':'')+'<span class="fch" aria-hidden="true"></span></summary><div class="fb">'+body+'</div></details>';
+    const photoNote=a?'':'<p class="sub">'+t('Foto histórica pendiente de verificar.','Historical photo pending verification.')+'</p>';
+    set(context+'</nav><article class="mh-aviation-profile" data-nofold><div class="'+(a?'dwrap':'')+'">'+photo+'<div><div class="kicker">'+e(tag)+'</div><h1>'+e(x.name)+'</h1>'+(alias?'<div class="tags"><span class="tag">'+e(alias)+'</span></div>':'')+factCards+photoNote+'<p class="lead">'+e(lead)+'</p></div></div><div class="mh-history-blocks">'+block(historyLabel,'<p>'+e(historyText)+'</p>')+block(t('Fuentes','Sources'),'<ul class="bul">'+refs.map(([u,l])=>'<li>'+outside(u,l)+'</li>').join('')+'</ul>',refs.length)+'</div></article>',x.name);
+  };
   const CreditLink = '<p class="mh-cat-foot">'+link(root+'?creditos=1',t('Créditos de las fotos','Photo credits'))+'</p>';
   if (!cat&&params.has('creditos')){
     set(crumb+'</nav><h1>'+t('Créditos de las fotos','Photo credits')+'</h1><p class="sub">'+t('Las fotos del mosaico pueden aparecer recortadas en pantalla.','The mosaic photographs may display cropped.')+'</p><ul>'+Object.keys(photos).map(k=>'<li style="margin:0 0 1rem">'+cap(k,en)+'</li>').join('')+'</ul>',t('Créditos de las fotos','Photo credits'));return;
@@ -54,27 +112,31 @@ export function render(app, opts) {
     const x=rows.find(x=>x.id===id);
     if (!x) {set(catCrumb+'</nav><h1>'+t('Ficha no disponible','Entry unavailable')+'</h1>',catname);return;}
     if(x.id==='fairchild-republic-a-10-thunderbolt-ii'){
-      const title10='Fairchild Republic A-10 Thunderbolt II';
-      const caption=t('A-10A del Museo Nacional de la Fuerza Aérea de EE. UU.','A-10A at the National Museum of the U.S. Air Force');
-      const a10Photo={title:caption,author:'ZLEA',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0',source:'https://commons.wikimedia.org/wiki/File:Fairchild_Republic_A-10A-FA_Thunderbolt_II_(USAF_sn_78-0699,_cn_A10-0319)_(5-18-2023).jpg'};
       const first=t('10 de mayo de 1972','May 10, 1972');
       const data=[[t('Tipo','Type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),'Fairchild Republic'],[t('Primer vuelo del prototipo','Prototype first flight'),first]];
-      const identification=data.map(([k,v])=>'<div><dt>'+e(k)+'</dt><dd>'+e(v)+'</dd></div>').join('');
       const design=t('Fairchild Republic desarrolló el A-10 como parte del programa estadounidense A-X. Su prototipo, el YA-10A, voló por primera vez el 10 de mayo de 1972, con Howard «Sam» Nelson a los mandos. Tras la evaluación comparativa con el Northrop YA-9A, el diseño de Fairchild fue seleccionado en 1973.','Fairchild Republic developed the A-10 as part of the U.S. A-X program. Its YA-10A prototype first flew on May 10, 1972, with Howard “Sam” Nelson at the controls. After a comparative evaluation with the Northrop YA-9A, the Fairchild design was selected in 1973.');
       const name=t('El nombre Thunderbolt II recuerda al Republic P-47 Thunderbolt de la Segunda Guerra Mundial. El A-10 también se conoce como «Warthog».','The name Thunderbolt II recalls the World War II Republic P-47 Thunderbolt. The A-10 is also known as the “Warthog.”');
       const sources=[['https://www.edwards.af.mil/News/Article/1514256/this-week-in-edwards-history/',t('Archivo histórico de Edwards: primer vuelo','Edwards History Office: first flight')],['https://d34w7g4gy10iej.cloudfront.net/pubs/pdf_76536.pdf',t('Birth of a Hog: historia del programa A-X (PDF)','Birth of a Hog: the history of the A-X program (PDF)')],['https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195855/fairchild-republic-a-10a-thunderbolt-ii/',t('Museo Nacional de la Fuerza Aérea de EE. UU.: A-10A','National Museum of the U.S. Air Force: A-10A')]];
       const context=catCrumb+' / '+link(flow(cat,'ataque'),typeName('ataque'))+' / '+link(flow(cat,'ataque','us'),countryName('us'));
-      set(context+'</nav><article class="mh-a10-profile"><figure class="mh-history-photo mh-a10-photo"><img src="img/catalogo-historico/a10.webp" width="960" height="640" alt="'+e(caption)+'"><figcaption>'+attribution(a10Photo)+' · '+t('redimensionada para MAT','scaled for MAT')+'</figcaption></figure><div class="mh-a10-intro"><p class="sub">'+t('Ficha enciclopédica · Aviación','Encyclopedia entry · Aviation')+'</p><h1>'+e(title10)+'</h1><p class="mh-a10-alias">Warthog</p></div><section class="mh-a10-identification"><h2>'+t('Identificación','Identification')+'</h2><dl>'+identification+'</dl></section><section class="mh-a10-history"><h2>'+t('Historia del diseño','Design history')+'</h2><p>'+e(design)+'</p><p>'+e(name)+'</p><h3>'+t('Fuentes','Sources')+'</h3><ul>'+sources.map(([u,label])=>'<li>'+outside(u,label)+'</li>').join('')+'</ul></section></article>',title10);return;
+      showProfile(context,x,{a:a10Photo,tag:typeName('ataque'),lead:design,data,historyText:name,refs:sources,alias:'Warthog'});return;
     }
     if(Object.hasOwn(attackProfiles,x.id)){
       const h=attackProfiles[x.id];
       const a=h.photo==='tipo-ataque'?{...typePhotos.ataque,asset:h.photo}:attackPhotos[h.photo];
       const [dateEs,dateEn,valueEs,valueEn]=h.date;
       const data=[[t('Tipo','Type'),typeName('ataque')],[t('Origen del diseño','Design origin'),countryName('us')],[t('Fabricante','Manufacturer'),h.maker],[t(dateEs,dateEn),t(valueEs,valueEn)]];
-      const identification=data.map(([k,v])=>'<div><dt>'+e(k)+'</dt><dd>'+e(v)+'</dd></div>').join('');
       const context=catCrumb+' / '+link(flow(cat,'ataque'),typeName('ataque'))+' / '+link(flow(cat,'ataque','us'),countryName('us'));
-      const photo='<figure class="mh-history-photo mh-a10-photo"><img src="img/catalogo-historico/'+e(a.asset)+'.webp" alt="'+e(a.model)+'"><figcaption>'+attribution({...a,title:a.model})+' · '+t('redimensionada para MAT','scaled for MAT')+'</figcaption></figure>';
-      set(context+'</nav><article class="mh-a10-profile mh-attack-pilot">'+photo+'<div class="mh-a10-intro"><p class="sub">'+t('Ficha enciclopédica · Aviación','Encyclopedia entry · Aviation')+'</p><h1>'+e(x.name)+'</h1></div><section class="mh-a10-identification"><h2>'+t('Identificación','Identification')+'</h2><dl>'+identification+'</dl></section><section class="mh-a10-history"><h2>'+t('Historia del diseño','Design history')+'</h2>'+h.narrative.map(([es,en])=>'<p>'+e(t(es,en))+'</p>').join('')+'<h3>'+t('Fuentes','Sources')+'</h3><ul>'+h.sources.map(([u,es,en])=>'<li>'+outside(u,t(es,en))+'</li>').join('')+'</ul></section></article>',x.name);return;
+      showProfile(context,x,{a,tag:typeName('ataque'),lead:t(...h.narrative[0]),data,historyText:t(...h.narrative[1]),refs:h.sources.map(([u,es,en])=>[u,t(es,en)])});return;
+    }
+    const sp=cat==='aviones'?historySpain.find(([sid])=>sid===x.id):null;
+    if(sp){
+      const [,year,es,eng,src,label,src2,label2]=sp;
+      const context=catCrumb+' / '+link(flow(cat,'caza'),typeName('caza'))+' / '+link(historicalSpainPath,historyTitle);
+      const museum=Object.hasOwn(details,x.id)?details[x.id]:null;
+      const data=[[t('Tipo','Type'),typeName('caza')],[t('Hito en España','Milestone in Spain'),year]];
+      if(museum)data.push([t('Fabricante','Manufacturer'),museum.org],[t('Primer vuelo de la familia','First flight of the family'),museum.year]);
+      const refs=[[src,sourceLabel(label)],...(src2?[[src2,label2]]:[]),...(museum?[[museum.src,museum.museum[en?1:0]]]:[])];
+      showProfile(context,x,{a:modelPhoto(x.id),tag:t('Cazas de combate · Historia en España','Fighters · History in Spain'),lead:t(es,eng)+'.',data,historyLabel:t('Historia en España','History in Spain'),historyText:t(...spainContext[x.id]),refs});return;
     }
     const d=Object.hasOwn(details,x.id)?details[x.id]:null;
     const label=t('Ficha enciclopédica · ','Encyclopedia entry · ')+catname;
@@ -96,9 +158,9 @@ export function render(app, opts) {
   if(history&&cat==='aviones'&&type==='caza'&&country==='espana'){
     const byId=new Map(selected.map(x=>[x.id,x]));
     const facts=historySpain.filter(([id])=>byId.has(id)).sort((a,b)=>a[1]-b[1]);
-    const localizedSource=label=>(label.includes(' / Spanish')||label.startsWith('Historia del Ala 12 / '))?t(...label.split(' / ')):label;
-    const news=facts.map(([id,year,es,eng,source,label,source2,label2])=>'<li><time datetime="'+year+'">'+year+'</time><div><h2>'+link(url(cat,id),byId.get(id).name)+'</h2><p>'+e(t(es,eng))+'</p><p class="mh-timeline-source">'+outside(source,localizedSource(label))+(source2?' · '+outside(source2,label2):'')+'</p></div></li>').join('');
-    set(typeCrumb+'</nav><h1>'+historyTitle+'</h1><p class="sub">'+t('Selección de '+facts.length+' modelos con un hito en España documentado. Ordenados por el año de ese hito, no por el primer vuelo de cada modelo. No es una lista de flota actual ni un censo histórico completo.','A selection of '+facts.length+' aircraft with a documented milestone in Spain. Sorted by the year of that milestone, not the aircraft’s first flight. This is neither a current fleet list nor a complete historical census.')+'</p><p>'+link(flow(cat,type,'espana'),t('Ver diseños de origen español','See aircraft of Spanish design origin'))+'</p><ol class="mh-aviation-timeline">'+news+'</ol>',historyTitle);return;
+    const entries=facts.map(([id,year,es,eng])=>({id,year,name:byId.get(id).name,label:t(es,eng),photo:modelPhoto(id)}));
+    const bottom='<p class="sub mh-scope-note">'+t('Selección no exhaustiva. Épocas según el año del hito en España: Entreguerras (1919–1938), Segunda Guerra Mundial (1939–1945) y Guerra Fría (1946–1991).','Non-exhaustive selection. Eras use the year of the milestone in Spain: Interwar (1919–1938), World War II (1939–1945), and Cold War (1946–1991).')+'</p><p>'+link(flow(cat,type,'espana'),t('Ver diseños de origen español','See aircraft of Spanish design origin'))+'</p>';
+    showBoard(historicalSpainPath,historyTitle,t('Cazas de combate · '+entries.length+' hitos documentados','Fighters · '+entries.length+' documented milestones'),countryFlags.espana,entries,bottom,true,t('Selección histórica, no exhaustiva.','Historical selection, not exhaustive.'));return;
   }
 
   if (type&&!country&&!params.has('q')) {
@@ -121,16 +183,20 @@ export function render(app, opts) {
   }
   const isUSAttack=cat==='aviones'&&type==='ataque'&&country==='us';
   const board=country&&country!=='todos'?selected.filter(x=>orig(x).includes(country)):selected;
-  if(isUSAttack) board.sort((a,b)=>(a.year||Infinity)-(b.year||Infinity)||a.name.localeCompare(b.name,locale));
+  if(isUSAttack){
+    const entries=board.map(x=>({id:x.id,year:x.year,name:x.name,label:hasExpandedAttack(x.id)?t('Foto e historia','Photo and history'):'',photo:modelPhoto(x.id)}));
+    const note='<p class="sub mh-scope-note">'+t('Las épocas usan el año de referencia del catálogo, no el de primer vuelo. Los modelos que aún no tienen una foto verificada se muestran sin imagen.','Eras use the catalog reference year, not the first-flight date. Models without verified photos are shown without an image.')+'</p>';
+    const complete=entries.filter(x=>x.photo).length,basic=board.length-complete;
+    showBoard(usaPath,countryName('us'),t('Ataque a tierra · '+board.length+' fichas por origen del diseño','Ground attack · '+board.length+' entries by design origin'),countryFlags.us,entries,note,false,t(complete+' con foto e historia · '+basic+' con identificación básica',complete+' with photo and history · '+basic+' with basic identification'));return;
+  }
   const q=(params.get('q')||'').trim().slice(0,120), search=fold(q), match=search==='f18'?'fa18':search;
   const hits=match?board.filter(x=>fold(x.name).includes(match)||fold(x.id).includes(match)):board;
   const last=Math.max(1,Math.ceil(hits.length/PAGE)),page=Math.min(last,Math.max(1,parseInt(params.get('p'),10)||1));
   const pageurl=i=>flow(cat,type,country)+'?'+new URLSearchParams({q,p:String(i)}).toString();
-  const coverage=isUSAttack?'<p class="sub">'+t('Fichas con foto e historia: ','Entries with a photo and history: ')+board.filter(x=>hasExpandedAttack(x.id)).length+' / '+board.length+'. '+t('Ordenadas por año de referencia del modelo.','Sorted by the model’s reference year.')+'</p>':'';
-  const list=hits.slice((page-1)*PAGE,page*PAGE).map(x=>row(url(cat,x.id),x.name,[typ(x).map(typeName).join(' / '),x.year,isUSAttack&&hasExpandedAttack(x.id)?t('Foto e historia','Photo and history'):''].filter(Boolean).join(' · '))).join('');
+  const list=hits.slice((page-1)*PAGE,page*PAGE).map(x=>row(url(cat,x.id),x.name,[typ(x).map(typeName).join(' / '),x.year].filter(Boolean).join(' · '))).join('');
 
   const foot='<nav aria-label="'+t('Paginación','Pagination')+'" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1rem 0">'+(page>1?'<a href="'+e(pageurl(page-1))+'" class="btn">'+t('Anterior','Previous')+'</a>':'')+'<span>'+page+' / '+last+'</span>'+(page<last?'<a href="'+e(pageurl(page+1))+'" class="btn">'+t('Siguiente','Next')+'</a>':'')+'</nav>';
   const head=country?countryName(country):catname;
-  set(typeCrumb+'</nav><h1>'+e(head)+'</h1><p class="sub">'+(type?e(typeName(type))+' · ':'')+total(hits.length)+'</p>'+coverage+getQ(q)+(list?'<div class="list" style="margin-top:1rem">'+list+'</div>'+foot:'<p>'+t('No hay fichas que coincidan.','No matching entries.')+'</p>'),head);
+  set(typeCrumb+'</nav><h1>'+e(head)+'</h1><p class="sub">'+(type?e(typeName(type))+' · ':'')+total(hits.length)+'</p>'+getQ(q)+(list?'<div class="list" style="margin-top:1rem">'+list+'</div>'+foot:'<p>'+t('No hay fichas que coincidan.','No matching entries.')+'</p>'),head);
   hook(flow(cat,type,country));
 }

@@ -49,3 +49,16 @@
 #app .mh-aviation-timeline p{margin:.4rem 0 0}
 #app .mh-timeline-source{font-size:.84rem;color:var(--dim)}
 #app .mh-attack-pilot .mh-a10-photo img{max-height:425px}
+/* Aviation adaptations. The historic controls, rows, hero, fact cards and fold rules are in styles.css. */
+#app .mh-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app .mh-aviation-board h1{display:flex;align-items:center;gap:12px}
+#app .mh-board-flag{object-fit:contain;flex:none}
+#app .mh-photo-filter{margin-top:6px}
+#app .mh-thumb-pending{display:grid;place-items:center;width:100%;height:100%;font-size:11px;color:var(--mu);text-align:center}
+#app .mh-aviation-profile .dhero{margin-bottom:0;margin-inline:0}
+#app .mh-aviation-profile .dhero img{display:block}
+#app .mh-aviation-profile .credit{padding-inline:0;overflow-wrap:anywhere}
+#app .mh-aviation-profile .kfig>.kv,#app .mh-aviation-profile .kfig .kv.kvs{font-family:inherit;font-weight:650;font-size:1rem}
+#app .mh-history-blocks{margin-top:1rem}
+#app .mh-aviation-board .sub{margin-bottom:.25rem}
+#app .mh-board-coverage{margin:.25rem 0 .65rem;color:var(--mu);font-size:.86rem}
